@@ -12,19 +12,18 @@ How to test, in general: [`docs/architecture.md#testing`](../docs/architecture.m
 
 | Package             | Test                    | Covers                                                                    |
 |---------------------|-------------------------|---------------------------------------------------------------------------|
-| `data.repositories` | `MappersTest`           | DTO → model mapping; each prayer time stays in its own field              |
-|                     | `ErrorHandlerTest`      | unreachable host / IO → `ConnectionTimeoutException`, HTTP → `ApiException`, `MessageDTO` → its `msg`, anything else → `UnknownException` |
-|                     | `RegionRepositoryTest`  | progress then result, mapping, rejected / offline responses, saved region |
-|                     | `TimingRepositoryTest`  | requests the saved region's times, mapping, error mapping                 |
-|                     | `UserRepositoryTest`    | registration saves the user id only on success; `needRegister()` in debug; review flag; review asked from the third day of use, never again once requested |
-| `ui.home`           | `HomeViewModelTest`     | times + hero + statuses, first-load loader, translated error sheet and dismiss, refresh, reload at midnight / on a later day / after a failed load but not when the prayer changes, review from the third day |
+| `data.repositories` | `UserRepositoryTest`    | registration saves the user id only on success; `needRegister()` in debug; review flag; review asked from the third day of use, never again once requested |
+| `ui.home`           | `HomeViewModelTest`     | the saved region's times + hero + statuses, first-load loader, translated error sheet and dismiss, refresh, reload at midnight / on a later day / after a failed load but not when the prayer changes, review from the third day |
 |                     | `PrayerScheduleTest`    | which prayer is current or next at a given second, countdown, progress, statuses |
-|                     | `PrayerTest`            | `Timing.timeOf` reads each prayer's own field                             |
 | `ui.launch`         | `LaunchViewModelTest`   | onboarding vs main, `AppLaunched`, user id and region identity (`null`, never `"-1"`) |
 | `ui.region`         | `RegionViewModelTest`   | loading, error and retry, one region selected at a time, confirm saves and tags analytics |
-| `ui.settings`       | `SettingsViewModelTest` | each click is reported                                                    |
-| `utils`             | `ErrorTextTest`         | offline → "no connection" text, any other error → generic text          |
-|                     | `TimeUtilsTest`         | parsing, 12/24-hour formatting, countdown, time of day and date from a timestamp |
+| `ui.notifications`  | `NotificationsViewModelTest` | shows the saved reminders; the Kahf toggle saves and reports; the tasbih reminder is off at 20:00 by default, turning it on / off saves and schedules / cancels, a picked time is saved and rescheduled only while it's on, dismissing the picker keeps the time, blocked notifications (per reminder) and opening the system settings are reported |
+| `ui.settings`       | `SettingsViewModelTest` | each click is reported (region, language, notifications); the haptic toggle shows the saved value, saves and reports |
+
+The network repositories other than `UserRepository`, `TimeUtils`, `Prayer`, `toErrorText` and the
+onboarding ViewModel moved out of `:app` with their tests: see [`data`](../data/TESTING.md),
+[`core`](../core/TESTING.md), [`uicomponents`](../uicomponents/TESTING.md) and
+[`feature/onboarding`](../feature/onboarding/TESTING.md).
 
 ### Writing a ViewModel test
 
@@ -35,17 +34,17 @@ and its error mapping are tested along with the ViewModel:
 @get:Rule
 val mainDispatcherRule = MainDispatcherRule()                  // :core test fixture
 
-private val api = FakeApi()
+private val api = FakeApi()                                    // :data test fixture
 private val preferences = inMemoryPreferences()                // :data test fixture
 private val analytics = FakeAnalyticsTracker()                 // :analytics test fixture
 
 private fun viewModel() = RegionViewModel(analytics, RegionRepository(api, preferences, ErrorHandler()))
 ```
 
-`fakes/FakeApi` has one property per endpoint (`regions`, `timing`, `registerUser`,
-`updateMessagingId`). Assign a `Result` before the call; an endpoint left unassigned fails with
-"unused". It records `timingRequests` and `registerRequests`. To see a loading state, call
-`holdResponses()` and every call stays suspended until `releaseResponses()`.
+`FakeApi` is a `:data` test fixture, described in [`data/TESTING.md`](../data/TESTING.md).
+
+`NotificationsViewModel` also takes a `TasbihReminderScheduler`: pass `FakeTasbihReminderScheduler`, a
+`:core` test fixture described in [`core/TESTING.md`](../core/TESTING.md).
 
 A `*VMEvent` sent through a `Channel` is read with `runTest { viewModel().event.first() }`.
 
@@ -60,9 +59,6 @@ A `*VMEvent` sent through a `Channel` is read with `runTest { viewModel().event.
   `{ now }` and sets `now`. `DidStart` starts a loop that ticks once a second; it stays suspended
   until a test calls `tickTo(millis)`, which sets the clock and advances the test dispatcher by one
   second. Which prayer is current at which second is still `PrayerScheduleTest`'s job.
-- **Known bug:** a response with `result != 0` loses the server's `msg`. `ErrorHandler` only reads
-  it from a `MessageDTO`, which no response type is, so the error ends up as `UnknownException`.
-  The repository tests only check that an `Error` comes back, so fixing this won't break them.
 
 ## Instrumented tests (`src/androidTest`)
 
@@ -80,8 +76,11 @@ A `*VMEvent` sent through a `Channel` is read with `runTest { viewModel().event.
 
 ## Not tested
 
-- Composables (home, region, settings screens and their components): there are no Compose UI tests.
+- Composables (home, region, settings, notifications screens and their components): there are no Compose UI tests.
+  That includes the system notification settings row, which reads `areNotificationsEnabled` on every resume.
 - `MainActivity`, `LaunchActivity`, `MessagingService` and `InAppUpdateManager`, which wrap
-  Android, Firebase or Play APIs.
+  Android, Firebase or Play APIs. That includes dropping a `kahf`-tagged push when the reminder is off.
 - `UserRepository.updateMessagingId()`, until fetching the Firebase token sits behind an interface.
+- Asking for `POST_NOTIFICATIONS` and the "notifications blocked" snackbar when turning either
+  reminder on, `App` re-enqueuing the reminder, and `MainActivity` opening the tasbih list from it.
 - The once-a-second tick in `HomeViewModel` (`DidStart` / `DidStop`).

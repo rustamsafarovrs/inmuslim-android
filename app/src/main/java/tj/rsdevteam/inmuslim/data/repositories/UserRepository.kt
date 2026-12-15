@@ -3,9 +3,11 @@ package tj.rsdevteam.inmuslim.data.repositories
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import tj.rsdevteam.inmuslim.AppConst.REVIEW_VISIT_DAYS
 import tj.rsdevteam.inmuslim.core.Resource
 import tj.rsdevteam.inmuslim.core.config.BuildType
 import tj.rsdevteam.inmuslim.core.config.BuildVars
+import tj.rsdevteam.inmuslim.data.Const.UNSET_ID
 import tj.rsdevteam.inmuslim.data.api.Api
 import tj.rsdevteam.inmuslim.data.models.Message
 import tj.rsdevteam.inmuslim.data.models.User
@@ -69,7 +71,7 @@ class UserRepository
         if (BuildVars.BUILD_TYPE == BuildType.TEST) {
             return false
         }
-        return preferences.getUserId() == -1L
+        return preferences.getUserId() == UNSET_ID
     }
 
     fun getUserId(): Long {
@@ -97,9 +99,5 @@ class UserRepository
 
     fun shouldRequestReview(): Boolean {
         return !preferences.isReviewShown() && preferences.visitDays >= REVIEW_VISIT_DAYS
-    }
-
-    private companion object {
-        const val REVIEW_VISIT_DAYS = 3
     }
 }

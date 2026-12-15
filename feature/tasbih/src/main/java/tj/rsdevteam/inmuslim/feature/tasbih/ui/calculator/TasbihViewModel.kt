@@ -1,13 +1,14 @@
 package tj.rsdevteam.inmuslim.feature.tasbih.ui.calculator
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
@@ -34,8 +35,8 @@ class TasbihViewModel @Inject constructor(
 
     private val tasbihId = savedStateHandle.toRoute<Screen.TasbihCalculator>().tasbihId
 
-    var state by mutableStateOf(TasbihScreenState(hapticEnabled = isHapticEnabledUseCase()))
-        private set
+    private val _state = MutableStateFlow(TasbihScreenState(hapticEnabled = isHapticEnabledUseCase()))
+    val state = _state.asStateFlow()
 
     init {
         analytics.log(AnalyticsEvent.TasbihOpened(tasbihId))
@@ -46,7 +47,7 @@ class TasbihViewModel @Inject constructor(
         viewModelScope.launch {
             getTasbihUseCase(tasbihId).collect { rs ->
                 if (rs is Resource.Success) {
-                    state = state.copy(name = rs.data.name, count = rs.data.todayCount)
+                    _state.update { it.copy(name = rs.data.name, count = rs.data.todayCount) }
                 }
             }
         }
@@ -55,23 +56,22 @@ class TasbihViewModel @Inject constructor(
     fun handleEvent(event: TasbihUIEvent) {
         when (event) {
             is TasbihUIEvent.DidTap -> handleTap()
-            is TasbihUIEvent.DidClickReset -> state = state.copy(showResetConfirm = true)
-            is TasbihUIEvent.DidDismissResetConfirm -> state = state.copy(showResetConfirm = false)
+            is TasbihUIEvent.DidClickReset -> _state.update { it.copy(showResetConfirm = true) }
+            is TasbihUIEvent.DidDismissResetConfirm -> _state.update { it.copy(showResetConfirm = false) }
             is TasbihUIEvent.DidConfirmReset -> handleReset()
             is TasbihUIEvent.DidToggleHaptic -> handleToggleHaptic()
         }
     }
 
     private fun handleToggleHaptic() {
-        val enabled = !state.hapticEnabled
+        val enabled = !state.value.hapticEnabled
         setHapticEnabledUseCase(enabled)
-        state = state.copy(hapticEnabled = enabled)
+        _state.update { it.copy(hapticEnabled = enabled) }
         analytics.log(AnalyticsEvent.TasbihHapticToggled(enabled))
     }
 
     private fun handleTap() {
-        val count = state.count + 1
-        state = state.copy(count = count)
+        val count = _state.updateAndGet { it.copy(count = it.count + 1) }.count
         if (count % 33 == 0) {
             analytics.log(AnalyticsEvent.TasbihMilestoneReached(tasbihId = tasbihId, count = count))
         }
@@ -79,8 +79,8 @@ class TasbihViewModel @Inject constructor(
     }
 
     private fun handleReset() {
-        analytics.log(AnalyticsEvent.TasbihReset(tasbihId = tasbihId, count = state.count))
-        state = state.copy(count = 0, showResetConfirm = false)
+        analytics.log(AnalyticsEvent.TasbihReset(tasbihId = tasbihId, count = state.value.count))
+        _state.update { it.copy(count = 0, showResetConfirm = false) }
         viewModelScope.launch { resetTasbihUseCase(tasbihId).collect {} }
     }
 }

@@ -45,6 +45,10 @@ class LaunchActivity : ComponentActivity() {
         Intent(this@LaunchActivity, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra(Const.OPEN_ONBOARDING, openOnboarding)
+            putExtra(
+                Const.FROM_TASBIH_REMINDER,
+                this@LaunchActivity.intent.getBooleanExtra(Const.FROM_TASBIH_REMINDER, false),
+            )
             startActivity(this)
         }
     }

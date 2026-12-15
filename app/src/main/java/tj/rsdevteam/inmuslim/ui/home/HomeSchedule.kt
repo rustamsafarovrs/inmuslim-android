@@ -26,16 +26,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tj.rsdev.uicomponents.Prayer
+import tj.rsdev.uicomponents.PrayerIcon
+import tj.rsdev.uicomponents.StarBadge
+import tj.rsdev.uicomponents.UiConst.ArabicFontFamily
+import tj.rsdev.uicomponents.UiConst.TABULAR_NUMBERS
+import tj.rsdev.uicomponents.highlightColors
+import tj.rsdev.uicomponents.segmentShape
+import tj.rsdev.uicomponents.timeOf
+import tj.rsdevteam.inmuslim.AppConst.PrayerGroups
+import tj.rsdevteam.inmuslim.AppConst.SunEvents
+import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.res.R
-import tj.rsdevteam.inmuslim.utils.TimeUtils
-
-private val PrayerGroups = listOf(
-    listOf(Prayer.FAJR),
-    listOf(Prayer.ZUHR, Prayer.ASR),
-    listOf(Prayer.MAGHRIB, Prayer.ISHA),
-)
-private val SunEvents = listOf(Prayer.SUNRISE, Prayer.SUNSET)
 
 @Composable
 fun HomeSchedule(

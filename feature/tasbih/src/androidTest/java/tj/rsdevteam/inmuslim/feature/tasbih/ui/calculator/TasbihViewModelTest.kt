@@ -63,7 +63,7 @@ class TasbihViewModelTest {
             IsHapticEnabledUseCase(repository),
             SavedStateHandle(mapOf("tasbihId" to tasbihId)),
         )
-        awaitUntil({ viewModel.state }) { it.name.isNotEmpty() }
+        awaitUntil({ viewModel.state.value }) { it.name.isNotEmpty() }
         return viewModel
     }
 
@@ -80,7 +80,7 @@ class TasbihViewModelTest {
             repository.increment(tasbihId).last()
         }
 
-        val state = openTasbih().state
+        val state = openTasbih().state.value
 
         assertEquals("SubhanAllah", state.name)
         assertEquals(2, state.count)
@@ -93,7 +93,7 @@ class TasbihViewModelTest {
 
         viewModel.tap(3)
 
-        assertEquals(3, viewModel.state.count)
+        assertEquals(3, viewModel.state.value.count)
         awaitSavedCount(3)
     }
 
@@ -115,12 +115,12 @@ class TasbihViewModelTest {
         viewModel.tap(5)
 
         viewModel.handleEvent(TasbihUIEvent.DidClickReset)
-        assertTrue(viewModel.state.showResetConfirm)
-        assertEquals(5, viewModel.state.count)
+        assertTrue(viewModel.state.value.showResetConfirm)
+        assertEquals(5, viewModel.state.value.count)
 
         viewModel.handleEvent(TasbihUIEvent.DidDismissResetConfirm)
-        assertFalse(viewModel.state.showResetConfirm)
-        assertEquals(5, viewModel.state.count)
+        assertFalse(viewModel.state.value.showResetConfirm)
+        assertEquals(5, viewModel.state.value.count)
         awaitSavedCount(5)
     }
 
@@ -133,8 +133,8 @@ class TasbihViewModelTest {
         viewModel.handleEvent(TasbihUIEvent.DidClickReset)
         viewModel.handleEvent(TasbihUIEvent.DidConfirmReset)
 
-        assertEquals(0, viewModel.state.count)
-        assertFalse(viewModel.state.showResetConfirm)
+        assertEquals(0, viewModel.state.value.count)
+        assertFalse(viewModel.state.value.showResetConfirm)
         assertEquals(AnalyticsEvent.TasbihReset(tasbihId, count = 5), analytics.events.last())
         awaitSavedCount(0)
     }
@@ -142,11 +142,11 @@ class TasbihViewModelTest {
     @Test
     fun togglingHapticsSavesTheSetting() {
         val viewModel = openTasbih()
-        assertFalse(viewModel.state.hapticEnabled)
+        assertFalse(viewModel.state.value.hapticEnabled)
 
         viewModel.handleEvent(TasbihUIEvent.DidToggleHaptic)
 
-        assertTrue(viewModel.state.hapticEnabled)
+        assertTrue(viewModel.state.value.hapticEnabled)
         assertTrue(repository.isHapticEnabled())
         assertEquals(AnalyticsEvent.TasbihHapticToggled(enabled = true), analytics.events.last())
     }

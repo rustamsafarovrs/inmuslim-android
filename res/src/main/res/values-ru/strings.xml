@@ -21,6 +21,22 @@
     <string name="base_description_timing_source">Время молитв взято с сайта shuroiulamo.tj</string>
     <string name="base_description_update_downloaded">Обновление приложения загружено</string>
     <string name="base_action_update_install">Установить</string>
+    <string name="base_other_onboarding_step">Шаг %1$d из %2$d</string>
+    <string name="base_action_get_started">Начать</string>
+    <string name="base_title_welcome">Добро пожаловать</string>
+    <string name="base_description_welcome">Время намаза и тасбих — в одном приложении</string>
+    <string name="base_title_your_city">Ваш город</string>
+    <string name="base_description_your_city">Время намаза будет рассчитано для этого региона.</string>
+    <string name="base_hint_search_city">Поиск города</string>
+    <string name="base_other_no_city_found">Город не найден</string>
+    <string name="base_title_quick_setup">Быстрая настройка</string>
+    <string name="base_description_quick_setup">Это можно изменить позже в «Настройках».</string>
+    <string name="base_title_reminders">Напоминания</string>
+    <string name="base_title_friday">Пятница</string>
+    <string name="base_title_kahf_reminder">Напоминание о суре «аль-Кахф»</string>
+    <string name="base_description_kahf_reminder">Каждую пятницу</string>
+    <string name="base_title_all_set">Всё готово!</string>
+    <string name="base_description_all_set">Время намаза на сегодня уже готово.</string>
 
     <!-- Common -->
     <string name="common_common_error_title">Ошибка</string>
@@ -35,6 +51,19 @@
     <string name="common_action_ok">ОК</string>
     <string name="common_description_no_connection">Нет подключения к интернету</string>
     <string name="common_description_unknown_error">Что-то пошло не так. Попробуйте позже.</string>
+    <string name="common_action_back">Назад</string>
+    <string name="common_action_continue">Продолжить</string>
+    <string name="common_action_clear">Очистить</string>
+    <string name="common_action_retry">Повторить</string>
+    <string name="common_action_open_settings">Настройки</string>
+    <string name="common_description_notifications_blocked">Разрешите уведомления, чтобы получать напоминания</string>
+    <string name="common_title_notifications">Уведомления</string>
+    <string name="common_description_notifications">Напоминания и уведомления приложения</string>
+    <string name="common_title_system">Система</string>
+    <string name="common_action_notification_settings">Настройки уведомлений</string>
+    <string name="common_description_notification_settings">Звук, вибрация и другое в настройках системы</string>
+    <string name="common_description_notifications_off">Уведомления отключены, напоминания не придут</string>
+    <string name="common_title_choose_language">Выберите язык приложения</string>
 
     <!-- Tasbih -->
     <string name="tasbih_title_tasbih">Тасбих</string>
@@ -56,4 +85,13 @@
     <string name="tasbih_other_days">Дней</string>
     <string name="tasbih_other_best">Лучший</string>
     <string name="tasbih_description_no_history">Здесь появятся подсчитанные вами тасбихи</string>
+    <string name="tasbih_title_haptic">Вибрация в тасбихе</string>
+    <string name="tasbih_description_haptic">Каждое касание отзывается вибрацией</string>
+    <string name="tasbih_title_tip">Тасбих всегда под рукой</string>
+    <string name="tasbih_description_tip">Для счёта зикра нажмите кнопку вверху главного экрана</string>
+    <string name="tasbih_title_reminder">Напоминание о тасбихе</string>
+    <string name="tasbih_description_reminder">Каждый день в выбранное время</string>
+    <string name="tasbih_title_reminder_time">Время напоминания</string>
+    <string name="tasbih_title_reminder_notification">Время для зикра</string>
+    <string name="tasbih_description_reminder_notification">Уделите несколько минут тасбиху</string>
 </resources>

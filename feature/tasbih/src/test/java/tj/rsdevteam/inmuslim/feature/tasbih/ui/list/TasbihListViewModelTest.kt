@@ -34,7 +34,7 @@ class TasbihListViewModelTest {
 
     @Test
     fun `is loading until the tasbihs arrive`() {
-        assertTrue(viewModel().state.base.isLoading)
+        assertTrue(viewModel().state.value.base.isLoading)
     }
 
     @Test
@@ -44,8 +44,8 @@ class TasbihListViewModelTest {
 
         tasbihs.value = Resource.Success(list)
 
-        assertEquals(list, viewModel.state.tasbihs)
-        assertFalse(viewModel.state.base.isLoading)
+        assertEquals(list, viewModel.state.value.tasbihs)
+        assertFalse(viewModel.state.value.base.isLoading)
     }
 
     @Test
@@ -54,11 +54,11 @@ class TasbihListViewModelTest {
         val error = IllegalStateException("boom")
 
         tasbihs.value = Resource.Error(error = error)
-        assertEquals(error, viewModel.state.base.error)
-        assertFalse(viewModel.state.base.isLoading)
+        assertEquals(error, viewModel.state.value.base.error)
+        assertFalse(viewModel.state.value.base.isLoading)
 
         tasbihs.value = Resource.Success(emptyList())
-        assertNull(viewModel.state.base.error)
+        assertNull(viewModel.state.value.base.error)
     }
 
     @Test
@@ -66,11 +66,11 @@ class TasbihListViewModelTest {
         val viewModel = viewModel()
 
         viewModel.handleEvent(TasbihListUIEvent.DidClickShowAddDialog)
-        assertTrue(viewModel.state.showAddDialog)
+        assertTrue(viewModel.state.value.showAddDialog)
         assertEquals(listOf(AnalyticsEvent.TasbihAddDialogShown), analytics.events)
 
         viewModel.handleEvent(TasbihListUIEvent.DidDismissAddDialog)
-        assertFalse(viewModel.state.showAddDialog)
+        assertFalse(viewModel.state.value.showAddDialog)
     }
 
     @Test
@@ -82,7 +82,7 @@ class TasbihListViewModelTest {
         viewModel.handleEvent(TasbihListUIEvent.DidClickAdd("Allahu Akbar"))
 
         assertEquals(listOf("Allahu Akbar"), repository.addedNames)
-        assertFalse(viewModel.state.showAddDialog)
+        assertFalse(viewModel.state.value.showAddDialog)
         assertEquals(AnalyticsEvent.TasbihAdded(nameLength = 12), analytics.events.last())
     }
 
@@ -94,7 +94,7 @@ class TasbihListViewModelTest {
 
         viewModel.handleEvent(TasbihListUIEvent.DidClickAdd("Allahu Akbar"))
 
-        assertEquals(error, viewModel.state.base.error)
+        assertEquals(error, viewModel.state.value.base.error)
         assertTrue(analytics.events.none { it is AnalyticsEvent.TasbihAdded })
     }
 }

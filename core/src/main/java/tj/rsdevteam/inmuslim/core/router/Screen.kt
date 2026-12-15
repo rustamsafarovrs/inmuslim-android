@@ -16,6 +16,12 @@ sealed class Screen {
     object Settings : Screen()
 
     @Serializable
+    object Notifications : Screen()
+
+    @Serializable
+    object Onboarding : Screen()
+
+    @Serializable
     object Regions : Screen()
 
     @Serializable

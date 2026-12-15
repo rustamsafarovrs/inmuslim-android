@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tj.rsdev.uicomponents.ProgressIndicator
 import tj.rsdevteam.inmuslim.core.TitleValue
 import tj.rsdevteam.inmuslim.core.asTextRes
 import tj.rsdevteam.inmuslim.core.resolve
@@ -42,7 +43,6 @@ import tj.rsdevteam.inmuslim.feature.tasbih.ui.common.CountBadge
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.common.HistoryEmptyState
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.common.HistorySummaryCard
 import tj.rsdevteam.inmuslim.res.R
-import tj.rstech.uicomponents.ProgressIndicator
 
 @Composable
 fun TasbihEntryHistoryScreen() {

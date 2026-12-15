@@ -11,9 +11,11 @@ import tj.rsdevteam.inmuslim.core.router.Screen
  */
 
 internal fun NavDestination.toAnalyticsScreen(): AnalyticsScreen? = when {
+    hasRoute<Screen.Onboarding>() -> AnalyticsScreen.ONBOARDING
     hasRoute<Screen.Main>() -> AnalyticsScreen.HOME
     hasRoute<Screen.Regions>() -> AnalyticsScreen.REGIONS
     hasRoute<Screen.Settings>() -> AnalyticsScreen.SETTINGS
+    hasRoute<Screen.Notifications>() -> AnalyticsScreen.NOTIFICATIONS
     hasRoute<Screen.TasbihList>() -> AnalyticsScreen.TASBIH_LIST
     hasRoute<Screen.TasbihCalculator>() -> AnalyticsScreen.TASBIH_CALCULATOR
     hasRoute<Screen.TasbihHistory>() -> AnalyticsScreen.TASBIH_HISTORY

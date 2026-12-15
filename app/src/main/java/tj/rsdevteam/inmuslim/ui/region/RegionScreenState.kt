@@ -1,7 +1,7 @@
 package tj.rsdevteam.inmuslim.ui.region
 
+import tj.rsdev.uicomponents.bottomsheet.error.ErrorBottomSheetConfig
 import tj.rsdevteam.inmuslim.data.models.Region
-import tj.rstech.uicomponents.bottomsheet.error.ErrorBottomSheetConfig
 
 data class RegionScreenState(
     val list: List<Region> = emptyList(),

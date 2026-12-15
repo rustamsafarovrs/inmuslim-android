@@ -13,6 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import tj.rsdevteam.inmuslim.data.Const
 import tj.rsdevteam.inmuslim.data.preferences.Preferences
 
 @RunWith(AndroidJUnit4::class)
@@ -30,7 +31,7 @@ class DefaultLocaleInitializerTest {
     fun tearDown() = resetInstall()
 
     private fun resetInstall() {
-        context.getSharedPreferences(Preferences.PREFS_FILE_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences(Const.PREFS_FILE_NAME, Context.MODE_PRIVATE).edit().clear().commit()
         localeManager.applicationLocales = LocaleList.getEmptyLocaleList()
     }
 

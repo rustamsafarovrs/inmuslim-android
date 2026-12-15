@@ -1,25 +1,28 @@
 package tj.rsdevteam.inmuslim.ui.home
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import tj.rsdev.uicomponents.bottomsheet.error.ErrorBottomSheetConfig
+import tj.rsdev.uicomponents.toErrorText
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
+import tj.rsdevteam.inmuslim.core.Const.MILLIS_IN_SECOND
 import tj.rsdevteam.inmuslim.core.Resource
+import tj.rsdevteam.inmuslim.core.utils.TimeUtils
+import tj.rsdevteam.inmuslim.data.Const.UNSET_ID
+import tj.rsdevteam.inmuslim.data.repositories.RegionRepository
 import tj.rsdevteam.inmuslim.data.repositories.TimingRepository
 import tj.rsdevteam.inmuslim.data.repositories.UserRepository
-import tj.rsdevteam.inmuslim.utils.TimeUtils
 import tj.rsdevteam.inmuslim.utils.Utils
 import tj.rsdevteam.inmuslim.utils.WallClock
-import tj.rsdevteam.inmuslim.utils.toErrorText
-import tj.rstech.uicomponents.bottomsheet.error.ErrorBottomSheetConfig
 import javax.inject.Inject
 
 /**
@@ -31,13 +34,14 @@ import javax.inject.Inject
 class HomeViewModel
 @Inject constructor(
     private val analytics: AnalyticsTracker,
+    private val regionRepository: RegionRepository,
     private val timingRepository: TimingRepository,
     private val userRepository: UserRepository,
     private val clock: WallClock,
 ) : ViewModel() {
 
-    var state by mutableStateOf(HomeScreenState())
-        private set
+    private val _state = MutableStateFlow(HomeScreenState())
+    val state = _state.asStateFlow()
 
     private var clockJob: Job? = null
 
@@ -45,7 +49,7 @@ class HomeViewModel
     private var timingDate: String? = null
 
     init {
-        if (userRepository.getUserId() != -1L) {
+        if (userRepository.getUserId() != UNSET_ID) {
             if (userRepository.getFirebaseToken().isEmpty()) {
                 updateMessagingId()
             }
@@ -56,24 +60,24 @@ class HomeViewModel
     private fun getTiming() {
         timingDate = today()
         viewModelScope.launch {
-            val isFirstLoad = state.timing == null
-            timingRepository.getTiming().collect { rs ->
+            val isFirstLoad = state.value.timing == null
+            timingRepository.getTiming(regionRepository.getRegionId()).collect { rs ->
                 when (rs) {
                     is Resource.InProgress -> Unit
                     is Resource.Success -> {
-                        state = state.copy(timing = rs.data)
+                        _state.update { it.copy(timing = rs.data) }
                         updateSchedule()
                     }
 
                     is Resource.Error -> {
                         timingDate = null
                         analytics.log(AnalyticsEvent.TimingLoadFailed(rs.error?.message))
-                        state = state.copy(
-                            errorBottomSheetConfig = ErrorBottomSheetConfig(msg = rs.error.toErrorText()),
-                        )
+                        _state.update {
+                            it.copy(errorBottomSheetConfig = ErrorBottomSheetConfig(msg = rs.error.toErrorText()))
+                        }
                     }
                 }
-                state = state.copy(showLoading = isFirstLoad && rs is Resource.InProgress)
+                _state.update { it.copy(showLoading = isFirstLoad && rs is Resource.InProgress) }
             }
         }
     }
@@ -129,17 +133,18 @@ class HomeViewModel
     fun reviewShowed() {
         analytics.log(AnalyticsEvent.InAppReviewRequested)
         userRepository.saveReviewShown()
-        state = state.copy(shouldRequestReview = false)
+        _state.update { it.copy(shouldRequestReview = false) }
     }
 
     fun dismissDialog() {
-        state = state.copy(errorBottomSheetConfig = null)
+        _state.update { it.copy(errorBottomSheetConfig = null) }
     }
 
     private fun didStart() {
         val today = today()
         userRepository.recordVisit(today)
-        state = state.copy(shouldRequestReview = userRepository.shouldRequestReview())
+        val shouldRequestReview = userRepository.shouldRequestReview()
+        _state.update { it.copy(shouldRequestReview = shouldRequestReview) }
         if (timingDate != today) {
             getTiming()
         }
@@ -156,17 +161,13 @@ class HomeViewModel
     }
 
     private fun updateSchedule() {
-        val timing = state.timing ?: return
+        val timing = state.value.timing ?: return
         val now = TimeUtils.secondsOfDay(clock.millis())
         val hero = PrayerSchedule.heroAt(timing, now)
         val statuses = PrayerSchedule.statusesAt(timing, hero, now)
         // Same map instance lets HomeSchedule skip recomposing on every tick
-        state = state.copy(hero = hero, statuses = if (statuses == state.statuses) state.statuses else statuses)
+        _state.update { it.copy(hero = hero, statuses = if (statuses == it.statuses) it.statuses else statuses) }
     }
 
     private fun today() = TimeUtils.isoDate(clock.millis())
-
-    private companion object {
-        const val MILLIS_IN_SECOND = 1_000L
-    }
 }

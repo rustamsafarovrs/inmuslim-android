@@ -7,8 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **inmuslim-android** — Android app showing Islamic prayer times for a selected region, plus a tasbih (dhikr counter) feature with history. Push notifications via FCM, in-app review and in-app update.
 
 - **App ID**: `tj.rsdevteam.inmuslim` (debug builds get `.beta` suffix and app name "Inmuslim Beta")
-- **Version**: 1.4.0 (code 9) — set in `app/build.gradle.kts`
-- **Min SDK 24 / compile & target SDK 37 / Java 21**
+- **Version**: 1.6.0 (code 11) — set in `app/build.gradle.kts`
+- **Min SDK 24 / compile SDK 37.1 / target SDK 37 / Java 21**: the Compose BOM needs API 37.1 to compile against; every module sets it with `compileSdk { version = release(…) { minorApiLevel = … } }` from `androidSdk` + `androidSdkMinor` in the version catalog
 - **API base URL**: `https://rsdevteam.ru/inmuslim/api/` — a `buildConfigField` in `core/build.gradle.kts`, read via `BuildVars.BASE_URL`
 
 ---
@@ -29,7 +29,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ./gradlew installGitHooks                    # pre-commit hook: detekt + lint
 ```
 
-Tests use JUnit 4 + `kotlinx-coroutines-test` with fakes, never mocks. Shared fakes are Gradle test fixtures of the module that owns the type: `FakeAnalyticsTracker` (`:analytics`), `inMemoryPreferences()` (`:data`), `MainDispatcherRule` (`:core`). Where each layer is tested and how: [`docs/architecture.md#testing`](docs/architecture.md#testing). Each module with tests has a `TESTING.md` covering what it tests and the module's gotchas; update it when you add or move tests.
+Tests use JUnit 4 + `kotlinx-coroutines-test` with fakes, never mocks. Shared fakes are Gradle test fixtures of the module that owns the type: `FakeAnalyticsTracker` (`:analytics`), `inMemoryPreferences()` and `FakeApi` (`:data`), `MainDispatcherRule` (`:core`). Where each layer is tested and how: [`docs/architecture.md#testing`](docs/architecture.md#testing). Each module with tests has a `TESTING.md` covering what it tests and the module's gotchas; update it when you add or move tests.
 
 The pre-commit hook (`scripts/git-hooks/pre-commit.sh`) runs `detekt` **and** `lint` and blocks the commit on failure — run both locally before committing. CI (`.github/workflows/static-analysis.yml`) runs `./gradlew detekt` and `./gradlew lint` as two parallel jobs on every push and PR; `.github/workflows/test-action.yml` runs the unit tests.
 
@@ -47,22 +47,29 @@ Debug builds are *not* release-shrunk; release enables minify + resource shrinki
 ## Modules
 
 ```
-:app             application — activities, navigation graph, home/region/settings screens,
-                 Retrofit Api + network repositories, FCM service, AppModule
+:app             application — activities, navigation graph, home/region/settings/notifications screens,
+                 UserRepository, FCM service, AppModule
 :core            Router/Screen, Resource, BaseState, TextRes, TitleValue, theme,
-                 DateUtils/NumberFormatter, BuildVars (owns BASE_URL BuildConfig field)
-:data            SharedPreferences wrapper (`Preferences`) + DataModule only
+                 DateUtils/TimeUtils/NumberFormatter, AppLanguage, BuildVars (owns BASE_URL BuildConfig field),
+                 the `TasbihReminderScheduler` interface, notification checks (`areNotificationsEnabled`,
+                 `openNotificationSettings`)
+:data            `Preferences`, Retrofit `Api` + DTOs, models, mappers, `ErrorHandler`,
+                 Region/Timing/Settings repositories; DataModule + NetworkModule
 :analytics       AnalyticsTracker/AnalyticsEvent/AnalyticsScreen + FirebaseAnalyticsTracker;
                  `explicitApi()` is on, so every public declaration needs an explicit modifier
 :res             ALL string/drawable/font resources — R class is `tj.rsdevteam.inmuslim.res.R`
-:uicomponents    shared Compose widgets (namespace `tj.rstech.uicomponents`): Button,
-                 ProgressIndicator, LargeTopAppBar, ErrorBottomSheet(+Config)
+:uicomponents    shared Compose widgets (namespace `tj.rsdev.uicomponents`): Button,
+                 ProgressIndicator, LargeTopAppBar, ErrorBottomSheet(+Config), and what home and
+                 onboarding share: Prayer/PrayerIcon/timeOf, StarBadge, highlightColors,
+                 segmentShape, MihrabShape/mihrabPath/girihPath, toErrorText, and the reminder switches'
+                 notificationToggle (permission request + "blocked" snackbar) and ReminderTimePicker
+:feature:onboarding  first-run flow, one screen; no data layer of its own, uses `:data`'s repositories
 :feature:tasbih  self-contained feature: Room DB, repository, use cases, 4 screens
 ```
 
-Dependency direction: `app` → everything; `feature:tasbih` → `analytics`, `core`, `data`, `res`, `uicomponents`; `uicomponents` → `core`, `res`; `core` → `res`; `analytics` → nothing in the project.
+Dependency direction: `app` → everything; `feature:onboarding` and `feature:tasbih` → `analytics`, `core`, `data`, `res`, `uicomponents`; `uicomponents` → `core`, `data`, `res`; `data` → `core`; `core` → `res`; `analytics` → nothing in the project.
 
-**Gotcha:** the `:data` module holds *only* `Preferences` and its Hilt module. The Retrofit `Api`, DTOs, mappers and network repositories still live under `app/src/main/java/.../data/`. Don't assume network code is in `:data`.
+**Gotcha:** `UserRepository` is the one network repository still in `:app` (it fetches the FCM token), in the same `tj.rsdevteam.inmuslim.data.repositories` package as the ones in `:data`. Everything else network-related, `Api` and the Retrofit/Moshi/OkHttp setup included, lives in `:data`.
 
 `build.gradle.kts` (root) applies detekt and the Compose stability analyzer to every Kotlin module automatically in an `afterEvaluate` block, and configures shared lint baseline/`warningsAsErrors`. New modules inherit this — don't re-declare the detekt plugin per module.
 
@@ -80,8 +87,8 @@ Composable  →  *UIEvent  →  ViewModel  →  UseCase (tasbih) / Repository  �
 
 ### State & events
 
-- Each screen has an immutable `*ScreenState` data class; the ViewModel exposes it as `var state by mutableStateOf(...)` with `private set`. No `StateFlow` for screen state.
-- Newer screens embed `BaseState` (`isLoading`, `error`, `isFormValid`, `isOffline`) as a `base` field and update it with `state.copy(base = state.base.copy(...))`.
+- Each screen has an immutable `*ScreenState` data class; the ViewModel holds it in a `private val _state = MutableStateFlow(...)` and exposes `val state = _state.asStateFlow()`. Change it only with `_state.update { it.copy(...) }`, read it inside the ViewModel with `state.value`, and collect it in the public composable with `val state by viewModel.state.collectAsStateWithLifecycle()`.
+- Newer screens embed `BaseState` (`isLoading`, `error`, `isFormValid`, `isOffline`) as a `base` field and update it with `_state.update { it.copy(base = it.base.copy(...)) }`.
 - UI → VM goes through a `*UIEvent` sealed class handled by a single `fun handleEvent(event: ...)`. VM → UI one-shot signals use a `*VMEvent` Flow (see `LaunchViewModel`/`LaunchActivity`).
 - Async results are wrapped in `Resource<T>` (`InProgress` / `Success` / `Error`). Repositories return `Flow<Resource<T>>` built with `flow { emit(Resource.InProgress()); ... }`.
 
@@ -94,8 +101,9 @@ Every screen is a **pair** of composables — a public no-arg one that wires up 
 fun TasbihListScreen() {
     val router = LocalRouter.current
     val viewModel: TasbihListViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     TasbihListScreen(
-        state = viewModel.state,
+        state = state,
         didClickBack = { router.navigateUp() },
         didSelectTasbih = { router.navigate(Screen.TasbihCalculator(it.id)) },
     ) { viewModel.handleEvent(it) }
@@ -113,13 +121,17 @@ Navigation callbacks are named `didClickX` / `didSelectX`; UI events are named `
 
 ### Navigation
 
-Type-safe Navigation Compose. Routes are `@Serializable` objects/data classes in `core/router/Screen.kt`; the graph lives in `MainActivity.Navigation()` using `composable<Screen.X>`. Navigation goes through `Router` (`navigate`, `navigateUp`, `navigateAsRoot`, `navigateWithReplace`, `popUpToMain`, `toRoute<T>()`), obtained from `LocalRouter.current` — never inject or pass a `NavController`. Adding a screen means: new `Screen` entry + `composable<>` registration in `MainActivity`.
+Type-safe Navigation Compose. Routes are `@Serializable` objects/data classes in `core/router/Screen.kt`; the graph lives in `MainActivity.Navigation()` using `screen<Screen.X>` (`ui/NavTransitions.kt`), not `composable<>`: it wraps the destination in `OpaqueScreen`, so no screen shows the one beneath it. The NavHost's transitions copy One UI 9's activity transitions (`samsung_activity_*` in Samsung's `framework-res`): the new screen slides in full-width over the old one, which shifts 120dp and dims 18% in the first 150ms; open is 450ms and close is 400ms, each with its own curve (`AppConst`). The dim is the screen fading over the NavHost's black background. Swipe-back plays the same close transition through `predictivePopEnterTransition`/`predictivePopExitTransition`; without them Navigation's default shrinks the closing screen to 70%. Navigation goes through `Router` (`navigate`, `navigateUp`, `navigateAsRoot`, `navigateWithReplace`, `popUpToMain`, `toRoute<T>()`), obtained from `LocalRouter.current` — never inject or pass a `NavController`. Adding a screen means: new `Screen` entry + `screen<>` registration in `MainActivity`.
 
-`LaunchActivity` is the launcher; it decides via `LaunchViewModel` whether onboarding is needed and starts `MainActivity` with the `Const.OPEN_ONBOARDING` extra, which selects `Screen.Regions` vs `Screen.Main` as start destination.
+`LaunchActivity` is the launcher; it decides via `LaunchViewModel` whether onboarding is needed (no region saved yet) and starts `MainActivity` with the `Const.OPEN_ONBOARDING` extra, which selects `Screen.Onboarding` vs `Screen.Main` as start destination.
+
+### Onboarding
+
+`:feature:onboarding` is one route with four steps held in `OnboardingViewModel` (`OnboardingStep`: welcome + language → city → quick setup → ready). Nothing is saved until "Get started": region, haptics, the Kahf reminder and the tasbih reminder (on/off and time, scheduled only then) are written together, so an onboarding left halfway starts over on the next launch. The language list only shows on API 33+; picking one calls `Context.setAppLanguage` (`LocaleManager`), which recreates `MainActivity` while the ViewModel keeps the step. The selected language is read back from `LocalConfiguration` via `AppLanguage.of`, not stored. Leaving the city step prefetches that region's times for the ready step (`TimingRepository.getTiming(regionId)`). `Screen.Regions` is now only opened from Settings.
 
 ### DI
 
-Hilt everywhere. `@HiltViewModel` ViewModels, `hiltViewModel()` in composables, `@AndroidEntryPoint` activities, `@HiltAndroidApp` on `App`. Modules are per-concern and per-module: `app/di/modules/AppModule` (Moshi, OkHttp, Retrofit, `Api`, `ErrorHandler`), `data/di/DataModule` (`Preferences`), `feature/tasbih/di/DatabaseModule` (Room) and `RepositoryModule` (`@Binds` interface → impl).
+Hilt everywhere. `@HiltViewModel` ViewModels, `hiltViewModel()` in composables, `@AndroidEntryPoint` activities, `@HiltAndroidApp` on `App`. Modules are per-concern and per-module: `app/di/modules/AppModule` (`WallClock`), `data/di/NetworkModule` (Moshi, OkHttp, Retrofit, `Api`, `ErrorHandler`), `data/di/DataModule` (`Preferences`), `feature/tasbih/di/DatabaseModule` (Room), `RepositoryModule` (`@Binds` interface → impl) and `ReminderModule` (binds `:core`'s `TasbihReminderScheduler` to WorkManager, so onboarding can schedule without depending on `:feature:tasbih`). Workers are `@HiltWorker`s: `App` is the WorkManager `Configuration.Provider` (with `HiltWorkerFactory`), so the manifest removes WorkManager's default `androidx.startup` initializer.
 
 ### Networking
 
@@ -133,6 +145,8 @@ POST /messaging/update-messaging-id
 ```
 
 `UserRepository.needRegister()` returns false in TEST builds — device registration is deliberately disabled for debug.
+
+**Push filtering:** the Friday Surah Al-Kahf reminder arrives as a notification message with the FCM notification `tag` `"kahf"`. `MessagingService` overrides `handleIntent` (not just `onMessageReceived`) and drops it when `Preferences.isKahfReminderEnabled` is off — a background notification message is displayed by the SDK from inside `handleIntent` and never reaches `onMessageReceived`.
 
 ### Analytics
 
@@ -152,11 +166,15 @@ change (`HomeViewModel` after a successful registration, `RegionViewModel` on a 
 
 Adds a layer the rest of the app doesn't have: `domain/usecases/*UseCase` classes with `operator fun invoke(...)`, sitting between ViewModels and `TasbihRepository` (interface + `TasbihRepositoryImpl`). Persistence is Room (`tasbih_db`, version 1, `exportSchema = false`), seeded with five default dhikr strings in a `RoomDatabase.Callback.onCreate`. Bumping the schema requires a version bump + migration there. Dates are stored as ISO `yyyy-MM-dd` strings; `TasbihDates.kt` resolves today/yesterday into a `RelativeDay`.
 
+**Daily reminder** (`feature/tasbih/reminder`): turned on and timed in Settings → Notifications (`Screen.Notifications`, which also holds the Kahf reminder and a link to the system's notification settings for the app) or in onboarding's quick setup, stored in `Preferences` as `tasbih_reminder_enabled` + `tasbih_reminder_minutes` (minute of the day). It's a chain of one-time WorkManager jobs under one unique name, not a periodic job, so it doesn't drift from the chosen time: `TasbihReminderWorker` posts the notification, then enqueues the next day with `REPLACE`, which also cancels the run that's enqueuing it, so it has to be the worker's last step. `App.onCreate` re-enqueues with `KEEP` in case the chain was lost. Turning it on, like turning the Kahf reminder on, asks for `POST_NOTIFICATIONS` on API 33+ through `notificationToggle` (`:uicomponents`), called from the composable, not the ViewModel; a denial shows a snackbar that opens the app's notification settings. Turning a reminder off never asks. The notification opens `LaunchActivity` with `Const.FROM_TASBIH_REMINDER`, which forwards the extra so `MainActivity` pushes `Screen.TasbihList` over Home once, on a fresh start only.
+
 ---
 
 ## Conventions
 
 **Formatting belongs in the UI layer.** ViewModels and domain models keep raw data (`"04:00:10"` strings, minutes as `Int`, ISO dates). Composables read `LocalContext.current.is24HourFormat()` once and pass it to `TimeUtils.formatTime` / `TimeUtils.formatMinutes` at display time; counts go through `NumberFormatter.format`. Never pre-format in a ViewModel or store a formatted copy of a domain model in state.
+
+**Constants** are never declared at file level or in a companion object of the class that uses them. Each module has one const object at its root package: `Const` in `:core` (shared across modules: intent extras, `LOGCAT`, `MILLIS_IN_SECOND`, `MINUTES_IN_HOUR`), `Const` in `:data` (`tj.rsdevteam.inmuslim.data.Const`: prefs keys, `UNSET_ID`, network timeouts, `DEFAULT_TASBIH_REMINDER_MINUTES`), `AppConst`, `UiConst`, `OnboardingConst`, `TasbihConst`, `AnalyticsConst`. A value more than one module needs goes in `:core`'s `Const`, or in the lowest module that owns it; otherwise in the module's own object, `internal` unless another module reads it. Call sites import members (`import tj.rsdevteam.inmuslim.data.Const.UNSET_ID`), so the two `Const` objects never clash. An `object` or utils class (`DateUtils`, `TimeUtils`, `PrayerSchedule`) may keep its own `val`/`const val` inside it. Theme tokens (`Type.kt`, `Shape.kt`, `Theme.kt`), `LocalRouter`, `BuildVars` and the `AnalyticsParam`/`AnalyticsProperty` catalogues stay where they are.
 
 **Strings** all live in `:res` (`values/` is Tajik — the default — plus `values-en/` and `values-ru/`), named `<scope>_<kind>_<name>`: `base_*`, `common_*`, `tasbih_*` with kinds `title`, `action`, `description`, `prayer`, `other`. Add a new string to all three files. Don't create `values-tg/` by hand: the `generate<Variant>TajikStrings` task in `res/build.gradle.kts` generates it at build time from the translatable strings of `values/`. Android 13+ adds the device languages after the chosen app language and uses the first one that has its own folder, so without `values-tg/` choosing Tajik on an English or Russian phone falls through to `values-en`/`values-ru`. For the same reason `app/build.gradle.kts` turns off App Bundle language splits (`bundle.language.enableSplit = false`): with splits on, Play installs only the device's languages, so `values-tg/` would never reach an English or Russian phone. For text that must travel through non-Composable layers, use the `TextRes` sealed class (`Raw` / `Res` / `ResParams`) and resolve it with `TextRes.resolve()` or `Context.getTextRes(...)`.
 
@@ -168,6 +186,6 @@ Adds a layer the rest of the app doesn't have: `domain/usecases/*UseCase` classe
 
 ## Local Persistence
 
-`Preferences` (`:data`) wraps a single `prefs` SharedPreferences file: `region_id`, `user_id`, `firebase_token`, `review_shown`, `haptic_enabled`, `default_locale_applied`, `visit_date`, `visit_days`. `-1L` is the "unset" sentinel for the two IDs. `visit_date`/`visit_days` count the distinct days Home was opened; `UserRepository.shouldRequestReview()` asks for an in-app review from the third one.
+`Preferences` (`:data`) wraps a single `prefs` SharedPreferences file: `region_id`, `user_id`, `firebase_token`, `review_shown`, `haptic_enabled`, `kahf_reminder_enabled` (defaults to `true`), `tasbih_reminder_enabled` (defaults to `false`), `tasbih_reminder_minutes` (defaults to 20:00), `default_locale_applied`, `visit_date`, `visit_days`. `SettingsRepository` (`:data`) is the way to the toggles and the reminder time. `Const.UNSET_ID` (`:data`, `-1L`) is the "unset" sentinel for the two IDs. `visit_date`/`visit_days` count the distinct days Home was opened; `UserRepository.shouldRequestReview()` asks for an in-app review from the third one.
 
 `App.onCreate` runs `DefaultLocaleInitializer` once per install: on Android 13+, while `prefs` is still empty (a new install; an update from an older version already has data there and keeps its language) it sets the per-app language to `tg-TJ` via `LocaleManager` (the exact tag the system picker stores; it can't match a bare `tg`), unless Android restored a per-app language. Install timestamps aren't used: Play can update an app before its first launch. "Clear storage" counts as a new install, since Android wipes the per-app language along with the data. `default_locale_applied` is saved only once the language is set; a failure is swallowed and retried on the next launch while `prefs` is still empty. `LaunchActivity` declares `configChanges="locale|layoutDirection"` so the language change never restarts it. Below API 33 it does nothing, because "Change language" there opens the device-wide settings and the user couldn't switch back.

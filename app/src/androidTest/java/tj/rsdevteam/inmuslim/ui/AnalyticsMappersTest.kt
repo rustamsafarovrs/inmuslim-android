@@ -20,9 +20,11 @@ class AnalyticsMappersTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val controller = NavHostController(context).apply { navigatorProvider.addNavigator(ComposeNavigator()) }
         val graph = controller.createGraph(startDestination = Screen.Main) {
+            composable<Screen.Onboarding> {}
             composable<Screen.Main> {}
             composable<Screen.Regions> {}
             composable<Screen.Settings> {}
+            composable<Screen.Notifications> {}
             composable<Screen.TasbihList> {}
             composable<Screen.TasbihCalculator> {}
             composable<Screen.TasbihHistory> {}
@@ -30,9 +32,11 @@ class AnalyticsMappersTest {
         }
 
         val screens = listOf(
+            graph.findNode<Screen.Onboarding>(),
             graph.findNode<Screen.Main>(),
             graph.findNode<Screen.Regions>(),
             graph.findNode<Screen.Settings>(),
+            graph.findNode<Screen.Notifications>(),
             graph.findNode<Screen.TasbihList>(),
             graph.findNode<Screen.TasbihCalculator>(),
             graph.findNode<Screen.TasbihHistory>(),
@@ -41,9 +45,11 @@ class AnalyticsMappersTest {
 
         assertEquals(
             listOf(
+                AnalyticsScreen.ONBOARDING,
                 AnalyticsScreen.HOME,
                 AnalyticsScreen.REGIONS,
                 AnalyticsScreen.SETTINGS,
+                AnalyticsScreen.NOTIFICATIONS,
                 AnalyticsScreen.TASBIH_LIST,
                 AnalyticsScreen.TASBIH_CALCULATOR,
                 AnalyticsScreen.TASBIH_HISTORY,

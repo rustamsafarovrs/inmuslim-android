@@ -21,11 +21,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
-
-private const val SKELETON_ROWS = 5
-private const val SHIMMER_MIN_ALPHA = 0.55f
-private const val SHIMMER_HALF_MILLIS = 700
-private const val SHIMMER_STAGGER_MILLIS = 80
+import tj.rsdev.uicomponents.MihrabShape
+import tj.rsdev.uicomponents.segmentShape
+import tj.rsdevteam.inmuslim.AppConst.SHIMMER_HALF_MILLIS
+import tj.rsdevteam.inmuslim.AppConst.SHIMMER_MIN_ALPHA
+import tj.rsdevteam.inmuslim.AppConst.SHIMMER_STAGGER_MILLIS
+import tj.rsdevteam.inmuslim.AppConst.SKELETON_ROWS
 
 @Composable
 fun HomeSkeleton(modifier: Modifier = Modifier) {

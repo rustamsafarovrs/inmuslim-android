@@ -2,6 +2,20 @@ package tj.rsdevteam.inmuslim.data.preferences
 
 import android.content.Context
 import android.content.SharedPreferences
+import tj.rsdevteam.inmuslim.data.Const.DEFAULT_TASBIH_REMINDER_MINUTES
+import tj.rsdevteam.inmuslim.data.Const.KEY_HAPTIC_ENABLED
+import tj.rsdevteam.inmuslim.data.Const.PREFS_DEFAULT_LOCALE_APPLIED
+import tj.rsdevteam.inmuslim.data.Const.PREFS_FILE_NAME
+import tj.rsdevteam.inmuslim.data.Const.PREFS_FIREBASE_TOKEN
+import tj.rsdevteam.inmuslim.data.Const.PREFS_KAHF_REMINDER_ENABLED
+import tj.rsdevteam.inmuslim.data.Const.PREFS_REGION_ID
+import tj.rsdevteam.inmuslim.data.Const.PREFS_REVIEW_SHOWN
+import tj.rsdevteam.inmuslim.data.Const.PREFS_TASBIH_REMINDER_ENABLED
+import tj.rsdevteam.inmuslim.data.Const.PREFS_TASBIH_REMINDER_MINUTES
+import tj.rsdevteam.inmuslim.data.Const.PREFS_USER_ID
+import tj.rsdevteam.inmuslim.data.Const.PREFS_VISIT_DATE
+import tj.rsdevteam.inmuslim.data.Const.PREFS_VISIT_DAYS
+import tj.rsdevteam.inmuslim.data.Const.UNSET_ID
 
 /**
  * Created by Rustam Safarov on 8/13/23.
@@ -12,20 +26,6 @@ class Preferences(context: Context) {
 
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_FILE_NAME, Context.MODE_PRIVATE)
     private val editor: SharedPreferences.Editor = prefs.edit()
-
-    companion object {
-
-        const val PREFS_FILE_NAME = "prefs"
-
-        const val PREFS_REGION_ID = "region_id"
-        const val PREFS_USER_ID = "user_id"
-        const val PREFS_FIREBASE_TOKEN = "firebase_token"
-        const val PREFS_REVIEW_SHOWN = "review_shown"
-        const val KEY_HAPTIC_ENABLED = "haptic_enabled"
-        const val PREFS_DEFAULT_LOCALE_APPLIED = "default_locale_applied"
-        const val PREFS_VISIT_DATE = "visit_date"
-        const val PREFS_VISIT_DAYS = "visit_days"
-    }
 
     val isEmpty: Boolean
         get() = prefs.all.isEmpty()
@@ -48,17 +48,35 @@ class Preferences(context: Context) {
             editor.putInt(PREFS_VISIT_DAYS, value).apply()
         }
 
+    var isKahfReminderEnabled: Boolean
+        get() = prefs.getBoolean(PREFS_KAHF_REMINDER_ENABLED, true)
+        set(value) {
+            editor.putBoolean(PREFS_KAHF_REMINDER_ENABLED, value).apply()
+        }
+
+    var isTasbihReminderEnabled: Boolean
+        get() = prefs.getBoolean(PREFS_TASBIH_REMINDER_ENABLED, false)
+        set(value) {
+            editor.putBoolean(PREFS_TASBIH_REMINDER_ENABLED, value).apply()
+        }
+
+    var tasbihReminderMinutes: Int
+        get() = prefs.getInt(PREFS_TASBIH_REMINDER_MINUTES, DEFAULT_TASBIH_REMINDER_MINUTES)
+        set(value) {
+            editor.putInt(PREFS_TASBIH_REMINDER_MINUTES, value).apply()
+        }
+
     fun saveRegionId(id: Long) {
         editor.putLong(PREFS_REGION_ID, id).apply()
     }
 
-    fun getRegionId(): Long = prefs.getLong(PREFS_REGION_ID, -1)
+    fun getRegionId(): Long = prefs.getLong(PREFS_REGION_ID, UNSET_ID)
 
     fun saveUserId(id: Long) {
         editor.putLong(PREFS_USER_ID, id).apply()
     }
 
-    fun getUserId() = prefs.getLong(PREFS_USER_ID, -1)
+    fun getUserId() = prefs.getLong(PREFS_USER_ID, UNSET_ID)
 
     fun saveFirebaseToken(token: String) {
         editor.putString(PREFS_FIREBASE_TOKEN, token).apply()

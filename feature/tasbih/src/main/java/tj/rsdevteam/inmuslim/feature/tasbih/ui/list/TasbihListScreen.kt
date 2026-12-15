@@ -23,6 +23,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,6 +34,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tj.rsdev.uicomponents.appbar.LargeTopAppBar
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
@@ -40,14 +43,14 @@ import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
 import tj.rsdevteam.inmuslim.feature.tasbih.data.models.Tasbih
 import tj.rsdevteam.inmuslim.res.R
-import tj.rstech.uicomponents.appbar.LargeTopAppBar
 
 @Composable
 fun TasbihListScreen() {
     val router = LocalRouter.current
     val viewModel: TasbihListViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     TasbihListScreen(
-        state = viewModel.state,
+        state = state,
         didClickBack = { router.navigateUp() },
         didSelectTasbih = { router.navigate(Screen.TasbihCalculator(it.id)) },
         didClickHistory = { router.navigate(Screen.TasbihHistory) },

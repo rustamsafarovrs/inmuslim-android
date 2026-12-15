@@ -13,14 +13,18 @@ plugins {
 
 android {
     namespace = "tj.rsdevteam.inmuslim"
-    compileSdk = libs.versions.androidSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.androidSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "tj.rsdevteam.inmuslim"
         minSdk = libs.versions.androidMinSdk.get().toInt()
         targetSdk = libs.versions.androidSdk.get().toInt()
-        versionCode = 10
-        versionName = "1.5.0"
+        versionCode = 11
+        versionName = "1.6.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
         manifestPlaceholders["appName"] = "@string/app_name"
@@ -118,15 +122,10 @@ dependencies {
     ksp(libs.dagger.hilt.compiler)
     ksp(libs.dagger.hilt.android.compiler)
     implementation(libs.dagger.hilt.navigation)
+    implementation(libs.androidx.hilt.work)
+    implementation(libs.androidx.work.runtime.ktx)
 
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.moshi)
-    implementation(libs.retrofit.adapters.result)
-    implementation(libs.moshi)
-    implementation(libs.moshi.kotlin)
-    ksp(libs.moshi.kotlin.codegen)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.messaging)
@@ -140,5 +139,6 @@ dependencies {
     implementation(project(":data"))
     implementation(project(":res"))
     implementation(project(":uicomponents"))
+    implementation(project(":feature:onboarding"))
     implementation(project(":feature:tasbih"))
 }

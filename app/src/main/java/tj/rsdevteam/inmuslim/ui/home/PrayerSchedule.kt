@@ -1,7 +1,9 @@
 package tj.rsdevteam.inmuslim.ui.home
 
+import tj.rsdev.uicomponents.Prayer
+import tj.rsdev.uicomponents.timeOf
+import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.data.models.Timing
-import tj.rsdevteam.inmuslim.utils.TimeUtils
 
 object PrayerSchedule {
 

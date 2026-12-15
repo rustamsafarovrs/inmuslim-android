@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,23 +43,30 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tj.rsdev.uicomponents.PrayerIcon
+import tj.rsdev.uicomponents.StarBadge
+import tj.rsdev.uicomponents.UiConst.ArabicFontFamily
+import tj.rsdev.uicomponents.UiConst.TABULAR_NUMBERS
+import tj.rsdev.uicomponents.girihPath
+import tj.rsdev.uicomponents.highlightColors
+import tj.rsdev.uicomponents.isDarkScheme
+import tj.rsdev.uicomponents.mihrabPath
+import tj.rsdevteam.inmuslim.AppConst.FRAME_ALPHA_ACTIVE
+import tj.rsdevteam.inmuslim.AppConst.FRAME_ALPHA_IDLE
+import tj.rsdevteam.inmuslim.AppConst.FrameDashOff
+import tj.rsdevteam.inmuslim.AppConst.FrameDashOn
+import tj.rsdevteam.inmuslim.AppConst.FrameInset
+import tj.rsdevteam.inmuslim.AppConst.FrameStroke
+import tj.rsdevteam.inmuslim.AppConst.HeroMinHeight
+import tj.rsdevteam.inmuslim.AppConst.OutlineWidth
+import tj.rsdevteam.inmuslim.AppConst.PATTERN_ALPHA
+import tj.rsdevteam.inmuslim.AppConst.PATTERN_DEPTH
+import tj.rsdevteam.inmuslim.AppConst.PULSE_ALPHA
+import tj.rsdevteam.inmuslim.AppConst.PULSE_MILLIS
+import tj.rsdevteam.inmuslim.AppConst.PULSE_SCALE
+import tj.rsdevteam.inmuslim.AppConst.TRACK_ALPHA
+import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.res.R
-import tj.rsdevteam.inmuslim.utils.TimeUtils
-
-private const val PATTERN_ALPHA = 0.2f
-private const val PATTERN_DEPTH = 0.62f
-private const val FRAME_ALPHA_ACTIVE = 0.28f
-private const val FRAME_ALPHA_IDLE = 0.6f
-private const val PULSE_ALPHA = 0.6f
-private const val PULSE_SCALE = 2.8f
-private const val PULSE_MILLIS = 1600
-
-private val HeroMinHeight = 344.dp
-private val FrameInset = 10.dp
-private val FrameStroke = 1.5.dp
-private val FrameDashOn = 5.dp
-private val FrameDashOff = 6.dp
-private val OutlineWidth = 1.5.dp
 
 @Immutable
 private data class HeroColors(
@@ -282,9 +290,10 @@ private fun HeroProgress(hero: PrayerHero, is24Hour: Boolean, color: Color) {
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
     ) {
         Text(text = TimeUtils.formatMinutes(hero.startInMinutes, is24Hour), style = style, color = color, maxLines = 1)
-        WavyProgress(
-            progress = hero.progress,
+        LinearWavyProgressIndicator(
+            progress = { hero.progress },
             color = color,
+            trackColor = color.copy(alpha = TRACK_ALPHA),
             modifier = Modifier
                 .weight(1f, fill = false)
                 .widthIn(max = 236.dp)

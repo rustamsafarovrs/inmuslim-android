@@ -45,6 +45,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
@@ -56,9 +57,10 @@ import tj.rsdevteam.inmuslim.res.R
 fun TasbihScreen() {
     val router = LocalRouter.current
     val viewModel: TasbihViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val tasbihId = router.toRoute<Screen.TasbihCalculator>().tasbihId
     TasbihScreen(
-        state = viewModel.state,
+        state = state,
         handleEvent = viewModel::handleEvent,
         didClickBack = router::navigateUp,
         didClickEntryHistory = { router.navigate(Screen.TasbihEntryHistory(tasbihId)) },

@@ -29,6 +29,22 @@
     <string name="base_description_timing_source">Вақтҳои намоз аз сомонаи shuroiulamo.tj гирифта шудаанд</string>
     <string name="base_description_update_downloaded">Навсозии барнома зеркашӣ шуд</string>
     <string name="base_action_update_install">Насб кардан</string>
+    <string name="base_other_onboarding_step">Қадами %1$d аз %2$d</string>
+    <string name="base_action_get_started">Оғози истифода</string>
+    <string name="base_title_welcome">Хуш омадед</string>
+    <string name="base_description_welcome">Вақти намоз ва тасбеҳ — дар як барнома</string>
+    <string name="base_title_your_city">Шаҳри шумо</string>
+    <string name="base_description_your_city">Вақти намоз барои ин минтақа ҳисоб карда мешавад.</string>
+    <string name="base_hint_search_city">Ҷустуҷӯи шаҳр</string>
+    <string name="base_other_no_city_found">Шаҳр ёфт нашуд</string>
+    <string name="base_title_quick_setup">Танзимоти аввалия</string>
+    <string name="base_description_quick_setup">Инро баъдтар дар «Танзимот» тағйир додан мумкин аст.</string>
+    <string name="base_title_reminders">Ёдоварӣ</string>
+    <string name="base_title_friday">Ҷумъа</string>
+    <string name="base_title_kahf_reminder">Ёдоварии сураи «Каҳф»</string>
+    <string name="base_description_kahf_reminder">Ҳар рӯзи ҷумъа</string>
+    <string name="base_title_all_set">Омода аст!</string>
+    <string name="base_description_all_set">Вақтҳои имрӯза барои шумо тайёр аст.</string>
 
     <!-- Common -->
     <string name="common_common_push_notifications" translatable="false">Push-notifications</string>
@@ -44,6 +60,26 @@
     <string name="common_action_ok">Хуб</string>
     <string name="common_description_no_connection">Пайвастшавӣ ба интернет нест</string>
     <string name="common_description_unknown_error">Хатогӣ рух дод. Баъдтар дубора кӯшиш кунед.</string>
+    <string name="common_action_back">Бозгашт</string>
+    <string name="common_action_continue">Давом додан</string>
+    <string name="common_action_clear">Пок кардан</string>
+    <string name="common_action_retry">Дубора кӯшиш кунед</string>
+    <string name="common_action_open_settings">Танзимот</string>
+    <string name="common_description_notifications_blocked">Барои гирифтани ёдовариҳо огоҳиномаҳоро иҷозат диҳед</string>
+    <string name="common_title_notifications">Огоҳиномаҳо</string>
+    <string name="common_description_notifications">Ёдовариҳо ва огоҳиномаҳои барнома</string>
+    <string name="common_title_system">Система</string>
+    <string name="common_action_notification_settings">Танзимоти огоҳиномаҳо</string>
+    <string name="common_description_notification_settings">Садо, ларзиш ва ғайра дар танзимоти система</string>
+    <string name="common_description_notifications_off">Огоҳиномаҳо хомӯшанд, ёдовариҳо намеоянд</string>
+    <string name="common_title_choose_language">Забони барномаро интихоб кунед</string>
+    <string name="common_other_language_tajik" translatable="false">Тоҷикӣ</string>
+    <string name="common_other_language_russian" translatable="false">Русский</string>
+    <string name="common_other_language_english" translatable="false">English</string>
+    <string name="common_other_language_code_tajik" translatable="false">TJ</string>
+    <string name="common_other_language_code_russian" translatable="false">RU</string>
+    <string name="common_other_language_code_english" translatable="false">EN</string>
+    <string name="common_other_salaam_arabic" translatable="false">السلام عليكم</string>
 
     <!-- Tasbih -->
     <string name="tasbih_title_tasbih">Тасбеҳ</string>
@@ -65,4 +101,13 @@
     <string name="tasbih_other_days">Рӯзҳо</string>
     <string name="tasbih_other_best">Беҳтарин</string>
     <string name="tasbih_description_no_history">Тасбеҳҳои шумурдаатон дар ин ҷо намоён мешаванд</string>
+    <string name="tasbih_title_haptic">Ларзиш ҳангоми тасбеҳ</string>
+    <string name="tasbih_description_haptic">Ҳар ламс бо ларзиш ҳис мешавад</string>
+    <string name="tasbih_title_tip">Тасбеҳ дар дасти шумост</string>
+    <string name="tasbih_description_tip">Барои шумориши зикр тугмаи болои экранро истифода баред</string>
+    <string name="tasbih_title_reminder">Ёдоварии тасбеҳ</string>
+    <string name="tasbih_description_reminder">Ҳар рӯз дар вақти интихобкардаатон</string>
+    <string name="tasbih_title_reminder_time">Вақти ёдоварӣ</string>
+    <string name="tasbih_title_reminder_notification">Вақти зикр</string>
+    <string name="tasbih_description_reminder_notification">Чанд лаҳза барои тасбеҳ ҷудо кунед</string>
 </resources>

@@ -8,9 +8,11 @@ package tj.rsdevteam.inmuslim.analytics
  */
 public enum class AnalyticsScreen(public val screenName: String) {
 
+    ONBOARDING("onboarding"),
     HOME("home"),
     REGIONS("regions"),
     SETTINGS("settings"),
+    NOTIFICATIONS("notifications"),
     TASBIH_LIST("tasbih_list"),
     TASBIH_CALCULATOR("tasbih_calculator"),
     TASBIH_HISTORY("tasbih_history"),

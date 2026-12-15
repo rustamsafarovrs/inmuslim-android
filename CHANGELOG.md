@@ -1,15 +1,34 @@
 # Inmuslim Changelog
 
+## 1.6.0
+
+* New Features:
+  * Onboarding.
+  * Notifications screen in Settings.
+  * Daily tasbih reminder.
+  * Tasbih haptics toggle.
+* Updates:
+  * Ask notification permission when enabling reminders.
+  * New screen transitions.
+* Health:
+  * Update AGP and dependencies.
+  * New data and onboarding modules.
+  * New analytics events.
+
 ## 1.5.0
 
 * Updates:
-  * New installs start in Tajik regardless of the device language (Android 13+).
-  * Redesigned home screen: the current or next prayer with a live countdown, and the day's schedule grouped around sunrise and sunset.
+  * Redesigned home screen.
+  * Tajik as default language for new installs.
 * Bug Fixes:
-  * Choosing Tajik as the app language now shows the app in Tajik instead of the device's English or Russian.
-  * Error messages are shown in the app's language instead of English.
-  * Prayer times switch to the new day's times at midnight, and a failed load is retried when the app is opened again.
-  * The rating prompt waits until the app has been used on three different days instead of appearing right after setup.
+  * Fix Tajik language on English and Russian devices.
+  * Fix error messages language.
+  * Fix prayer times not updating at midnight.
+  * Fix rating prompt showing too early.
+* Health:
+  * Update AGP and dependencies.
+  * Unit and instrumented tests.
+  * Architecture guide.
 
 ## 1.4.0
 

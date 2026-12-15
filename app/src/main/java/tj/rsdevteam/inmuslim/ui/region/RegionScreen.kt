@@ -19,6 +19,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -27,6 +28,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tj.rsdev.uicomponents.PrimaryButton
+import tj.rsdev.uicomponents.ProgressIndicator
+import tj.rsdev.uicomponents.bottomsheet.error.ErrorBottomSheet
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
@@ -35,9 +40,6 @@ import tj.rsdevteam.inmuslim.data.models.Region
 import tj.rsdevteam.inmuslim.res.R
 import tj.rsdevteam.inmuslim.ui.MainActivity
 import tj.rsdevteam.inmuslim.utils.findActivity
-import tj.rstech.uicomponents.PrimaryButton
-import tj.rstech.uicomponents.ProgressIndicator
-import tj.rstech.uicomponents.bottomsheet.error.ErrorBottomSheet
 
 /**
  * Created by Rustam Safarov on 14/08/23.
@@ -50,9 +52,10 @@ fun RegionScreen() {
     val context = LocalContext.current
     val hasBackStack = router.controller.previousBackStackEntry != null
     val viewModel: RegionViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     RegionScreen(
-        state = viewModel.state,
+        state = state,
         showBackButton = hasBackStack,
         handleEvent = { viewModel.handleEvent(it) },
         didClickBack = { router.navigateUp() },

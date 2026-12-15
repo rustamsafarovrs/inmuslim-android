@@ -12,13 +12,13 @@ import tj.rsdevteam.inmuslim.analytics.AnalyticsProperty
 import tj.rsdevteam.inmuslim.analytics.FakeAnalyticsTracker
 import tj.rsdevteam.inmuslim.core.TextRes
 import tj.rsdevteam.inmuslim.core.testing.MainDispatcherRule
+import tj.rsdevteam.inmuslim.data.api.FakeApi
 import tj.rsdevteam.inmuslim.data.models.Region
 import tj.rsdevteam.inmuslim.data.models.api.GetRegionsDTO
 import tj.rsdevteam.inmuslim.data.models.api.RegionDTO
 import tj.rsdevteam.inmuslim.data.preferences.inMemoryPreferences
 import tj.rsdevteam.inmuslim.data.repositories.ErrorHandler
 import tj.rsdevteam.inmuslim.data.repositories.RegionRepository
-import tj.rsdevteam.inmuslim.fakes.FakeApi
 import tj.rsdevteam.inmuslim.res.R
 import java.net.UnknownHostException
 
@@ -37,7 +37,7 @@ class RegionViewModelTest {
 
     private fun viewModel() = RegionViewModel(analytics, RegionRepository(api, preferences, ErrorHandler()))
 
-    private fun RegionViewModel.region(id: Long): Region = state.list.single { it.id == id }
+    private fun RegionViewModel.region(id: Long): Region = state.value.list.single { it.id == id }
 
     @Test
     fun `lists the regions and reports how many loaded`() {
@@ -45,8 +45,8 @@ class RegionViewModelTest {
 
         val viewModel = viewModel()
 
-        assertEquals(listOf(Region(1, "Dushanbe"), Region(2, "Khujand")), viewModel.state.list)
-        assertFalse(viewModel.state.showLoading)
+        assertEquals(listOf(Region(1, "Dushanbe"), Region(2, "Khujand")), viewModel.state.value.list)
+        assertFalse(viewModel.state.value.showLoading)
         assertEquals(listOf(AnalyticsEvent.RegionsLoaded(2)), analytics.events)
     }
 
@@ -55,11 +55,11 @@ class RegionViewModelTest {
         api.regions = regionsResponse
         api.holdResponses()
         val viewModel = viewModel()
-        assertTrue(viewModel.state.showLoading)
+        assertTrue(viewModel.state.value.showLoading)
 
         api.releaseResponses()
 
-        assertFalse(viewModel.state.showLoading)
+        assertFalse(viewModel.state.value.showLoading)
     }
 
     @Test
@@ -68,7 +68,7 @@ class RegionViewModelTest {
 
         val viewModel = viewModel()
 
-        assertEquals(TextRes.Res(R.string.common_description_no_connection), viewModel.state.sheetConfig?.msg)
+        assertEquals(TextRes.Res(R.string.common_description_no_connection), viewModel.state.value.sheetConfig?.msg)
         assertEquals(listOf(AnalyticsEvent.RegionsLoadFailed("No internet connection")), analytics.events)
     }
 
@@ -76,11 +76,11 @@ class RegionViewModelTest {
     fun `dismissing the error hides it`() {
         api.regions = Result.failure(UnknownHostException())
         val viewModel = viewModel()
-        assertNotNull(viewModel.state.sheetConfig)
+        assertNotNull(viewModel.state.value.sheetConfig)
 
         viewModel.handleEvent(RegionUIEvent.DismissDialog)
 
-        assertNull(viewModel.state.sheetConfig)
+        assertNull(viewModel.state.value.sheetConfig)
     }
 
     @Test
@@ -91,7 +91,7 @@ class RegionViewModelTest {
         api.regions = regionsResponse
         viewModel.handleEvent(RegionUIEvent.GetRegions)
 
-        assertEquals(2, viewModel.state.list.size)
+        assertEquals(2, viewModel.state.value.list.size)
     }
 
     @Test

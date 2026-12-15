@@ -8,7 +8,11 @@ plugins {
 
 android {
     namespace = "tj.rsdevteam.inmuslim.feature.tasbih"
-    compileSdk = libs.versions.androidSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.androidSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidSdkMinor.get().toInt()
+        }
+    }
     defaultConfig {
         minSdk = libs.versions.androidMinSdk.get().toInt()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -57,6 +61,8 @@ dependencies {
     ksp(libs.dagger.hilt.compiler)
     ksp(libs.dagger.hilt.android.compiler)
     implementation(libs.dagger.hilt.navigation)
+    implementation(libs.androidx.hilt.work)
+    implementation(libs.androidx.work.runtime.ktx)
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

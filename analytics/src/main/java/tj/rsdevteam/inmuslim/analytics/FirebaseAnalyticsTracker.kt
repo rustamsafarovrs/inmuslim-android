@@ -5,6 +5,8 @@ import android.os.Bundle
 import androidx.core.os.bundleOf
 import com.google.firebase.analytics.FirebaseAnalytics
 import dagger.hilt.android.qualifiers.ApplicationContext
+import tj.rsdevteam.inmuslim.analytics.AnalyticsConst.MAX_PROPERTY_VALUE_LENGTH
+import tj.rsdevteam.inmuslim.analytics.AnalyticsConst.MAX_VALUE_LENGTH
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -57,14 +59,5 @@ public class FirebaseAnalyticsTracker @Inject constructor(
             is Double -> putDouble(key, value)
             else -> putString(key, value.toString().take(MAX_VALUE_LENGTH))
         }
-    }
-
-    private companion object {
-
-        /** Firebase caps an event parameter's string value at 100 characters. */
-        const val MAX_VALUE_LENGTH = 100
-
-        /** A user property value has a tighter cap, and Firebase drops a longer one outright. */
-        const val MAX_PROPERTY_VALUE_LENGTH = 36
     }
 }
