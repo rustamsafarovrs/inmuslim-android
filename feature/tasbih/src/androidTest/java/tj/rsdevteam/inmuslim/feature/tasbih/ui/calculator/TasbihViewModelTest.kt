@@ -1,6 +1,5 @@
 package tj.rsdevteam.inmuslim.feature.tasbih.ui.calculator
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -55,13 +54,13 @@ class TasbihViewModelTest {
 
     private fun openTasbih(): TasbihViewModel {
         viewModel = TasbihViewModel(
+            tasbihId,
             analytics,
             GetTasbihUseCase(repository),
             IncrementTasbihUseCase(repository),
             ResetTasbihUseCase(repository),
             SetHapticEnabledUseCase(repository),
             IsHapticEnabledUseCase(repository),
-            SavedStateHandle(mapOf("tasbihId" to tasbihId)),
         )
         awaitUntil({ viewModel.state.value }) { it.name.isNotEmpty() }
         return viewModel

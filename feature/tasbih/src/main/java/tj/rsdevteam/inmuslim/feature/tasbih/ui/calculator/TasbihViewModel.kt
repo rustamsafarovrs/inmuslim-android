@@ -1,9 +1,10 @@
 package tj.rsdevteam.inmuslim.feature.tasbih.ui.calculator
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,27 +14,28 @@ import kotlinx.coroutines.launch
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
 import tj.rsdevteam.inmuslim.core.Resource
-import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.feature.tasbih.domain.usecases.GetTasbihUseCase
 import tj.rsdevteam.inmuslim.feature.tasbih.domain.usecases.IncrementTasbihUseCase
 import tj.rsdevteam.inmuslim.feature.tasbih.domain.usecases.IsHapticEnabledUseCase
 import tj.rsdevteam.inmuslim.feature.tasbih.domain.usecases.ResetTasbihUseCase
 import tj.rsdevteam.inmuslim.feature.tasbih.domain.usecases.SetHapticEnabledUseCase
-import javax.inject.Inject
 
 @Suppress("LongParameterList")
-@HiltViewModel
-class TasbihViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = TasbihViewModel.Factory::class)
+class TasbihViewModel @AssistedInject constructor(
+    @Assisted private val tasbihId: Long,
     private val analytics: AnalyticsTracker,
     private val getTasbihUseCase: GetTasbihUseCase,
     private val incrementTasbihUseCase: IncrementTasbihUseCase,
     private val resetTasbihUseCase: ResetTasbihUseCase,
     private val setHapticEnabledUseCase: SetHapticEnabledUseCase,
     isHapticEnabledUseCase: IsHapticEnabledUseCase,
-    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    private val tasbihId = savedStateHandle.toRoute<Screen.TasbihCalculator>().tasbihId
+    @AssistedFactory
+    interface Factory {
+        fun create(tasbihId: Long): TasbihViewModel
+    }
 
     private val _state = MutableStateFlow(TasbihScreenState(hapticEnabled = isHapticEnabledUseCase()))
     val state = _state.asStateFlow()

@@ -54,7 +54,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.ui.test.manifest)
-    implementation(libs.androidx.navigation.compose)
+    api(libs.androidx.navigation3.runtime)
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit)

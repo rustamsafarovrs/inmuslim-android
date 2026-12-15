@@ -22,7 +22,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ./gradlew :feature:tasbih:testDebugUnitTest  # one module's unit tests
 ./gradlew :feature:tasbih:testDebugUnitTest --tests '*TasbihDatesTest'         # one class
 ./gradlew :feature:tasbih:testDebugUnitTest --tests '*GetTasbihUseCaseTest.<method>'  # one test
-./gradlew connectedDebugAndroidTest           # instrumented tests (Room, SavedStateHandle VMs) — needs a device
+./gradlew connectedDebugAndroidTest           # instrumented tests (Room-backed DAO, repository, VMs) — needs a device
 ./gradlew detekt                             # all modules
 ./gradlew :app:detekt --auto-correct         # formatting rules are auto-fixable
 ./gradlew lint                               # warningsAsErrors = true
@@ -94,7 +94,7 @@ Composable  →  *UIEvent  →  ViewModel  →  UseCase (tasbih) / Repository  �
 
 ### Screen composable pattern
 
-Every screen is a **pair** of composables — a public no-arg one that wires up DI/navigation, and a private stateless one with default-valued lambdas so `@Preview` works:
+Every screen is a **pair** of composables — a public one (no args, or only its route's arguments, e.g. `TasbihScreen(tasbihId)`) that wires up DI/navigation, and a private stateless one with default-valued lambdas so `@Preview` works:
 
 ```kotlin
 @Composable
@@ -121,7 +121,7 @@ Navigation callbacks are named `didClickX` / `didSelectX`; UI events are named `
 
 ### Navigation
 
-Type-safe Navigation Compose. Routes are `@Serializable` objects/data classes in `core/router/Screen.kt`; the graph lives in `MainActivity.Navigation()` using `screen<Screen.X>` (`ui/NavTransitions.kt`), not `composable<>`: it wraps the destination in `OpaqueScreen`, so no screen shows the one beneath it. The NavHost's transitions copy One UI 9's activity transitions (`samsung_activity_*` in Samsung's `framework-res`): the new screen slides in full-width over the old one, which shifts 120dp and dims 18% in the first 150ms; open is 450ms and close is 400ms, each with its own curve (`AppConst`). The dim is the screen fading over the NavHost's black background. Swipe-back plays the same close transition through `predictivePopEnterTransition`/`predictivePopExitTransition`; without them Navigation's default shrinks the closing screen to 70%. Navigation goes through `Router` (`navigate`, `navigateUp`, `navigateAsRoot`, `navigateWithReplace`, `popUpToMain`, `toRoute<T>()`), obtained from `LocalRouter.current` — never inject or pass a `NavController`. Adding a screen means: new `Screen` entry + `screen<>` registration in `MainActivity`.
+Navigation 3. Routes are `@Serializable` data objects/data classes in `core/router/Screen.kt`, a sealed class implementing `NavKey`; they must stay `data` so their `toString()` (Nav3's default content key, which keys saved state and ViewModels) is stable across process death. The back stack is `rememberNavBackStack(startDestination)` in `MainActivity`, shown by a `NavDisplay` in `MainActivity.Navigation()` whose `entryProvider` uses `screen<Screen.X>` (`ui/NavTransitions.kt`), not `entry<>`: it wraps the destination in `OpaqueScreen`, so no screen shows the one beneath it. `rememberViewModelStoreNavEntryDecorator()` scopes each screen's ViewModels to its entry. The NavDisplay's transitions copy One UI 9's activity transitions (`samsung_activity_*` in Samsung's `framework-res`): the new screen slides in full-width over the old one, which shifts 120dp and dims 18% in the first 150ms; open is 450ms and close is 400ms, each with its own curve (`AppConst`). The dim is the screen fading over the NavDisplay's black background. Swipe-back plays the same close transition through `predictivePopTransitionSpec`. Navigation goes through `Router` (`navigate`, `navigateUp`, `navigateAsRoot`, `canNavigateUp`, `currentScreen`), obtained from `LocalRouter.current` — never pass the back stack itself around. `navigate` ignores a route that is already on top, because the same key twice on the stack would share saved state and a ViewModel store. Route arguments reach a screen through its `screen<>` lambda (`screen<Screen.TasbihCalculator> { TasbihScreen(it.tasbihId) }`), and its ViewModel through Hilt assisted injection: `@HiltViewModel(assistedFactory = …)`, `@Assisted` constructor parameter, `hiltViewModel<VM, VM.Factory> { it.create(id) }`. Adding a screen means: new `Screen` entry + `screen<>` registration in `MainActivity`.
 
 `LaunchActivity` is the launcher; it decides via `LaunchViewModel` whether onboarding is needed (no region saved yet) and starts `MainActivity` with the `Const.OPEN_ONBOARDING` extra, which selects `Screen.Onboarding` vs `Screen.Main` as start destination.
 
@@ -131,7 +131,7 @@ Type-safe Navigation Compose. Routes are `@Serializable` objects/data classes in
 
 ### DI
 
-Hilt everywhere. `@HiltViewModel` ViewModels, `hiltViewModel()` in composables, `@AndroidEntryPoint` activities, `@HiltAndroidApp` on `App`. Modules are per-concern and per-module: `app/di/modules/AppModule` (`WallClock`), `data/di/NetworkModule` (Moshi, OkHttp, Retrofit, `Api`, `ErrorHandler`), `data/di/DataModule` (`Preferences`), `feature/tasbih/di/DatabaseModule` (Room), `RepositoryModule` (`@Binds` interface → impl) and `ReminderModule` (binds `:core`'s `TasbihReminderScheduler` to WorkManager, so onboarding can schedule without depending on `:feature:tasbih`). Workers are `@HiltWorker`s: `App` is the WorkManager `Configuration.Provider` (with `HiltWorkerFactory`), so the manifest removes WorkManager's default `androidx.startup` initializer.
+Hilt everywhere. `@HiltViewModel` ViewModels, `hiltViewModel()` (from `androidx.hilt.lifecycle.viewmodel.compose`) in composables, `@AndroidEntryPoint` activities, `@HiltAndroidApp` on `App`. Modules are per-concern and per-module: `app/di/modules/AppModule` (`WallClock`), `data/di/NetworkModule` (Moshi, OkHttp, Retrofit, `Api`, `ErrorHandler`), `data/di/DataModule` (`Preferences`), `feature/tasbih/di/DatabaseModule` (Room), `RepositoryModule` (`@Binds` interface → impl) and `ReminderModule` (binds `:core`'s `TasbihReminderScheduler` to WorkManager, so onboarding can schedule without depending on `:feature:tasbih`). Workers are `@HiltWorker`s: `App` is the WorkManager `Configuration.Provider` (with `HiltWorkerFactory`), so the manifest removes WorkManager's default `androidx.startup` initializer.
 
 ### Networking
 
@@ -155,7 +155,7 @@ sealed catalogue of every event — adding a case there is how you add an event,
 in one reviewable file. Inject `AnalyticsTracker` into the ViewModel and log from `handleEvent` or
 `init`; screen views are *not* logged per screen, `MainActivity.TrackScreenViews` reports them
 centrally off the nav back stack, so a new screen needs a new `AnalyticsScreen` entry and a branch in
-`NavDestination.toAnalyticsScreen()`. `FirebaseAnalyticsTracker` is the only class touching the
+`Screen.toAnalyticsScreen()` (an exhaustive `when`, so a missing branch doesn't compile). `FirebaseAnalyticsTracker` is the only class touching the
 Firebase SDK. Event names must be snake_case, ≤ 40 chars and never prefixed `firebase_`/`google_`/`ga_`.
 
 Identity is separate from events: `setUserId` and `setUserProperty(AnalyticsProperty.REGION_ID, …)`

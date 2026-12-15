@@ -60,7 +60,7 @@ The module applies the Compose compiler plugin, which also runs on the test fixt
 - **Unparseable input to `DateUtils`.** The `catch` branch calls `android.util.Log.e`, which throws
   "Method … not mocked" on the JVM. That branch can only be tested on a device, or after enabling
   `unitTests.isReturnDefaultValues`.
-- `Router` needs a `NavHostController`. `TextRes` resolution needs a `Context`. `theme/` is
+- `Router`, a thin wrapper over Navigation 3's back stack. `TextRes` resolution needs a `Context`. `theme/` is
   Compose UI.
 - `Resource`, `BaseState`, `TitleValue` and `Screen` are plain data with no logic.
 - `setAppLanguage`, which changes the per-app language through `LocaleManager` (API 33+),

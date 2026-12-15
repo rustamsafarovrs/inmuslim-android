@@ -45,9 +45,11 @@ import tj.rsdevteam.inmuslim.feature.tasbih.ui.common.HistorySummaryCard
 import tj.rsdevteam.inmuslim.res.R
 
 @Composable
-fun TasbihEntryHistoryScreen() {
+fun TasbihEntryHistoryScreen(tasbihId: Long) {
     val router = LocalRouter.current
-    val viewModel: TasbihEntryHistoryViewModel = hiltViewModel()
+    val viewModel = hiltViewModel<TasbihEntryHistoryViewModel, TasbihEntryHistoryViewModel.Factory> {
+        it.create(tasbihId)
+    }
     val state by viewModel.state.collectAsStateWithLifecycle()
     TasbihEntryHistoryScreen(
         state = state,

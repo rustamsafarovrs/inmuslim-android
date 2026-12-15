@@ -44,7 +44,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
@@ -54,11 +54,10 @@ import tj.rsdevteam.inmuslim.core.utils.NumberFormatter
 import tj.rsdevteam.inmuslim.res.R
 
 @Composable
-fun TasbihScreen() {
+fun TasbihScreen(tasbihId: Long) {
     val router = LocalRouter.current
-    val viewModel: TasbihViewModel = hiltViewModel()
+    val viewModel = hiltViewModel<TasbihViewModel, TasbihViewModel.Factory> { it.create(tasbihId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val tasbihId = router.toRoute<Screen.TasbihCalculator>().tasbihId
     TasbihScreen(
         state = state,
         handleEvent = viewModel::handleEvent,

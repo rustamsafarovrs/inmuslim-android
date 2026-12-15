@@ -17,13 +17,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
 import tj.rsdevteam.inmuslim.AppConst.NavShift
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
@@ -71,8 +75,8 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             InmuslimTheme {
-                val navController = rememberNavController()
-                val router = remember(navController) { Router(navController) }
+                val backStack = rememberNavBackStack(startDestination)
+                val router = remember(backStack) { Router(backStack) }
 
                 CompositionLocalProvider(LocalRouter provides router) {
                     Surface(
@@ -80,7 +84,7 @@ class MainActivity : ComponentActivity() {
                         color = MaterialTheme.colorScheme.background,
                     ) {
                         Box(modifier = Modifier.fillMaxSize()) {
-                            Navigation(startDestination, openTasbihList)
+                            Navigation(openTasbihList)
                             TrackScreenViews(analytics)
                             UpdateDownloadedSnackbar(
                                 isUpdateDownloaded = inAppUpdateManager.isUpdateDownloaded,
@@ -101,9 +105,7 @@ class MainActivity : ComponentActivity() {
 private fun TrackScreenViews(analytics: AnalyticsTracker) {
     val router = LocalRouter.current
     LaunchedEffect(key1 = router) {
-        router.controller.currentBackStackEntryFlow.collect { entry ->
-            entry.destination.toAnalyticsScreen()?.let { analytics.logScreenView(it) }
-        }
+        snapshotFlow { router.currentScreen }.collect { analytics.logScreenView(it.toAnalyticsScreen()) }
     }
 }
 
@@ -134,30 +136,32 @@ private fun UpdateDownloadedSnackbar(
 }
 
 @Composable
-fun Navigation(startDestination: Screen, openTasbihList: Boolean = false) {
+fun Navigation(openTasbihList: Boolean = false) {
     val router = LocalRouter.current
     val shift = with(LocalDensity.current) { NavShift.roundToPx() }
-    NavHost(
-        navController = router.controller,
-        startDestination = startDestination,
+    NavDisplay(
+        backStack = router.backStack,
         modifier = Modifier.background(Color.Black),
-        enterTransition = { pushEnter() },
-        exitTransition = { pushExit(shift) },
-        popEnterTransition = { popEnter(shift) },
-        popExitTransition = { popExit() },
-        predictivePopEnterTransition = { popEnter(shift) },
-        predictivePopExitTransition = { popExit() },
-    ) {
-        screen<Screen.Onboarding> { OnboardingScreen() }
-        screen<Screen.Regions> { RegionScreen() }
-        screen<Screen.Main> { HomeScreen() }
-        screen<Screen.Settings> { SettingsScreen() }
-        screen<Screen.Notifications> { NotificationsScreen() }
-        screen<Screen.TasbihList> { TasbihListScreen() }
-        screen<Screen.TasbihCalculator> { TasbihScreen() }
-        screen<Screen.TasbihEntryHistory> { TasbihEntryHistoryScreen() }
-        screen<Screen.TasbihHistory> { TasbihHistoryScreen() }
-    }
+        onBack = { router.navigateUp() },
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
+        transitionSpec = { push(shift) },
+        popTransitionSpec = { pop(shift) },
+        predictivePopTransitionSpec = { pop(shift) },
+        entryProvider = entryProvider {
+            screen<Screen.Onboarding> { OnboardingScreen() }
+            screen<Screen.Regions> { RegionScreen() }
+            screen<Screen.Main> { HomeScreen() }
+            screen<Screen.Settings> { SettingsScreen() }
+            screen<Screen.Notifications> { NotificationsScreen() }
+            screen<Screen.TasbihList> { TasbihListScreen() }
+            screen<Screen.TasbihCalculator> { TasbihScreen(it.tasbihId) }
+            screen<Screen.TasbihEntryHistory> { TasbihEntryHistoryScreen(it.tasbihId) }
+            screen<Screen.TasbihHistory> { TasbihHistoryScreen() }
+        },
+    )
     if (openTasbihList) {
         LaunchedEffect(Unit) { router.navigate(Screen.TasbihList) }
     }

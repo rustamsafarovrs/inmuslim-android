@@ -19,6 +19,7 @@ How to test, in general: [`docs/architecture.md#testing`](../docs/architecture.m
 | `ui.region`         | `RegionViewModelTest`   | loading, error and retry, one region selected at a time, confirm saves and tags analytics |
 | `ui.notifications`  | `NotificationsViewModelTest` | shows the saved reminders; the Kahf toggle saves and reports; the tasbih reminder is off at 20:00 by default, turning it on / off saves and schedules / cancels, a picked time is saved and rescheduled only while it's on, dismissing the picker keeps the time, blocked notifications (per reminder) and opening the system settings are reported |
 | `ui.settings`       | `SettingsViewModelTest` | each click is reported (region, language, notifications); the haptic toggle shows the saved value, saves and reports |
+| `ui`                | `AnalyticsMappersTest`  | each `Screen` maps to its own `AnalyticsScreen`, and every `AnalyticsScreen` is reachable |
 
 The network repositories other than `UserRepository`, `TimeUtils`, `Prayer`, `toErrorText` and the
 onboarding ViewModel moved out of `:app` with their tests: see [`data`](../data/TESTING.md),
@@ -65,12 +66,9 @@ A `*VMEvent` sent through a `Channel` is read with `runTest { viewModel().event.
 | Test                           | Covers                                                                         |
 |--------------------------------|--------------------------------------------------------------------------------|
 | `DefaultLocaleInitializerTest` | new install → `tg-TJ`; keeps a language restored from a backup; keeps an updated install's language; keeps a language chosen later. API 33+ only |
-| `AnalyticsMappersTest`         | each `Screen` maps to its own `AnalyticsScreen`, and every `AnalyticsScreen` is reachable |
 
 - `DefaultLocaleInitializerTest` clears the `prefs` file and the per-app language before and after
   each test, because `App.onCreate` has already run the initializer by the time a test starts.
-- `AnalyticsMappersTest` builds its own navigation graph. **When you add a `Screen`, register it
-  there too**, next to the new branch in `toAnalyticsScreen()`.
 - `connectedDebugAndroidTest` installs the debug app (`tj.rsdevteam.inmuslim.beta`) and
   **uninstalls it afterwards**, along with its data on that device.
 

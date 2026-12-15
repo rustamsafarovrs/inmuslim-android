@@ -50,11 +50,10 @@ Every screen is a pair: a **public** composable that wires up Hilt and navigatio
 
 ```kotlin
 @Composable
-fun TasbihScreen() {
+fun TasbihScreen(tasbihId: Long) {
     val router = LocalRouter.current
-    val viewModel: TasbihViewModel = hiltViewModel()
+    val viewModel = hiltViewModel<TasbihViewModel, TasbihViewModel.Factory> { it.create(tasbihId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val tasbihId = router.toRoute<Screen.TasbihCalculator>().tasbihId
     TasbihScreen(
         state = state,
         handleEvent = viewModel::handleEvent,
@@ -182,8 +181,10 @@ class TasbihListViewModel @Inject constructor(
 **Dependencies**
 
 - Inject **use cases**, never repositories or DAOs directly.
-- Route arguments come from `SavedStateHandle`:
-  `savedStateHandle.toRoute<Screen.TasbihCalculator>().tasbihId`.
+- Route arguments come in through Hilt assisted injection: `@HiltViewModel(assistedFactory = Factory::class)`,
+  an `@Assisted tasbihId: Long` constructor parameter and an `@AssistedFactory interface Factory`.
+  The public composable gets the argument from its `screen<>` lambda in `MainActivity` and calls
+  `hiltViewModel<TasbihViewModel, TasbihViewModel.Factory> { it.create(tasbihId) }`.
 - Analytics is logged from `init` or `handleEvent` through `AnalyticsTracker`. Screen views are
   tracked centrally in `MainActivity`, not here.
 
@@ -430,7 +431,7 @@ JVM without Room or Retrofit. If a mapper depends on "now", take it as a paramet
 ## Adding a screen
 
 1. `@Serializable` entry in `core/router/Screen.kt` + `screen<Screen.X>` in `MainActivity` (not `composable<>`: `screen<>` gives the destination the opaque background the transitions need).
-2. `AnalyticsScreen` entry + branch in `NavDestination.toAnalyticsScreen()`.
+2. `AnalyticsScreen` entry + branch in `Screen.toAnalyticsScreen()` (the `when` is exhaustive, so the build fails until you add it).
 3. `XScreenState`, `XUIEvent` (and `XVMEvent` if needed) next to the screen.
 4. `XViewModel` injecting use cases; public + private `XScreen` composables.
 5. Use cases in `domain/usecases/`; new repository methods on the interface and the impl.
@@ -454,9 +455,9 @@ Each module with tests has a `TESTING.md` listing what its tests cover and the g
 | Use cases                                     | JVM unit + fake repo                    | `src/test`            | yes                  |
 | ViewModels                                    | JVM unit + fakes, `MainDispatcherRule`  | `src/test`            | yes                  |
 | Network repositories                          | JVM unit, `FakeApi` + `inMemoryPreferences()` | `data/src/test` | yes                  |
-| ViewModels that read their route from `SavedStateHandle` | Instrumented, in-memory Room | `src/androidTest`     | no — run on a device |
+| Tasbih ViewModels tested against the Room repository | Instrumented, in-memory Room | `src/androidTest`     | no — run on a device |
 | DAO and Room-backed repository                | Instrumented, in-memory Room            | `src/androidTest`     | no — run on a device |
-| `DefaultLocaleInitializer`, `toAnalyticsScreen()` | Instrumented                        | `app/src/androidTest` | no — run on a device |
+| `DefaultLocaleInitializer`                    | Instrumented                            | `app/src/androidTest` | no — run on a device |
 
 CI (`test-action.yml`) runs `./gradlew testDebugUnitTest` only. AGP creates unit tests for the
 debug build type only, so `./gradlew test` runs the same set. Instrumented tests need a device or
@@ -584,9 +585,9 @@ class TasbihListViewModelTest {
   `inMemoryPreferences()` and `ErrorHandler()`. To see a loading state, `api.holdResponses()`
   keeps every call suspended until `api.releaseResponses()`.
 - A `Channel`-backed `*VMEvent` flow is read with `runTest { viewModel.event.first() }`.
-- **`SavedStateHandle.toRoute()` needs a real `Bundle`**, so a ViewModel that reads its route
-  (`TasbihViewModel`, `TasbihEntryHistoryViewModel`) is tested in `androidTest` against an
-  in-memory Room repository. There it runs on the real main thread while Room writes on its own
+- `TasbihViewModel` and `TasbihEntryHistoryViewModel` are tested in `androidTest` against an
+  in-memory Room repository. Pass the id as the first constructor argument, where Hilt would pass
+  the assisted one. There they run on the real main thread while Room writes on its own
   executor, so wait with `awaitUntil({ viewModel.state.value }) { it.name.isNotEmpty() }` before
   asserting, and cancel `viewModelScope` in `@After` before closing the database.
 

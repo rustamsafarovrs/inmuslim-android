@@ -57,9 +57,8 @@ They run on a device for two reasons:
 
 - `TasbihRepositoryImpl` needs a real `TasbihDatabase` for `withTransaction`. Every test builds an
   in-memory one.
-- `TasbihViewModel` and `TasbihEntryHistoryViewModel` read their id with
-  `SavedStateHandle.toRoute()`, which needs a real `Bundle`. They are tested against the real Room
-  repository rather than a fake.
+- `TasbihViewModel` and `TasbihEntryHistoryViewModel` are tested against the real Room repository
+  rather than a fake. Their id is the first constructor argument (assisted-injected by Hilt in the app).
 
 `testing/TestHelpers.kt` has the two helpers:
 

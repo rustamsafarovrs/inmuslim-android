@@ -10,8 +10,11 @@
 * Updates:
   * Ask notification permission when enabling reminders.
   * New screen transitions.
+* Bug Fixes:
+  * Fix a double tap opening the same screen twice.
 * Health:
   * Update AGP and dependencies.
+  * Migrate to Navigation 3.
   * New data and onboarding modules.
   * New analytics events.
 

@@ -27,7 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tj.rsdev.uicomponents.PrimaryButton
 import tj.rsdev.uicomponents.ProgressIndicator
@@ -50,7 +50,7 @@ import tj.rsdevteam.inmuslim.utils.findActivity
 fun RegionScreen() {
     val router = LocalRouter.current
     val context = LocalContext.current
-    val hasBackStack = router.controller.previousBackStackEntry != null
+    val hasBackStack = router.canNavigateUp
     val viewModel: RegionViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
 
