@@ -36,11 +36,13 @@ import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tj.rsdevteam.inmuslim.core.router.theme.Bold28
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Medium14
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold16
 import tj.rsdevteam.inmuslim.res.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,7 +56,7 @@ internal fun SettingsTopBar(
         title = {
             Text(
                 text = stringResource(id = titleResId),
-                style = InmuslimTypo.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                style = Bold28,
             )
         },
         navigationIcon = {
@@ -78,7 +80,7 @@ internal fun SettingsTopBar(
 internal fun SettingsSection(@StringRes titleResId: Int, content: @Composable ColumnScope.() -> Unit) {
     Text(
         text = stringResource(titleResId).uppercase(),
-        style = InmuslimTypo.labelLarge.copy(
+        style = Medium14.copy(
             color = MaterialTheme.colorScheme.primary,
             letterSpacing = 1.sp,
         ),
@@ -126,16 +128,13 @@ internal fun SettingText(
     Column(modifier = modifier) {
         Text(
             text = title,
-            style = InmuslimTypo.titleMedium.copy(
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp,
-            ),
+            style = SemiBold16,
             color = MaterialTheme.colorScheme.onSurface,
         )
         if (desc.isNotEmpty()) {
             Text(
                 text = desc,
-                style = InmuslimTypo.bodyMedium,
+                style = Regular14,
                 color = descColor.takeOrElse { MaterialTheme.colorScheme.onSurfaceVariant },
             )
         }
@@ -166,7 +165,7 @@ internal fun SettingItem(
             if (value != null) {
                 Text(
                     text = value,
-                    style = InmuslimTypo.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = SemiBold16,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(start = 12.dp, end = 4.dp),
                 )

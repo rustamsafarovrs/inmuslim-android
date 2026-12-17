@@ -20,14 +20,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tj.rsdevteam.inmuslim.core.TitleValue
+import tj.rsdevteam.inmuslim.core.router.theme.Bold14
+import tj.rsdevteam.inmuslim.core.router.theme.Bold22
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Regular12
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold16
 import tj.rsdevteam.inmuslim.core.utils.NumberFormatter
 import tj.rsdevteam.inmuslim.res.R
 
@@ -67,13 +70,13 @@ private fun StatColumn(stat: TitleValue, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = stat.value,
-            style = InmuslimTypo.titleLarge.copy(fontWeight = FontWeight.Bold),
+            style = Bold22,
             color = MaterialTheme.colorScheme.onPrimaryContainer,
             textAlign = TextAlign.Center,
         )
         Text(
             text = stat.title,
-            style = InmuslimTypo.bodySmall,
+            style = Regular12,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
@@ -95,7 +98,7 @@ internal fun CountBadge(
         Text(
             text = NumberFormatter.format(count),
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            style = InmuslimTypo.labelLarge.copy(fontWeight = FontWeight.Bold),
+            style = Bold14,
             color = contentColor,
         )
     }
@@ -124,14 +127,14 @@ internal fun HistoryEmptyState(
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = title,
-                style = InmuslimTypo.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                style = SemiBold16,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = description,
-                style = InmuslimTypo.bodyMedium,
+                style = Regular14,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )

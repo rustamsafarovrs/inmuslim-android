@@ -39,17 +39,17 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
+import tj.rsdevteam.inmuslim.core.router.theme.Bold60
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold22
 import tj.rsdevteam.inmuslim.core.utils.NumberFormatter
 import tj.rsdevteam.inmuslim.res.R
 
@@ -144,7 +144,7 @@ private fun TasbihTopBar(
         title = {
             Text(
                 text = title,
-                style = InmuslimTypo.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+                style = SemiBold22,
             )
         },
         navigationIcon = {
@@ -235,10 +235,7 @@ private fun Count(count: Int, modifier: Modifier = Modifier) {
         ) {
             Text(
                 text = NumberFormatter.format(count),
-                style = InmuslimTypo.headlineLarge.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 60.sp,
-                ),
+                style = Bold60,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                 textAlign = TextAlign.Center,
             )
@@ -250,7 +247,7 @@ private fun Count(count: Int, modifier: Modifier = Modifier) {
 private fun HintText(modifier: Modifier = Modifier) {
     Text(
         text = stringResource(R.string.tasbih_description_tap_to_count),
-        style = InmuslimTypo.bodyMedium,
+        style = Regular14,
         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
         modifier = modifier,
     )

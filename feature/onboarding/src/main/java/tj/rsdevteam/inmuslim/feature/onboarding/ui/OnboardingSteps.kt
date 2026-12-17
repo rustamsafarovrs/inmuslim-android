@@ -22,7 +22,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,7 +33,6 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -44,6 +42,7 @@ import tj.rsdev.uicomponents.Prayer
 import tj.rsdev.uicomponents.PrayerIcon
 import tj.rsdev.uicomponents.ProgressIndicator
 import tj.rsdev.uicomponents.StarBadge
+import tj.rsdev.uicomponents.TextButton
 import tj.rsdev.uicomponents.UiConst.ArabicFontFamily
 import tj.rsdev.uicomponents.UiConst.TABULAR_NUMBERS
 import tj.rsdev.uicomponents.girihPath
@@ -53,6 +52,14 @@ import tj.rsdev.uicomponents.segmentShape
 import tj.rsdev.uicomponents.timeOf
 import tj.rsdev.uicomponents.toErrorText
 import tj.rsdevteam.inmuslim.core.resolve
+import tj.rsdevteam.inmuslim.core.router.theme.Bold44
+import tj.rsdevteam.inmuslim.core.router.theme.Medium15
+import tj.rsdevteam.inmuslim.core.router.theme.Medium16
+import tj.rsdevteam.inmuslim.core.router.theme.Regular13
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.Regular26
+import tj.rsdevteam.inmuslim.core.router.theme.Regular28
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold22
 import tj.rsdevteam.inmuslim.core.utils.AppLanguage
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
@@ -125,22 +132,13 @@ private fun WelcomeHero(modifier: Modifier = Modifier) {
         }
         Text(
             text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.displayMedium.copy(
-                fontSize = 44.sp,
-                lineHeight = 52.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.8).sp,
-            ),
+            style = Bold44.copy(lineHeight = 52.sp, letterSpacing = (-0.8).sp),
             color = colors.content,
             modifier = Modifier.padding(top = 12.dp),
         )
         Text(
             text = stringResource(R.string.common_other_salaam_arabic),
-            style = MaterialTheme.typography.headlineSmall.copy(
-                fontFamily = ArabicFontFamily,
-                fontSize = 26.sp,
-                lineHeight = 36.sp,
-            ),
+            style = Regular26.copy(fontFamily = ArabicFontFamily, lineHeight = 36.sp),
             color = colors.content,
         )
     }
@@ -184,8 +182,8 @@ internal fun CityStep(state: OnboardingScreenState, handleEvent: (OnboardingUIEv
                 iconResId = R.drawable.ic_brightness_alert_24,
                 title = state.base.error.toErrorText().resolve(),
             ) {
-                TextButton(onClick = { handleEvent(OnboardingUIEvent.DidClickRetry) }) {
-                    Text(text = stringResource(R.string.common_action_retry))
+                TextButton(title = stringResource(R.string.common_action_retry)) {
+                    handleEvent(OnboardingUIEvent.DidClickRetry)
                 }
             }
 
@@ -273,14 +271,14 @@ internal fun ReadyStep(regionName: String?, language: AppLanguage, timing: Timin
 private fun ReadyTitle() {
     Text(
         text = stringResource(R.string.base_title_all_set),
-        style = MaterialTheme.typography.headlineMedium,
+        style = Regular28,
         color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(top = 12.dp),
     )
     Text(
         text = stringResource(R.string.base_description_all_set),
-        style = MaterialTheme.typography.bodyMedium,
+        style = Regular14,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(top = 4.dp),
@@ -310,18 +308,14 @@ private fun ReadyPrayerRow(prayer: Prayer, time: String, shape: Shape) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(prayer.nameResId),
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    lineHeight = 22.sp,
-                    letterSpacing = 0.sp,
-                    fontWeight = FontWeight.Medium,
-                ),
+                style = Medium16.copy(lineHeight = 22.sp),
                 color = scheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = stringResource(prayer.arabicResId),
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = ArabicFontFamily, lineHeight = 18.sp),
+                style = Regular14.copy(fontFamily = ArabicFontFamily, lineHeight = 18.sp),
                 color = scheme.onSurfaceVariant,
                 textAlign = TextAlign.Left,
                 modifier = Modifier.fillMaxWidth(),
@@ -329,9 +323,8 @@ private fun ReadyPrayerRow(prayer: Prayer, time: String, shape: Shape) {
         }
         Text(
             text = time,
-            style = MaterialTheme.typography.titleLarge.copy(
+            style = SemiBold22.copy(
                 lineHeight = 28.sp,
-                fontWeight = FontWeight.SemiBold,
                 letterSpacing = (-0.3).sp,
                 fontFeatureSettings = TABULAR_NUMBERS,
             ),
@@ -367,12 +360,12 @@ private fun TasbihTip(modifier: Modifier = Modifier) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.tasbih_title_tip),
-                style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp),
+                style = Medium15,
                 color = scheme.onSurface,
             )
             Text(
                 text = stringResource(R.string.tasbih_description_tip),
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
+                style = Regular13.copy(lineHeight = 18.sp),
                 color = scheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 2.dp),
             )

@@ -29,7 +29,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -41,9 +40,10 @@ import tj.rsdevteam.inmuslim.core.asTextRes
 import tj.rsdevteam.inmuslim.core.resolve
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
+import tj.rsdevteam.inmuslim.core.router.theme.Bold14
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold16
 import tj.rsdevteam.inmuslim.core.utils.NumberFormatter
 import tj.rsdevteam.inmuslim.feature.tasbih.data.models.TasbihDayHistory
 import tj.rsdevteam.inmuslim.feature.tasbih.data.models.TasbihHistoryEntry
@@ -140,7 +140,7 @@ private fun DayHeader(day: TasbihDayHistory) {
         Text(
             text = day.dateLabel.resolve(),
             modifier = Modifier.weight(1f),
-            style = InmuslimTypo.titleSmall.copy(fontWeight = FontWeight.Bold),
+            style = Bold14,
             color = MaterialTheme.colorScheme.primary,
         )
         CountBadge(
@@ -172,7 +172,7 @@ private fun EntryItem(
             Text(
                 text = entry.tasbihName,
                 modifier = Modifier.weight(1f),
-                style = InmuslimTypo.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                style = SemiBold16,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(modifier = Modifier.width(12.dp))

@@ -10,6 +10,7 @@
 * Updates:
   * Ask notification permission when enabling reminders.
   * New screen transitions.
+  * Correct font weights for all text.
 * Bug Fixes:
   * Fix a double tap opening the same screen twice.
 * Health:

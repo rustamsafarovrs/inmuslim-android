@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -36,7 +35,9 @@ import tj.rsdevteam.inmuslim.core.asTextRes
 import tj.rsdevteam.inmuslim.core.resolve
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Medium16
+import tj.rsdevteam.inmuslim.core.router.theme.Regular12
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold22
 import tj.rsdevteam.inmuslim.core.utils.NumberFormatter
 import tj.rsdevteam.inmuslim.feature.tasbih.data.models.TasbihRecord
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.common.CountBadge
@@ -108,12 +109,12 @@ private fun HistoryTopBar(
             Column {
                 Text(
                     text = stringResource(R.string.tasbih_title_history),
-                    style = InmuslimTypo.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+                    style = SemiBold22,
                 )
                 if (tasbihName.isNotEmpty()) {
                     Text(
                         text = tasbihName,
-                        style = InmuslimTypo.bodySmall,
+                        style = Regular12,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -152,7 +153,7 @@ private fun HistoryItem(record: TasbihRecord) {
         Text(
             text = record.dateLabel.resolve(),
             modifier = Modifier.weight(1f),
-            style = InmuslimTypo.bodyLarge.copy(fontWeight = FontWeight.Medium),
+            style = Medium16,
             color = MaterialTheme.colorScheme.onSurface,
         )
         CountBadge(count = record.count)

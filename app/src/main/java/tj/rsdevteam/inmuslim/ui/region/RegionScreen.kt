@@ -35,7 +35,8 @@ import tj.rsdev.uicomponents.bottomsheet.error.ErrorBottomSheet
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Medium14
+import tj.rsdevteam.inmuslim.core.router.theme.Regular22
 import tj.rsdevteam.inmuslim.data.models.Region
 import tj.rsdevteam.inmuslim.res.R
 import tj.rsdevteam.inmuslim.ui.MainActivity
@@ -97,7 +98,7 @@ private fun RegionScreen(
             Spacer(modifier = Modifier.height(if (showBackButton) 8.dp else 30.dp))
             Text(
                 text = stringResource(R.string.base_title_select_region),
-                style = InmuslimTypo.titleLarge,
+                style = Regular22,
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
             Spacer(modifier = Modifier.height(20.dp))
@@ -137,7 +138,7 @@ private fun Regions(list: List<Region>, modifier: Modifier = Modifier, didClick:
                     .padding(horizontal = 20.dp)
                     .defaultMinSize(minHeight = 50.dp),
             ) {
-                Text(text = region.name, style = InmuslimTypo.labelLarge)
+                Text(text = region.name, style = Medium14)
                 Spacer(modifier = Modifier.weight(1f))
                 if (region.selected.value) {
                     Icon(painterResource(R.drawable.ic_check_24), contentDescription = null)

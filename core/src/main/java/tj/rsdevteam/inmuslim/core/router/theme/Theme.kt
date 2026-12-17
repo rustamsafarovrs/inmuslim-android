@@ -41,7 +41,7 @@ fun InmuslimTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = InmuslimTypo,
+        typography = InmuslimTypography,
         content = content,
     )
 }

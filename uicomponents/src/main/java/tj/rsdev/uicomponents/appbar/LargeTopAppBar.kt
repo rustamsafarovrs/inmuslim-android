@@ -10,8 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Bold28
 import tj.rsdevteam.inmuslim.res.R
 
 @Composable
@@ -26,7 +25,7 @@ fun LargeTopAppBar(
         title = {
             Text(
                 text = title,
-                style = InmuslimTypo.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                style = Bold28,
             )
         },
         navigationIcon = {

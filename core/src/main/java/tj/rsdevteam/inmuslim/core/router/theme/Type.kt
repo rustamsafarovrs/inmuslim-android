@@ -1,13 +1,9 @@
 package tj.rsdevteam.inmuslim.core.router.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineBreak
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import tj.rsdevteam.inmuslim.res.R
 
@@ -21,7 +17,6 @@ val FontRegular = FontFamily(regular)
 val FontMedium = FontFamily(medium)
 val FontSemiBold = FontFamily(semiBold)
 val FontBold = FontFamily(bold)
-val AppFontFamily = FontFamily(light, regular, medium, semiBold, bold)
 
 val Light12 = TextStyle(fontFamily = FontLight, fontSize = 12.sp)
 val Light14 = TextStyle(fontFamily = FontLight, fontSize = 14.sp)
@@ -34,15 +29,25 @@ val Regular8 = TextStyle(fontFamily = FontRegular, fontSize = 8.sp)
 val Regular9 = TextStyle(fontFamily = FontRegular, fontSize = 9.sp)
 val Regular10 = TextStyle(fontFamily = FontRegular, fontSize = 10.sp)
 val Regular12 = TextStyle(fontFamily = FontRegular, fontSize = 12.sp)
+val Regular13 = TextStyle(fontFamily = FontRegular, fontSize = 13.sp)
 val Regular14 = TextStyle(fontFamily = FontRegular, fontSize = 14.sp)
+val Regular15 = TextStyle(fontFamily = FontRegular, fontSize = 15.sp)
 val Regular16 = TextStyle(fontFamily = FontRegular, fontSize = 16.sp)
+val Regular17 = TextStyle(fontFamily = FontRegular, fontSize = 17.sp)
 val Regular18 = TextStyle(fontFamily = FontRegular, fontSize = 18.sp)
 val Regular20 = TextStyle(fontFamily = FontRegular, fontSize = 20.sp)
 val Regular22 = TextStyle(fontFamily = FontRegular, fontSize = 22.sp)
+val Regular24 = TextStyle(fontFamily = FontRegular, fontSize = 24.sp)
+val Regular26 = TextStyle(fontFamily = FontRegular, fontSize = 26.sp)
+val Regular28 = TextStyle(fontFamily = FontRegular, fontSize = 28.sp)
 
+val Medium11 = TextStyle(fontFamily = FontMedium, fontSize = 11.sp)
 val Medium12 = TextStyle(fontFamily = FontMedium, fontSize = 12.sp)
+val Medium13 = TextStyle(fontFamily = FontMedium, fontSize = 13.sp)
 val Medium14 = TextStyle(fontFamily = FontMedium, fontSize = 14.sp)
+val Medium15 = TextStyle(fontFamily = FontMedium, fontSize = 15.sp)
 val Medium16 = TextStyle(fontFamily = FontMedium, fontSize = 16.sp)
+val Medium17 = TextStyle(fontFamily = FontMedium, fontSize = 17.sp)
 val Medium18 = TextStyle(fontFamily = FontMedium, fontSize = 18.sp)
 val Medium20 = TextStyle(fontFamily = FontMedium, fontSize = 20.sp)
 val Medium22 = TextStyle(fontFamily = FontMedium, fontSize = 22.sp)
@@ -52,6 +57,7 @@ val Medium28 = TextStyle(fontFamily = FontMedium, fontSize = 28.sp)
 
 val SemiBold8 = TextStyle(fontFamily = FontSemiBold, fontSize = 8.sp)
 val SemiBold12 = TextStyle(fontFamily = FontSemiBold, fontSize = 12.sp)
+val SemiBold13 = TextStyle(fontFamily = FontSemiBold, fontSize = 13.sp)
 val SemiBold14 = TextStyle(fontFamily = FontSemiBold, fontSize = 14.sp)
 val SemiBold16 = TextStyle(fontFamily = FontSemiBold, fontSize = 16.sp)
 val SemiBold18 = TextStyle(fontFamily = FontSemiBold, fontSize = 18.sp)
@@ -63,8 +69,11 @@ val SemiBold28 = TextStyle(fontFamily = FontSemiBold, fontSize = 28.sp)
 val SemiBold30 = TextStyle(fontFamily = FontSemiBold, fontSize = 30.sp)
 val SemiBold32 = TextStyle(fontFamily = FontSemiBold, fontSize = 32.sp)
 val SemiBold36 = TextStyle(fontFamily = FontSemiBold, fontSize = 36.sp)
+val SemiBold46 = TextStyle(fontFamily = FontSemiBold, fontSize = 46.sp)
 
+val Bold11 = TextStyle(fontFamily = FontBold, fontSize = 11.sp)
 val Bold12 = TextStyle(fontFamily = FontBold, fontSize = 12.sp)
+val Bold13 = TextStyle(fontFamily = FontBold, fontSize = 13.sp)
 val Bold14 = TextStyle(fontFamily = FontBold, fontSize = 14.sp)
 val Bold16 = TextStyle(fontFamily = FontBold, fontSize = 16.sp)
 val Bold18 = TextStyle(fontFamily = FontBold, fontSize = 18.sp)
@@ -80,107 +89,8 @@ val Bold40 = TextStyle(fontFamily = FontBold, fontSize = 40.sp)
 val Bold44 = TextStyle(fontFamily = FontBold, fontSize = 44.sp)
 val Bold48 = TextStyle(fontFamily = FontBold, fontSize = 48.sp)
 val Bold54 = TextStyle(fontFamily = FontBold, fontSize = 54.sp)
+val Bold58 = TextStyle(fontFamily = FontBold, fontSize = 58.sp)
 val Bold60 = TextStyle(fontFamily = FontBold, fontSize = 60.sp)
 
-val defaultTextStyle = TextStyle(
-    fontFamily = AppFontFamily,
-    platformStyle = PlatformTextStyle(
-        includeFontPadding = false,
-    ),
-    lineHeightStyle = LineHeightStyle(
-        alignment = LineHeightStyle.Alignment.Center,
-        trim = LineHeightStyle.Trim.None,
-    ),
-)
-
-val InmuslimTypo = Typography(
-    displayLarge = defaultTextStyle.copy(
-        fontSize = 57.sp,
-        lineHeight = 64.sp,
-        letterSpacing = (-0.25).sp,
-    ),
-    displayMedium = defaultTextStyle.copy(
-        fontSize = 45.sp,
-        lineHeight = 52.sp,
-        letterSpacing = 0.sp,
-    ),
-    displaySmall = defaultTextStyle.copy(
-        fontSize = 36.sp,
-        lineHeight = 44.sp,
-        letterSpacing = 0.sp,
-    ),
-    headlineLarge = defaultTextStyle.copy(
-        fontSize = 32.sp,
-        lineHeight = 40.sp,
-        letterSpacing = 0.sp,
-        lineBreak = LineBreak.Heading,
-    ),
-    headlineMedium = defaultTextStyle.copy(
-        fontSize = 28.sp,
-        lineHeight = 36.sp,
-        letterSpacing = 0.sp,
-        lineBreak = LineBreak.Heading,
-    ),
-    headlineSmall = defaultTextStyle.copy(
-        fontSize = 24.sp,
-        lineHeight = 32.sp,
-        letterSpacing = 0.sp,
-        lineBreak = LineBreak.Heading,
-    ),
-    titleLarge = defaultTextStyle.copy(
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp,
-        lineBreak = LineBreak.Heading,
-    ),
-    titleMedium = defaultTextStyle.copy(
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.15.sp,
-        fontWeight = FontWeight.Medium,
-        lineBreak = LineBreak.Heading,
-    ),
-    titleSmall = defaultTextStyle.copy(
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = 0.1.sp,
-        fontWeight = FontWeight.Medium,
-        lineBreak = LineBreak.Heading,
-    ),
-    labelLarge = defaultTextStyle.copy(
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = 0.1.sp,
-        fontWeight = FontWeight.Medium,
-    ),
-    labelMedium = defaultTextStyle.copy(
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
-        fontWeight = FontWeight.Medium,
-    ),
-    labelSmall = defaultTextStyle.copy(
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
-        fontWeight = FontWeight.Medium,
-    ),
-    bodyLarge = defaultTextStyle.copy(
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp,
-        lineBreak = LineBreak.Paragraph,
-    ),
-    bodyMedium = defaultTextStyle.copy(
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = 0.25.sp,
-        lineBreak = LineBreak.Paragraph,
-    ),
-    bodySmall = defaultTextStyle.copy(
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.4.sp,
-        lineBreak = LineBreak.Paragraph,
-    ),
-)
+// For text Material styles itself, like snackbar action buttons.
+val InmuslimTypography = Typography(labelLarge = Medium14)

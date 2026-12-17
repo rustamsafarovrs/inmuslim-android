@@ -36,7 +36,8 @@ import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Medium11
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
 import tj.rsdevteam.inmuslim.res.R
 import tj.rsdevteam.inmuslim.utils.Utils
 
@@ -138,7 +139,7 @@ private fun SettingsScreen(
 private fun VersionLabel(modifier: Modifier = Modifier) {
     Text(
         text = "Version ${tj.rsdevteam.inmuslim.BuildConfig.VERSION_NAME}",
-        style = InmuslimTypo.labelSmall,
+        style = Medium11,
         color = MaterialTheme.colorScheme.outline,
         modifier = modifier.padding(bottom = 16.dp),
     )
@@ -169,7 +170,7 @@ private fun TimingSourceNote() {
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 text = stringResource(R.string.base_description_timing_source),
-                style = InmuslimTypo.bodyMedium.copy(
+                style = Regular14.copy(
                     lineHeight = 20.sp,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 ),

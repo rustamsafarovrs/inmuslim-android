@@ -38,7 +38,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -65,6 +64,14 @@ import tj.rsdevteam.inmuslim.AppConst.PULSE_ALPHA
 import tj.rsdevteam.inmuslim.AppConst.PULSE_MILLIS
 import tj.rsdevteam.inmuslim.AppConst.PULSE_SCALE
 import tj.rsdevteam.inmuslim.AppConst.TRACK_ALPHA
+import tj.rsdevteam.inmuslim.core.router.theme.Bold58
+import tj.rsdevteam.inmuslim.core.router.theme.FontBold
+import tj.rsdevteam.inmuslim.core.router.theme.Medium14
+import tj.rsdevteam.inmuslim.core.router.theme.Medium15
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.Regular24
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold13
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold46
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.res.R
 
@@ -166,12 +173,7 @@ private fun StatusChip(isActive: Boolean, colors: HeroColors) {
         LiveDot(color = content, isLive = isActive)
         Text(
             text = stringResource(if (isActive) R.string.base_other_prayer_now else R.string.base_other_no_prayer_now),
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.2.sp,
-            ),
+            style = SemiBold13.copy(lineHeight = 18.sp, letterSpacing = 0.2.sp),
             color = content,
             maxLines = 1,
         )
@@ -209,7 +211,7 @@ private fun HeroTitle(hero: PrayerHero, colors: HeroColors) {
     if (!hero.isActive) {
         Text(
             text = stringResource(R.string.base_title_next_prayer),
-            style = MaterialTheme.typography.bodyMedium,
+            style = Regular14,
             color = colors.secondaryContent,
             modifier = Modifier.padding(top = 8.dp),
         )
@@ -217,19 +219,9 @@ private fun HeroTitle(hero: PrayerHero, colors: HeroColors) {
     Text(
         text = stringResource(hero.prayer.nameResId),
         style = if (hero.isActive) {
-            MaterialTheme.typography.displayLarge.copy(
-                fontSize = 58.sp,
-                lineHeight = 62.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = (-1.2).sp,
-            )
+            Bold58.copy(lineHeight = 62.sp, letterSpacing = (-1.2).sp)
         } else {
-            MaterialTheme.typography.displayMedium.copy(
-                fontSize = 46.sp,
-                lineHeight = 52.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = (-0.8).sp,
-            )
+            SemiBold46.copy(lineHeight = 52.sp, letterSpacing = (-0.8).sp)
         },
         color = colors.content,
         maxLines = 1,
@@ -237,7 +229,7 @@ private fun HeroTitle(hero: PrayerHero, colors: HeroColors) {
     )
     Text(
         text = stringResource(hero.prayer.arabicResId),
-        style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFontFamily, lineHeight = 34.sp),
+        style = Regular24.copy(fontFamily = ArabicFontFamily, lineHeight = 34.sp),
         color = colors.secondaryContent,
         textAlign = TextAlign.Center,
     )
@@ -260,7 +252,7 @@ private fun CountdownPill(hero: PrayerHero, colors: HeroColors) {
     ) {
         Text(
             text = countdownText(hero),
-            style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp),
+            style = Medium15,
             color = if (hero.isActive) colors.container else colors.content,
             maxLines = 1,
         )
@@ -274,14 +266,14 @@ private fun countdownText(hero: PrayerHero): AnnotatedString {
     val parts = template.split("%1\$s", limit = 2)
     return buildAnnotatedString {
         append(parts.first())
-        withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontFeatureSettings = TABULAR_NUMBERS)) { append(duration) }
+        withStyle(SpanStyle(fontFamily = FontBold, fontFeatureSettings = TABULAR_NUMBERS)) { append(duration) }
         append(parts.getOrElse(1) { "" })
     }
 }
 
 @Composable
 private fun HeroProgress(hero: PrayerHero, is24Hour: Boolean, color: Color) {
-    val style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = TABULAR_NUMBERS)
+    val style = Medium14.copy(fontFeatureSettings = TABULAR_NUMBERS)
     Row(
         modifier = Modifier
             .fillMaxWidth()

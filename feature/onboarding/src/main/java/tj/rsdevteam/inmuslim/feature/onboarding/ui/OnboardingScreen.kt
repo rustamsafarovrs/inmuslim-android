@@ -56,6 +56,7 @@ import tj.rsdev.uicomponents.notificationToggle
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
+import tj.rsdevteam.inmuslim.core.router.theme.Medium16
 import tj.rsdevteam.inmuslim.core.utils.AppLanguage
 import tj.rsdevteam.inmuslim.core.utils.setAppLanguage
 import tj.rsdevteam.inmuslim.data.models.Region
@@ -159,7 +160,7 @@ private fun OnboardingScreen(
                 text = stringResource(
                     if (isLast) R.string.base_action_get_started else R.string.common_action_continue,
                 ),
-                style = MaterialTheme.typography.titleMedium,
+                style = Medium16,
             )
         }
     }

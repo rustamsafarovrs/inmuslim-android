@@ -9,7 +9,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.rememberTimePickerState
@@ -19,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
 import tj.rsdevteam.inmuslim.core.Const.MINUTES_IN_HOUR
+import tj.rsdevteam.inmuslim.core.router.theme.Medium12
 import tj.rsdevteam.inmuslim.core.utils.areNotificationsEnabled
 import tj.rsdevteam.inmuslim.core.utils.openNotificationSettings
 import tj.rsdevteam.inmuslim.res.R
@@ -69,16 +69,14 @@ fun ReminderTimePicker(
     )
     TimePickerDialog(
         onDismissRequest = didDismiss,
-        title = { Text(text = stringResource(R.string.tasbih_title_reminder_time)) },
+        title = { Text(text = stringResource(R.string.tasbih_title_reminder_time), style = Medium12) },
         confirmButton = {
-            TextButton(onClick = { didPick(pickerState.hour * MINUTES_IN_HOUR + pickerState.minute) }) {
-                Text(text = stringResource(R.string.common_action_ok))
+            TextButton(title = stringResource(R.string.common_action_ok)) {
+                didPick(pickerState.hour * MINUTES_IN_HOUR + pickerState.minute)
             }
         },
         dismissButton = {
-            TextButton(onClick = didDismiss) {
-                Text(text = stringResource(R.string.common_action_cancel))
-            }
+            TextButton(title = stringResource(R.string.common_action_cancel), clicked = didDismiss)
         },
     ) {
         TimePicker(state = pickerState)

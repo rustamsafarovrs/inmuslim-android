@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -36,6 +35,13 @@ import tj.rsdev.uicomponents.segmentShape
 import tj.rsdev.uicomponents.timeOf
 import tj.rsdevteam.inmuslim.AppConst.PrayerGroups
 import tj.rsdevteam.inmuslim.AppConst.SunEvents
+import tj.rsdevteam.inmuslim.core.router.theme.Bold11
+import tj.rsdevteam.inmuslim.core.router.theme.Medium17
+import tj.rsdevteam.inmuslim.core.router.theme.Regular13
+import tj.rsdevteam.inmuslim.core.router.theme.Regular15
+import tj.rsdevteam.inmuslim.core.router.theme.Regular17
+import tj.rsdevteam.inmuslim.core.router.theme.Regular24
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold24
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.res.R
@@ -77,8 +83,7 @@ private fun SunEvent(prayer: Prayer, time: String) {
         PrayerIcon(prayer, tint = color)
         Text(
             text = "${stringResource(prayer.nameResId)} · $time",
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontSize = 13.sp,
+            style = Regular13.copy(
                 lineHeight = 18.sp,
                 fontFeatureSettings = TABULAR_NUMBERS,
             ),
@@ -113,9 +118,8 @@ private fun PrayerRow(prayer: Prayer, time: String, status: PrayerStatus, shape:
         RowTitle(prayer, status, content, container, modifier = Modifier.weight(1f))
         Text(
             text = time,
-            style = MaterialTheme.typography.headlineSmall.copy(
+            style = (if (isPast) Regular24 else SemiBold24).copy(
                 lineHeight = 28.sp,
-                fontWeight = if (isPast) FontWeight.Normal else FontWeight.SemiBold,
                 letterSpacing = (-0.3).sp,
                 fontFeatureSettings = TABULAR_NUMBERS,
             ),
@@ -156,12 +160,7 @@ private fun RowTitle(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = stringResource(prayer.nameResId),
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    fontSize = 17.sp,
-                    lineHeight = 22.sp,
-                    letterSpacing = 0.sp,
-                    fontWeight = if (status == PrayerStatus.PAST) FontWeight.Normal else FontWeight.Medium,
-                ),
+                style = (if (status == PrayerStatus.PAST) Regular17 else Medium17).copy(lineHeight = 22.sp),
                 color = content,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -175,11 +174,7 @@ private fun RowTitle(
         }
         Text(
             text = stringResource(prayer.arabicResId),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontFamily = ArabicFontFamily,
-                fontSize = 15.sp,
-                lineHeight = 20.sp,
-            ),
+            style = Regular15.copy(fontFamily = ArabicFontFamily, lineHeight = 20.sp),
             color = if (status == PrayerStatus.NOW) content else MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Left,
             modifier = Modifier.fillMaxWidth(),
@@ -204,7 +199,7 @@ private fun StatusTag(textResId: Int, color: Color, solidContent: Color? = null)
     ) {
         Text(
             text = stringResource(textResId),
-            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp),
+            style = Bold11.copy(letterSpacing = 0.6.sp),
             color = solidContent ?: color,
             maxLines = 1,
         )

@@ -42,7 +42,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -50,6 +49,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tj.rsdevteam.inmuslim.core.router.theme.Bold13
+import tj.rsdevteam.inmuslim.core.router.theme.Medium13
+import tj.rsdevteam.inmuslim.core.router.theme.Medium14
+import tj.rsdevteam.inmuslim.core.router.theme.Medium16
+import tj.rsdevteam.inmuslim.core.router.theme.Medium18
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.Regular16
+import tj.rsdevteam.inmuslim.core.router.theme.Regular28
 import tj.rsdevteam.inmuslim.res.R
 
 @Composable
@@ -57,13 +64,13 @@ internal fun StepHeader(@StringRes titleResId: Int, @StringRes descriptionResId:
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = stringResource(titleResId),
-            style = MaterialTheme.typography.headlineMedium,
+            style = Regular28,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.semantics { heading() },
         )
         Text(
             text = stringResource(descriptionResId),
-            style = MaterialTheme.typography.bodyMedium,
+            style = Regular14,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),
         )
@@ -74,7 +81,7 @@ internal fun StepHeader(@StringRes titleResId: Int, @StringRes descriptionResId:
 internal fun SectionLabel(@StringRes textResId: Int, modifier: Modifier = Modifier) {
     Text(
         text = stringResource(textResId),
-        style = MaterialTheme.typography.labelLarge,
+        style = Medium14,
         color = MaterialTheme.colorScheme.primary,
         modifier = modifier.semantics { heading() },
     )
@@ -105,10 +112,7 @@ internal fun OptionRow(
         lead?.invoke()
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
-                letterSpacing = 0.sp,
-            ),
+            style = if (selected) Medium16 else Regular16,
             color = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -130,12 +134,7 @@ internal fun LanguageBadge(code: String, selected: Boolean) {
     ) {
         Text(
             text = code,
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontSize = 13.sp,
-                lineHeight = 16.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.5.sp,
-            ),
+            style = Bold13.copy(lineHeight = 16.sp, letterSpacing = 0.5.sp),
             color = if (selected) scheme.onPrimary else scheme.onSurfaceVariant,
         )
     }
@@ -149,7 +148,8 @@ internal fun SearchField(query: String, onQueryChange: (String) -> Unit, modifie
         value = query,
         onValueChange = onQueryChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text(text = stringResource(R.string.base_hint_search_city)) },
+        textStyle = Regular16,
+        placeholder = { Text(text = stringResource(R.string.base_hint_search_city), style = Regular16) },
         leadingIcon = { Icon(painter = painterResource(R.drawable.ic_search_24), contentDescription = null) },
         trailingIcon = if (query.isEmpty()) {
             null
@@ -212,12 +212,12 @@ internal fun SwitchRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(titleResId),
-                style = MaterialTheme.typography.bodyLarge.copy(letterSpacing = 0.sp),
+                style = Regular16,
                 color = scheme.onSurface,
             )
             Text(
                 text = stringResource(descriptionResId),
-                style = MaterialTheme.typography.bodyMedium,
+                style = Regular14,
                 color = scheme.onSurfaceVariant,
             )
         }
@@ -269,13 +269,13 @@ internal fun TimeRow(
         }
         Text(
             text = stringResource(titleResId),
-            style = MaterialTheme.typography.bodyLarge.copy(letterSpacing = 0.sp),
+            style = Regular16,
             color = scheme.onSurface,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = time,
-            style = MaterialTheme.typography.titleMedium,
+            style = Medium16,
             color = scheme.primary,
         )
     }
@@ -300,7 +300,7 @@ internal fun InfoChip(@DrawableRes iconResId: Int, text: String) {
         )
         Text(
             text = text,
-            style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, lineHeight = 18.sp),
+            style = Medium13.copy(lineHeight = 18.sp),
             color = color,
             maxLines = 1,
         )
@@ -335,7 +335,7 @@ internal fun MessageState(
         }
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+            style = Medium18,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 20.dp),

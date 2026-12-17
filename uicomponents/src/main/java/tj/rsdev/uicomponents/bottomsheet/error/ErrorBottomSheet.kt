@@ -23,15 +23,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import tj.rsdev.uicomponents.PrimaryButton
 import tj.rsdevteam.inmuslim.core.resolve
 import tj.rsdevteam.inmuslim.core.resolveOrEmpty
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Bold20
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
 import tj.rsdevteam.inmuslim.res.R
 
 /**
@@ -84,14 +83,14 @@ fun ErrorBottomSheet(
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = title,
-                style = InmuslimTypo.titleLarge.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
+                style = Bold20,
                 textAlign = TextAlign.Center,
             )
             if (msg.isNotBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = msg,
-                    style = InmuslimTypo.bodyMedium.copy(fontSize = 14.sp),
+                    style = Regular14,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -30,7 +30,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -40,7 +39,8 @@ import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold16
 import tj.rsdevteam.inmuslim.feature.tasbih.data.models.Tasbih
 import tj.rsdevteam.inmuslim.res.R
 
@@ -156,14 +156,14 @@ private fun TitleSubtitle(
     Column(modifier = modifier) {
         Text(
             text = tasbih.name,
-            style = InmuslimTypo.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            style = SemiBold16,
             color = MaterialTheme.colorScheme.onSurface,
         )
         if (tasbih.todayCount > 0) {
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = tasbih.todayCount.toString(),
-                style = InmuslimTypo.bodyMedium,
+                style = Regular14,
                 color = MaterialTheme.colorScheme.primary,
             )
         }
