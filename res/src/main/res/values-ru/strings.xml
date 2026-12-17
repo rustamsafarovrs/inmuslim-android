@@ -15,7 +15,6 @@
     <string name="base_other_tag_next">ДАЛЕЕ</string>
     <string name="base_other_until_end">%1$s до конца</string>
     <string name="base_other_until_start">%1$s до начала</string>
-    <string name="base_title_select_region">Выберите регион или город</string>
     <string name="base_action_change_region">Изменить регион</string>
     <string name="base_description_change_region">Сменить регион в другой</string>
     <string name="base_description_timing_source">Время молитв взято с сайта shuroiulamo.tj</string>
@@ -29,6 +28,7 @@
     <string name="base_description_your_city">Время намаза будет рассчитано для этого региона.</string>
     <string name="base_hint_search_city">Поиск города</string>
     <string name="base_other_no_city_found">Город не найден</string>
+    <string name="base_other_current_region">Текущий</string>
     <string name="base_title_quick_setup">Быстрая настройка</string>
     <string name="base_description_quick_setup">Это можно изменить позже в «Настройках».</string>
     <string name="base_title_reminders">Напоминания</string>
@@ -54,6 +54,7 @@
     <string name="common_action_back">Назад</string>
     <string name="common_action_continue">Продолжить</string>
     <string name="common_action_clear">Очистить</string>
+    <string name="common_action_save">Сохранить</string>
     <string name="common_action_retry">Повторить</string>
     <string name="common_action_open_settings">Настройки</string>
     <string name="common_description_notifications_blocked">Разрешите уведомления, чтобы получать напоминания</string>

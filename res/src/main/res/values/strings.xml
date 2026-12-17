@@ -23,7 +23,6 @@
     <string name="base_other_tag_next">БАЪДӢ</string>
     <string name="base_other_until_end">%1$s то анҷом</string>
     <string name="base_other_until_start">%1$s то оғоз</string>
-    <string name="base_title_select_region">Минтақа ё шаҳрро интихоб кунед</string>
     <string name="base_action_change_region">Тағйир додани минтақа</string>
     <string name="base_description_change_region">Ба минтақаи дигар иваз намудан</string>
     <string name="base_description_timing_source">Вақтҳои намоз аз сомонаи shuroiulamo.tj гирифта шудаанд</string>
@@ -37,6 +36,7 @@
     <string name="base_description_your_city">Вақти намоз барои ин минтақа ҳисоб карда мешавад.</string>
     <string name="base_hint_search_city">Ҷустуҷӯи шаҳр</string>
     <string name="base_other_no_city_found">Шаҳр ёфт нашуд</string>
+    <string name="base_other_current_region">Ҷорӣ</string>
     <string name="base_title_quick_setup">Танзимоти аввалия</string>
     <string name="base_description_quick_setup">Инро баъдтар дар «Танзимот» тағйир додан мумкин аст.</string>
     <string name="base_title_reminders">Ёдоварӣ</string>
@@ -63,6 +63,7 @@
     <string name="common_action_back">Бозгашт</string>
     <string name="common_action_continue">Давом додан</string>
     <string name="common_action_clear">Пок кардан</string>
+    <string name="common_action_save">Захира кардан</string>
     <string name="common_action_retry">Дубора кӯшиш кунед</string>
     <string name="common_action_open_settings">Танзимот</string>
     <string name="common_description_notifications_blocked">Барои гирифтани ёдовариҳо огоҳиномаҳоро иҷозат диҳед</string>

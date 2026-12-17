@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import tj.rsdevteam.inmuslim.core.router.theme.Bold28
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
 import tj.rsdevteam.inmuslim.core.router.theme.Medium14
+import tj.rsdevteam.inmuslim.core.router.theme.Medium16
 import tj.rsdevteam.inmuslim.core.router.theme.Regular14
 import tj.rsdevteam.inmuslim.core.router.theme.SemiBold16
 import tj.rsdevteam.inmuslim.res.R
@@ -128,7 +129,7 @@ internal fun SettingText(
     Column(modifier = modifier) {
         Text(
             text = title,
-            style = SemiBold16,
+            style = Medium16,
             color = MaterialTheme.colorScheme.onSurface,
         )
         if (desc.isNotEmpty()) {

@@ -14,46 +14,30 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tj.rsdevteam.inmuslim.core.router.theme.Bold13
 import tj.rsdevteam.inmuslim.core.router.theme.Medium13
 import tj.rsdevteam.inmuslim.core.router.theme.Medium14
 import tj.rsdevteam.inmuslim.core.router.theme.Medium16
-import tj.rsdevteam.inmuslim.core.router.theme.Medium18
 import tj.rsdevteam.inmuslim.core.router.theme.Regular14
 import tj.rsdevteam.inmuslim.core.router.theme.Regular16
 import tj.rsdevteam.inmuslim.core.router.theme.Regular28
@@ -88,41 +72,6 @@ internal fun SectionLabel(@StringRes textResId: Int, modifier: Modifier = Modifi
 }
 
 @Composable
-internal fun OptionRow(
-    title: String,
-    selected: Boolean,
-    shape: Shape,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    minHeight: Dp = 64.dp,
-    lead: (@Composable () -> Unit)? = null,
-) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = minHeight)
-            .clip(shape)
-            .background(if (selected) scheme.primaryContainer else scheme.surfaceContainerLow)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(start = 16.dp, top = 8.dp, end = 20.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        lead?.invoke()
-        Text(
-            text = title,
-            style = if (selected) Medium16 else Regular16,
-            color = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        RadioButton(selected = selected, onClick = null)
-    }
-}
-
-@Composable
 internal fun LanguageBadge(code: String, selected: Boolean) {
     val scheme = MaterialTheme.colorScheme
     Box(
@@ -138,42 +87,6 @@ internal fun LanguageBadge(code: String, selected: Boolean) {
             color = if (selected) scheme.onPrimary else scheme.onSurfaceVariant,
         )
     }
-}
-
-@Composable
-internal fun SearchField(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
-    val keyboard = LocalSoftwareKeyboardController.current
-    TextField(
-        value = query,
-        onValueChange = onQueryChange,
-        modifier = modifier.fillMaxWidth(),
-        textStyle = Regular16,
-        placeholder = { Text(text = stringResource(R.string.base_hint_search_city), style = Regular16) },
-        leadingIcon = { Icon(painter = painterResource(R.drawable.ic_search_24), contentDescription = null) },
-        trailingIcon = if (query.isEmpty()) {
-            null
-        } else {
-            {
-                IconButton(onClick = { onQueryChange("") }) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_close_24),
-                        contentDescription = stringResource(R.string.common_action_clear),
-                    )
-                }
-            }
-        },
-        singleLine = true,
-        shape = CircleShape,
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = scheme.surfaceContainerHigh,
-            unfocusedContainerColor = scheme.surfaceContainerHigh,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-        ),
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
-    )
 }
 
 @Composable
@@ -304,42 +217,5 @@ internal fun InfoChip(@DrawableRes iconResId: Int, text: String) {
             color = color,
             maxLines = 1,
         )
-    }
-}
-
-@Composable
-internal fun MessageState(
-    @DrawableRes iconResId: Int,
-    title: String,
-    modifier: Modifier = Modifier,
-    action: (@Composable () -> Unit)? = null,
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(start = 40.dp, top = 96.dp, end = 40.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(96.dp)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                painter = painterResource(iconResId),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(40.dp),
-            )
-        }
-        Text(
-            text = title,
-            style = Medium18,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 20.dp),
-        )
-        action?.invoke()
     }
 }

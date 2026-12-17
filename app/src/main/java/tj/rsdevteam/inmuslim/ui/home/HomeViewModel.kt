@@ -47,6 +47,7 @@ class HomeViewModel
 
     // Null after a failed load: the next DidStart retries it, the clock doesn't
     private var timingDate: String? = null
+    private var timingRegionId: Long? = null
 
     init {
         if (userRepository.getUserId() != UNSET_ID) {
@@ -58,10 +59,12 @@ class HomeViewModel
     }
 
     private fun getTiming() {
+        val regionId = regionRepository.getRegionId()
         timingDate = today()
+        timingRegionId = regionId
         viewModelScope.launch {
             val isFirstLoad = state.value.timing == null
-            timingRepository.getTiming(regionRepository.getRegionId()).collect { rs ->
+            timingRepository.getTiming(regionId).collect { rs ->
                 when (rs) {
                     is Resource.InProgress -> Unit
                     is Resource.Success -> {
@@ -145,7 +148,12 @@ class HomeViewModel
         userRepository.recordVisit(today)
         val shouldRequestReview = userRepository.shouldRequestReview()
         _state.update { it.copy(shouldRequestReview = shouldRequestReview) }
-        if (timingDate != today) {
+        val isRegionChanged = timingRegionId != regionRepository.getRegionId()
+        if (isRegionChanged) {
+            // the old region's times would show until the new ones load
+            _state.update { it.copy(timing = null, hero = null, statuses = emptyMap()) }
+        }
+        if (isRegionChanged || timingDate != today) {
             getTiming()
         }
         clockJob?.cancel()

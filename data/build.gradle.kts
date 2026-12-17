@@ -45,8 +45,6 @@ dependencies {
     implementation(project(":core"))
 
     implementation(libs.androidx.core.ktx)
-    implementation(platform(libs.compose.bom))
-    implementation(libs.androidx.compose.runtime)
     implementation(libs.kotlinx.coroutines.core)
 
     implementation(libs.dagger.hilt.android)

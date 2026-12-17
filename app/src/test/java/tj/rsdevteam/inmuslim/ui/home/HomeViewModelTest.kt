@@ -230,6 +230,26 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `loads the new region's times behind a loader when the screen comes back after a region change`() {
+        preferences.saveRegionId(7)
+        api.timing = timingResponse
+        val viewModel = viewModel()
+        viewModel.startOn(day = 28)
+        viewModel.handleEvent(HomeUIEvent.DidStop)
+
+        preferences.saveRegionId(9)
+        api.holdResponses()
+        viewModel.startOn(day = 28)
+        assertNull(viewModel.state.value.timing)
+        assertNull(viewModel.state.value.hero)
+        assertTrue(viewModel.state.value.showLoading)
+
+        api.releaseResponses()
+        assertEquals(listOf(7L, 9L), api.timingRequests)
+        assertEquals(timing, viewModel.state.value.timing)
+    }
+
+    @Test
     fun `retries a failed load when the screen comes back`() {
         api.timing = Result.failure(UnknownHostException())
         val viewModel = viewModel()

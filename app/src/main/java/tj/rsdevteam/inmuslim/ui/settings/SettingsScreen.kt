@@ -36,8 +36,8 @@ import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
+import tj.rsdevteam.inmuslim.core.router.theme.Light14
 import tj.rsdevteam.inmuslim.core.router.theme.Medium11
-import tj.rsdevteam.inmuslim.core.router.theme.Regular14
 import tj.rsdevteam.inmuslim.res.R
 import tj.rsdevteam.inmuslim.utils.Utils
 
@@ -170,7 +170,7 @@ private fun TimingSourceNote() {
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 text = stringResource(R.string.base_description_timing_source),
-                style = Regular14.copy(
+                style = Light14.copy(
                     lineHeight = 20.sp,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 ),

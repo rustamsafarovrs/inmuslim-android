@@ -5,15 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -37,10 +34,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tj.rsdev.uicomponents.CitySearchField
 import tj.rsdev.uicomponents.HighlightColors
+import tj.rsdev.uicomponents.MessageState
+import tj.rsdev.uicomponents.OptionRow
 import tj.rsdev.uicomponents.Prayer
 import tj.rsdev.uicomponents.PrayerIcon
 import tj.rsdev.uicomponents.ProgressIndicator
+import tj.rsdev.uicomponents.RegionList
 import tj.rsdev.uicomponents.StarBadge
 import tj.rsdev.uicomponents.TextButton
 import tj.rsdev.uicomponents.UiConst.ArabicFontFamily
@@ -63,7 +64,6 @@ import tj.rsdevteam.inmuslim.core.router.theme.SemiBold22
 import tj.rsdevteam.inmuslim.core.utils.AppLanguage
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
-import tj.rsdevteam.inmuslim.data.models.Region
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.feature.onboarding.OnboardingConst.FRAME_ALPHA
 import tj.rsdevteam.inmuslim.feature.onboarding.OnboardingConst.PATTERN_ALPHA
@@ -170,7 +170,7 @@ internal fun CityStep(state: OnboardingScreenState, handleEvent: (OnboardingUIEv
             descriptionResId = R.string.base_description_your_city,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
         )
-        SearchField(
+        CitySearchField(
             query = state.query,
             onQueryChange = { handleEvent(OnboardingUIEvent.DidChangeQuery(it)) },
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
@@ -196,27 +196,6 @@ internal fun CityStep(state: OnboardingScreenState, handleEvent: (OnboardingUIEv
                 regions = regions,
                 selectedRegionId = state.selectedRegionId,
                 didSelect = { handleEvent(OnboardingUIEvent.DidSelectRegion(it)) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun RegionList(regions: List<Region>, selectedRegionId: Long?, didSelect: (Region) -> Unit) {
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .selectableGroup(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        itemsIndexed(regions, key = { _, region -> region.id }) { index, region ->
-            OptionRow(
-                title = region.name,
-                selected = region.id == selectedRegionId,
-                shape = segmentShape(index, regions.size),
-                onClick = { didSelect(region) },
-                minHeight = 56.dp,
             )
         }
     }

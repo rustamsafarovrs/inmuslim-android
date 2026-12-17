@@ -61,8 +61,9 @@ Debug builds are *not* release-shrunk; release enables minify + resource shrinki
 :uicomponents    shared Compose widgets (namespace `tj.rsdev.uicomponents`): Button,
                  ProgressIndicator, LargeTopAppBar, ErrorBottomSheet(+Config), and what home and
                  onboarding share: Prayer/PrayerIcon/timeOf, StarBadge, highlightColors,
-                 segmentShape, MihrabShape/mihrabPath/girihPath, toErrorText, and the reminder switches'
-                 notificationToggle (permission request + "blocked" snackbar) and ReminderTimePicker
+                 segmentShape, MihrabShape/mihrabPath/girihPath, toErrorText, the reminder switches'
+                 notificationToggle (permission request + "blocked" snackbar) and ReminderTimePicker, and the
+                 city picker onboarding and the region screen share: CitySearchField, RegionList, OptionRow, MessageState
 :feature:onboarding  first-run flow, one screen; no data layer of its own, uses `:data`'s repositories
 :feature:tasbih  self-contained feature: Room DB, repository, use cases, 4 screens
 ```
@@ -127,7 +128,7 @@ Navigation 3. Routes are `@Serializable` data objects/data classes in `core/rout
 
 ### Onboarding
 
-`:feature:onboarding` is one route with four steps held in `OnboardingViewModel` (`OnboardingStep`: welcome + language → city → quick setup → ready). Nothing is saved until "Get started": region, haptics, the Kahf reminder and the tasbih reminder (on/off and time, scheduled only then) are written together, so an onboarding left halfway starts over on the next launch. The language list only shows on API 33+; picking one calls `Context.setAppLanguage` (`LocaleManager`), which recreates `MainActivity` while the ViewModel keeps the step. The selected language is read back from `LocalConfiguration` via `AppLanguage.of`, not stored. Leaving the city step prefetches that region's times for the ready step (`TimingRepository.getTiming(regionId)`). `Screen.Regions` is now only opened from Settings.
+`:feature:onboarding` is one route with four steps held in `OnboardingViewModel` (`OnboardingStep`: welcome + language → city → quick setup → ready). Nothing is saved until "Get started": region, haptics, the Kahf reminder and the tasbih reminder (on/off and time, scheduled only then) are written together, so an onboarding left halfway starts over on the next launch. The language list only shows on API 33+; picking one calls `Context.setAppLanguage` (`LocaleManager`), which recreates `MainActivity` while the ViewModel keeps the step. The selected language is read back from `LocalConfiguration` via `AppLanguage.of`, not stored. Leaving the city step prefetches that region's times for the ready step (`TimingRepository.getTiming(regionId)`). `Screen.Regions` is now only opened from Settings; saving there goes back to Home with `navigateAsRoot(Screen.Main)`, which keeps Home's ViewModel, so `HomeViewModel` reloads the times on `DidStart` when the saved region changed.
 
 ### DI
 

@@ -15,7 +15,6 @@
     <string name="base_other_tag_next">NEXT</string>
     <string name="base_other_until_end">%1$s left</string>
     <string name="base_other_until_start">starts in %1$s</string>
-    <string name="base_title_select_region">Select region or city</string>
     <string name="base_action_change_region">Change region</string>
     <string name="base_description_change_region">Change to another region</string>
     <string name="base_description_timing_source">Prayer timings are taken from shuroiulamo.tj</string>
@@ -29,6 +28,7 @@
     <string name="base_description_your_city">Prayer times will be calculated for this region.</string>
     <string name="base_hint_search_city">Search city</string>
     <string name="base_other_no_city_found">No city found</string>
+    <string name="base_other_current_region">Current</string>
     <string name="base_title_quick_setup">Quick setup</string>
     <string name="base_description_quick_setup">You can change this later in Settings.</string>
     <string name="base_title_reminders">Reminders</string>
@@ -54,6 +54,7 @@
     <string name="common_action_back">Back</string>
     <string name="common_action_continue">Continue</string>
     <string name="common_action_clear">Clear</string>
+    <string name="common_action_save">Save</string>
     <string name="common_action_retry">Try again</string>
     <string name="common_action_open_settings">Settings</string>
     <string name="common_description_notifications_blocked">Allow notifications to get reminders</string>

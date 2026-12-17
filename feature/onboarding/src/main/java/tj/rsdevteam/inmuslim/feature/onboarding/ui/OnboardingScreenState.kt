@@ -4,6 +4,7 @@ import tj.rsdevteam.inmuslim.core.BaseState
 import tj.rsdevteam.inmuslim.data.Const
 import tj.rsdevteam.inmuslim.data.models.Region
 import tj.rsdevteam.inmuslim.data.models.Timing
+import tj.rsdevteam.inmuslim.data.models.matching
 
 enum class OnboardingStep { WELCOME, CITY, SETUP, READY }
 
@@ -22,7 +23,7 @@ data class OnboardingScreenState(
 ) {
 
     val visibleRegions: List<Region>
-        get() = query.trim().let { q -> if (q.isEmpty()) regions else regions.filter { it.name.contains(q, true) } }
+        get() = regions.matching(query)
 
     val selectedRegion: Region?
         get() = regions.firstOrNull { it.id == selectedRegionId }

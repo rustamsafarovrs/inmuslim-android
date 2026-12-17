@@ -16,7 +16,8 @@ How to test, in general: [`docs/architecture.md#testing`](../docs/architecture.m
 ## Not tested
 
 - The composables and shapes (`Button`, `ProgressIndicator`, `LargeTopAppBar`, `ErrorBottomSheet`,
-  `StarBadge`, `PrayerIcon`, `MihrabShape`, `ReminderTimePicker`): there are no Compose UI or
+  `StarBadge`, `PrayerIcon`, `MihrabShape`, `ReminderTimePicker`, `OptionRow`, `MessageState`,
+  `CitySearchField`, `RegionList`): there are no Compose UI or
   screenshot tests.
 - `notificationToggle`, which asks for `POST_NOTIFICATIONS` through the activity result API and
   shows a snackbar: it needs a device and a permission dialog.

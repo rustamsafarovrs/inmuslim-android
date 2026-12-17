@@ -13,10 +13,10 @@ How to test, in general: [`docs/architecture.md#testing`](../docs/architecture.m
 | Package             | Test                    | Covers                                                                    |
 |---------------------|-------------------------|---------------------------------------------------------------------------|
 | `data.repositories` | `UserRepositoryTest`    | registration saves the user id only on success; `needRegister()` in debug; review flag; review asked from the third day of use, never again once requested |
-| `ui.home`           | `HomeViewModelTest`     | the saved region's times + hero + statuses, first-load loader, translated error sheet and dismiss, refresh, reload at midnight / on a later day / after a failed load but not when the prayer changes, review from the third day |
+| `ui.home`           | `HomeViewModelTest`     | the saved region's times + hero + statuses, first-load loader, translated error sheet and dismiss, refresh, reload at midnight / on a later day / after a failed load but not when the prayer changes, the new region's times behind a loader after a region change, review from the third day |
 |                     | `PrayerScheduleTest`    | which prayer is current or next at a given second, countdown, progress, statuses |
 | `ui.launch`         | `LaunchViewModelTest`   | onboarding vs main, `AppLaunched`, user id and region identity (`null`, never `"-1"`) |
-| `ui.region`         | `RegionViewModelTest`   | loading, error and retry, one region selected at a time, confirm saves and tags analytics |
+| `ui.region`         | `RegionViewModelTest`   | loading, error kept until a retry succeeds, the saved region starts selected, search by name, save allowed only for another region, saving stores it and tags analytics |
 | `ui.notifications`  | `NotificationsViewModelTest` | shows the saved reminders; the Kahf toggle saves and reports; the tasbih reminder is off at 20:00 by default, turning it on / off saves and schedules / cancels, a picked time is saved and rescheduled only while it's on, dismissing the picker keeps the time, blocked notifications (per reminder) and opening the system settings are reported |
 | `ui.settings`       | `SettingsViewModelTest` | each click is reported (region, language, notifications); the haptic toggle shows the saved value, saves and reports |
 | `ui`                | `AnalyticsMappersTest`  | each `Screen` maps to its own `AnalyticsScreen`, and every `AnalyticsScreen` is reachable |
