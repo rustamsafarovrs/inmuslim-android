@@ -35,7 +35,7 @@ import tj.rsdev.uicomponents.bottomsheet.error.ErrorBottomSheet
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.Regular22
+import tj.rsdevteam.inmuslim.core.router.theme.Light22
 import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.res.R
@@ -110,7 +110,7 @@ private fun HomeTopBar(
     didClickSettings: () -> Unit,
 ) {
     TopAppBar(
-        title = { Text(text = stringResource(id = R.string.app_name), style = Regular22) },
+        title = { Text(text = stringResource(id = R.string.app_name), style = Light22) },
         actions = {
             IconButton(onClick = didClickTasbih) {
                 Icon(

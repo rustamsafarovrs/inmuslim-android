@@ -64,14 +64,14 @@ import tj.rsdevteam.inmuslim.AppConst.PULSE_ALPHA
 import tj.rsdevteam.inmuslim.AppConst.PULSE_MILLIS
 import tj.rsdevteam.inmuslim.AppConst.PULSE_SCALE
 import tj.rsdevteam.inmuslim.AppConst.TRACK_ALPHA
-import tj.rsdevteam.inmuslim.core.router.theme.Bold58
-import tj.rsdevteam.inmuslim.core.router.theme.FontBold
-import tj.rsdevteam.inmuslim.core.router.theme.Medium14
-import tj.rsdevteam.inmuslim.core.router.theme.Medium15
+import tj.rsdevteam.inmuslim.core.router.theme.FontSemiBold
+import tj.rsdevteam.inmuslim.core.router.theme.Light14
+import tj.rsdevteam.inmuslim.core.router.theme.Medium13
+import tj.rsdevteam.inmuslim.core.router.theme.Medium46
 import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.Regular15
 import tj.rsdevteam.inmuslim.core.router.theme.Regular24
-import tj.rsdevteam.inmuslim.core.router.theme.SemiBold13
-import tj.rsdevteam.inmuslim.core.router.theme.SemiBold46
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold58
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.res.R
 
@@ -173,7 +173,7 @@ private fun StatusChip(isActive: Boolean, colors: HeroColors) {
         LiveDot(color = content, isLive = isActive)
         Text(
             text = stringResource(if (isActive) R.string.base_other_prayer_now else R.string.base_other_no_prayer_now),
-            style = SemiBold13.copy(lineHeight = 18.sp, letterSpacing = 0.2.sp),
+            style = Medium13.copy(lineHeight = 18.sp, letterSpacing = 0.2.sp),
             color = content,
             maxLines = 1,
         )
@@ -211,7 +211,7 @@ private fun HeroTitle(hero: PrayerHero, colors: HeroColors) {
     if (!hero.isActive) {
         Text(
             text = stringResource(R.string.base_title_next_prayer),
-            style = Regular14,
+            style = Light14,
             color = colors.secondaryContent,
             modifier = Modifier.padding(top = 8.dp),
         )
@@ -219,9 +219,9 @@ private fun HeroTitle(hero: PrayerHero, colors: HeroColors) {
     Text(
         text = stringResource(hero.prayer.nameResId),
         style = if (hero.isActive) {
-            Bold58.copy(lineHeight = 62.sp, letterSpacing = (-1.2).sp)
+            SemiBold58.copy(lineHeight = 62.sp, letterSpacing = (-1.2).sp)
         } else {
-            SemiBold46.copy(lineHeight = 52.sp, letterSpacing = (-0.8).sp)
+            Medium46.copy(lineHeight = 52.sp, letterSpacing = (-0.8).sp)
         },
         color = colors.content,
         maxLines = 1,
@@ -252,7 +252,7 @@ private fun CountdownPill(hero: PrayerHero, colors: HeroColors) {
     ) {
         Text(
             text = countdownText(hero),
-            style = Medium15,
+            style = Regular15,
             color = if (hero.isActive) colors.container else colors.content,
             maxLines = 1,
         )
@@ -266,14 +266,14 @@ private fun countdownText(hero: PrayerHero): AnnotatedString {
     val parts = template.split("%1\$s", limit = 2)
     return buildAnnotatedString {
         append(parts.first())
-        withStyle(SpanStyle(fontFamily = FontBold, fontFeatureSettings = TABULAR_NUMBERS)) { append(duration) }
+        withStyle(SpanStyle(fontFamily = FontSemiBold, fontFeatureSettings = TABULAR_NUMBERS)) { append(duration) }
         append(parts.getOrElse(1) { "" })
     }
 }
 
 @Composable
 private fun HeroProgress(hero: PrayerHero, is24Hour: Boolean, color: Color) {
-    val style = Medium14.copy(fontFeatureSettings = TABULAR_NUMBERS)
+    val style = Regular14.copy(fontFeatureSettings = TABULAR_NUMBERS)
     Row(
         modifier = Modifier
             .fillMaxWidth()
