@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **inmuslim-android** — Android app showing Islamic prayer times for a selected region, plus a tasbih (dhikr counter) feature with history. Push notifications via FCM, in-app review and in-app update.
 
 - **App ID**: `tj.rsdevteam.inmuslim` (debug builds get `.beta` suffix and app name "Inmuslim Beta")
-- **Version**: 1.6.0 (code 11) — set in `app/build.gradle.kts`
+- **Version**: 1.7.0 (code 12) — set in `app/build.gradle.kts`
 - **Min SDK 24 / compile SDK 37.1 / target SDK 37 / Java 21**: the Compose BOM needs API 37.1 to compile against; every module sets it with `compileSdk { version = release(…) { minorApiLevel = … } }` from `androidSdk` + `androidSdkMinor` in the version catalog
 - **API base URL**: `https://rsdevteam.ru/inmuslim/api/` — a `buildConfigField` in `core/build.gradle.kts`, read via `BuildVars.BASE_URL`
 
