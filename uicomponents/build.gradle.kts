@@ -5,8 +5,12 @@ plugins {
 }
 
 android {
-    namespace = "tj.rstech.uicomponents"
-    compileSdk = libs.versions.androidSdk.get().toInt()
+    namespace = "tj.rsdev.uicomponents"
+    compileSdk {
+        version = release(libs.versions.androidSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidSdkMinor.get().toInt()
+        }
+    }
     defaultConfig {
         minSdk = libs.versions.androidMinSdk.get().toInt()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -23,6 +27,7 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":data"))
     implementation(project(":res"))
 
     implementation(libs.androidx.core.ktx)
@@ -33,7 +38,8 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
+
+    testImplementation(libs.junit)
 }

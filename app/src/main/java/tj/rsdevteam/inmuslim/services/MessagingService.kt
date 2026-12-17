@@ -15,6 +15,7 @@ import com.google.firebase.messaging.RemoteMessage
 import dagger.hilt.android.AndroidEntryPoint
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import tj.rsdevteam.inmuslim.AppConst.KAHF_TAG
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
 import tj.rsdevteam.inmuslim.core.Const
@@ -32,6 +33,18 @@ class MessagingService : FirebaseMessagingService() {
 
     @Inject
     lateinit var analytics: AnalyticsTracker
+
+    // Also reached by a message the SDK displays itself while the app is in the background,
+    // which never gets to onMessageReceived
+    override fun handleIntent(intent: Intent) {
+        if (isMutedKahfReminder(intent)) return
+        super.handleIntent(intent)
+    }
+
+    private fun isMutedKahfReminder(intent: Intent): Boolean {
+        val extras = intent.extras ?: return false
+        return RemoteMessage(extras).notification?.tag == KAHF_TAG && !preferences.isKahfReminderEnabled
+    }
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         if (remoteMessage.notification != null &&

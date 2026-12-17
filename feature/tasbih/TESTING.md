@@ -20,6 +20,7 @@ This module has every layer, so its tests are the reference for a new feature.
 | `TasbihHistoryViewModelTest`        | opened event, loading, days, error                                        |
 | `TasbihHistoryScreenStateTest`      | total, active days, distinct tasbihs                                      |
 | `TasbihEntryHistoryScreenStateTest` | total, active days, best day                                              |
+| `ReminderTimeTest`                  | delay to the reminder's next time: later today, tomorrow once it has passed or is now, midnight, a run a few seconds late, the same clock time across a daylight saving change |
 
 `GetTasbihUseCase` is the only use case with logic. The others pass straight through to the
 repository and aren't tested on purpose.
@@ -56,9 +57,8 @@ They run on a device for two reasons:
 
 - `TasbihRepositoryImpl` needs a real `TasbihDatabase` for `withTransaction`. Every test builds an
   in-memory one.
-- `TasbihViewModel` and `TasbihEntryHistoryViewModel` read their id with
-  `SavedStateHandle.toRoute()`, which needs a real `Bundle`. They are tested against the real Room
-  repository rather than a fake.
+- `TasbihViewModel` and `TasbihEntryHistoryViewModel` are tested against the real Room repository
+  rather than a fake. Their id is the first constructor argument (assisted-injected by Hilt in the app).
 
 `testing/TestHelpers.kt` has the two helpers:
 
@@ -71,7 +71,7 @@ They run on a device for two reasons:
   `DatabaseModule`, which tests don't install.
 - **No `MainDispatcherRule` on a device.** The ViewModels run on the real main thread while Room
   writes on its own threads. Wait for the state with
-  `awaitUntil({ viewModel.state }) { it.name.isNotEmpty() }` before sending events, and for a write
+  `awaitUntil({ viewModel.state.value }) { it.name.isNotEmpty() }` before sending events, and for a write
   with the test's `awaitSavedCount(n)`.
 - **Wait for taps to be saved before resetting.** Each tap starts its own increment. A reset sent
   before they finish can run first, and a later increment then brings the count back above zero.
@@ -84,3 +84,6 @@ They run on a device for two reasons:
 
 - Composables: the four screens, the bottom sheets and `HistoryComponents`.
 - The seed callback in `DatabaseModule`.
+- `TasbihReminderWorker`, `TasbihReminderNotifier` and `WorkManagerReminderScheduler`, which need
+  WorkManager or a real `NotificationManager`. The time maths they rely on is `ReminderTimeTest`'s
+  job, and `ReminderTimeTest` passes a `TimeZone` so it doesn't depend on the machine's.

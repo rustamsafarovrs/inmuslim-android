@@ -1,0 +1,221 @@
+package tj.rsdevteam.inmuslim.feature.onboarding.ui
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import tj.rsdevteam.inmuslim.core.router.theme.Bold13
+import tj.rsdevteam.inmuslim.core.router.theme.Medium13
+import tj.rsdevteam.inmuslim.core.router.theme.Medium14
+import tj.rsdevteam.inmuslim.core.router.theme.Medium16
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.Regular16
+import tj.rsdevteam.inmuslim.core.router.theme.Regular28
+import tj.rsdevteam.inmuslim.res.R
+
+@Composable
+internal fun StepHeader(@StringRes titleResId: Int, @StringRes descriptionResId: Int, modifier: Modifier = Modifier) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(titleResId),
+            style = Regular28,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            text = stringResource(descriptionResId),
+            style = Regular14,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}
+
+@Composable
+internal fun SectionLabel(@StringRes textResId: Int, modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(textResId),
+        style = Medium14,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = modifier.semantics { heading() },
+    )
+}
+
+@Composable
+internal fun LanguageBadge(code: String, selected: Boolean) {
+    val scheme = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .background(if (selected) scheme.primary else scheme.surfaceContainerHigh, CircleShape)
+            .clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = code,
+            style = Bold13.copy(lineHeight = 16.sp, letterSpacing = 0.5.sp),
+            color = if (selected) scheme.onPrimary else scheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+internal fun SwitchRow(
+    @DrawableRes iconResId: Int,
+    @StringRes titleResId: Int,
+    @StringRes descriptionResId: Int,
+    checked: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 72.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(scheme.surfaceContainerLow)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = { onToggle() })
+            .padding(start = 16.dp, top = 8.dp, end = 20.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .background(if (checked) scheme.primaryContainer else scheme.surfaceContainerHigh, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(iconResId),
+                contentDescription = null,
+                tint = if (checked) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(titleResId),
+                style = Regular16,
+                color = scheme.onSurface,
+            )
+            Text(
+                text = stringResource(descriptionResId),
+                style = Regular14,
+                color = scheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = checked,
+            onCheckedChange = null,
+            thumbContent = if (checked) {
+                {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_check_24),
+                        contentDescription = null,
+                        modifier = Modifier.size(SwitchDefaults.IconSize),
+                    )
+                }
+            } else {
+                null
+            },
+        )
+    }
+}
+
+@Composable
+internal fun TimeRow(
+    @DrawableRes iconResId: Int,
+    @StringRes titleResId: Int,
+    time: String,
+    didClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 72.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(scheme.surfaceContainerLow)
+            .clickable(onClick = didClick)
+            .padding(start = 16.dp, top = 8.dp, end = 20.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .background(scheme.primaryContainer, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painter = painterResource(iconResId), contentDescription = null, tint = scheme.onPrimaryContainer)
+        }
+        Text(
+            text = stringResource(titleResId),
+            style = Regular16,
+            color = scheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = time,
+            style = Medium16,
+            color = scheme.primary,
+        )
+    }
+}
+
+@Composable
+internal fun InfoChip(@DrawableRes iconResId: Int, text: String) {
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        modifier = Modifier
+            .height(32.dp)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp))
+            .padding(start = 8.dp, end = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(
+            painter = painterResource(iconResId),
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.size(18.dp),
+        )
+        Text(
+            text = text,
+            style = Medium13.copy(lineHeight = 18.sp),
+            color = color,
+            maxLines = 1,
+        )
+    }
+}

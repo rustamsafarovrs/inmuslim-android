@@ -7,18 +7,20 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import tj.rsdev.uicomponents.Prayer
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.FakeAnalyticsTracker
 import tj.rsdevteam.inmuslim.core.TextRes
 import tj.rsdevteam.inmuslim.core.testing.MainDispatcherRule
+import tj.rsdevteam.inmuslim.data.api.FakeApi
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.data.models.api.GetTimingDTO
 import tj.rsdevteam.inmuslim.data.models.api.TimingDTO
 import tj.rsdevteam.inmuslim.data.preferences.inMemoryPreferences
 import tj.rsdevteam.inmuslim.data.repositories.ErrorHandler
+import tj.rsdevteam.inmuslim.data.repositories.RegionRepository
 import tj.rsdevteam.inmuslim.data.repositories.TimingRepository
 import tj.rsdevteam.inmuslim.data.repositories.UserRepository
-import tj.rsdevteam.inmuslim.fakes.FakeApi
 import tj.rsdevteam.inmuslim.res.R
 import java.net.UnknownHostException
 import java.util.Calendar
@@ -70,7 +72,8 @@ class HomeViewModelTest {
 
     private fun viewModel() = HomeViewModel(
         analytics,
-        TimingRepository(api, preferences, ErrorHandler()),
+        RegionRepository(api, preferences, ErrorHandler()),
+        TimingRepository(api, ErrorHandler()),
         UserRepository(api, preferences, ErrorHandler()),
         { now },
     )
@@ -97,10 +100,20 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `asks for the times of the saved region`() {
+        preferences.saveRegionId(7)
+        api.timing = timingResponse
+
+        viewModel()
+
+        assertEquals(listOf(7L), api.timingRequests)
+    }
+
+    @Test
     fun `shows the prayer times and where the day is`() {
         api.timing = timingResponse
 
-        val state = viewModel().state
+        val state = viewModel().state.value
 
         assertEquals(timing, state.timing)
         assertEquals(Prayer.ZUHR, state.hero?.prayer)
@@ -114,14 +127,14 @@ class HomeViewModelTest {
         api.timing = timingResponse
         api.holdResponses()
         val viewModel = viewModel()
-        assertTrue(viewModel.state.showLoading)
+        assertTrue(viewModel.state.value.showLoading)
 
         api.releaseResponses()
-        assertFalse(viewModel.state.showLoading)
+        assertFalse(viewModel.state.value.showLoading)
 
         api.holdResponses()
         viewModel.handleEvent(HomeUIEvent.Refresh)
-        assertFalse(viewModel.state.showLoading)
+        assertFalse(viewModel.state.value.showLoading)
         api.releaseResponses()
     }
 
@@ -129,7 +142,7 @@ class HomeViewModelTest {
     fun `reports a failed load and shows the error`() {
         api.timing = Result.failure(UnknownHostException())
 
-        val state = viewModel().state
+        val state = viewModel().state.value
 
         assertEquals(TextRes.Res(R.string.common_description_no_connection), state.errorBottomSheetConfig?.msg)
         assertNull(state.errorBottomSheetConfig?.title)
@@ -144,7 +157,7 @@ class HomeViewModelTest {
 
         viewModel.handleEvent(HomeUIEvent.DismissDialog)
 
-        assertNull(viewModel.state.errorBottomSheetConfig)
+        assertNull(viewModel.state.value.errorBottomSheetConfig)
     }
 
     @Test
@@ -155,7 +168,7 @@ class HomeViewModelTest {
         api.timing = timingResponse
         viewModel.handleEvent(HomeUIEvent.Refresh)
 
-        assertEquals(timing, viewModel.state.timing)
+        assertEquals(timing, viewModel.state.value.timing)
         assertEquals(2, api.timingRequests.size)
     }
 
@@ -181,8 +194,8 @@ class HomeViewModelTest {
 
         tickTo(millisOf(day = 28, hour = 12, minute = 30))
 
-        assertEquals(Prayer.ZUHR, viewModel.state.hero?.prayer)
-        assertEquals(true, viewModel.state.hero?.isActive)
+        assertEquals(Prayer.ZUHR, viewModel.state.value.hero?.prayer)
+        assertEquals(true, viewModel.state.value.hero?.isActive)
         assertEquals(1, api.timingRequests.size)
     }
 
@@ -198,7 +211,7 @@ class HomeViewModelTest {
         tickTo(millisOf(day = 29, hour = 0, second = 1))
 
         assertEquals(2, api.timingRequests.size)
-        assertEquals(timing, viewModel.state.timing)
+        assertEquals(timing, viewModel.state.value.timing)
     }
 
     @Test
@@ -217,6 +230,26 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `loads the new region's times behind a loader when the screen comes back after a region change`() {
+        preferences.saveRegionId(7)
+        api.timing = timingResponse
+        val viewModel = viewModel()
+        viewModel.startOn(day = 28)
+        viewModel.handleEvent(HomeUIEvent.DidStop)
+
+        preferences.saveRegionId(9)
+        api.holdResponses()
+        viewModel.startOn(day = 28)
+        assertNull(viewModel.state.value.timing)
+        assertNull(viewModel.state.value.hero)
+        assertTrue(viewModel.state.value.showLoading)
+
+        api.releaseResponses()
+        assertEquals(listOf(7L, 9L), api.timingRequests)
+        assertEquals(timing, viewModel.state.value.timing)
+    }
+
+    @Test
     fun `retries a failed load when the screen comes back`() {
         api.timing = Result.failure(UnknownHostException())
         val viewModel = viewModel()
@@ -224,7 +257,7 @@ class HomeViewModelTest {
         api.timing = timingResponse
         viewModel.handleEvent(HomeUIEvent.DidStart)
 
-        assertEquals(timing, viewModel.state.timing)
+        assertEquals(timing, viewModel.state.value.timing)
         assertEquals(2, api.timingRequests.size)
     }
 
@@ -236,10 +269,10 @@ class HomeViewModelTest {
         viewModel.startOn(day = 28)
         viewModel.startOn(day = 28)
         viewModel.startOn(day = 29)
-        assertFalse(viewModel.state.shouldRequestReview)
+        assertFalse(viewModel.state.value.shouldRequestReview)
 
         viewModel.startOn(day = 30)
-        assertTrue(viewModel.state.shouldRequestReview)
+        assertTrue(viewModel.state.value.shouldRequestReview)
     }
 
     @Test
@@ -251,7 +284,7 @@ class HomeViewModelTest {
         viewModel.handleEvent(HomeUIEvent.ReviewShowed)
         viewModel.startOn(day = 30)
 
-        assertFalse(viewModel.state.shouldRequestReview)
+        assertFalse(viewModel.state.value.shouldRequestReview)
         assertTrue(preferences.isReviewShown())
         assertEquals(listOf(AnalyticsEvent.InAppReviewRequested), analytics.events)
     }

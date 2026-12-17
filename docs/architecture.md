@@ -38,6 +38,8 @@ Data flows one way: the UI sends events up, the ViewModel writes new state, Comp
 
 > The screens in `:app` (home, region, settings, launch) predate the use case layer and call
 > repositories straight from the ViewModel. New features follow the `:feature:tasbih` shape.
+> `:feature:onboarding` is the exception: it owns no data, only the shared network repositories
+> from `:data`, so its ViewModel calls them directly too.
 
 ---
 
@@ -48,12 +50,12 @@ Every screen is a pair: a **public** composable that wires up Hilt and navigatio
 
 ```kotlin
 @Composable
-fun TasbihScreen() {
+fun TasbihScreen(tasbihId: Long) {
     val router = LocalRouter.current
-    val viewModel: TasbihViewModel = hiltViewModel()
-    val tasbihId = router.toRoute<Screen.TasbihCalculator>().tasbihId
+    val viewModel = hiltViewModel<TasbihViewModel, TasbihViewModel.Factory> { it.create(tasbihId) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
     TasbihScreen(
-        state = viewModel.state,
+        state = state,
         handleEvent = viewModel::handleEvent,
         didClickBack = router::navigateUp,
         didClickEntryHistory = { router.navigate(Screen.TasbihEntryHistory(tasbihId)) },
@@ -113,8 +115,8 @@ sealed class TasbihListUIEvent {
 fun handleEvent(event: TasbihUIEvent) {
     when (event) {
         is TasbihUIEvent.DidTap -> handleTap()
-        is TasbihUIEvent.DidClickReset -> state = state.copy(showResetConfirm = true)
-        is TasbihUIEvent.DidDismissResetConfirm -> state = state.copy(showResetConfirm = false)
+        is TasbihUIEvent.DidClickReset -> _state.update { it.copy(showResetConfirm = true) }
+        is TasbihUIEvent.DidDismissResetConfirm -> _state.update { it.copy(showResetConfirm = false) }
         is TasbihUIEvent.DidConfirmReset -> handleReset()
         is TasbihUIEvent.DidToggleHaptic -> handleToggleHaptic()
     }
@@ -133,8 +135,8 @@ class TasbihListViewModel @Inject constructor(
     private val addTasbihUseCase: AddTasbihUseCase,
 ) : ViewModel() {
 
-    var state by mutableStateOf(TasbihListScreenState())
-        private set
+    private val _state = MutableStateFlow(TasbihListScreenState())
+    val state = _state.asStateFlow()
 
     init {
         observeTasbihs()
@@ -143,15 +145,17 @@ class TasbihListViewModel @Inject constructor(
     private fun observeTasbihs() {
         viewModelScope.launch {
             observeTasbihsUseCase().collect { rs ->
-                state = when (rs) {
-                    is Resource.InProgress -> state.copy(base = state.base.copy(isLoading = true))
-                    is Resource.Success -> state.copy(
-                        tasbihs = rs.data,
-                        base = state.base.copy(isLoading = false, error = null),
-                    )
-                    is Resource.Error -> state.copy(
-                        base = state.base.copy(isLoading = false, error = rs.error),
-                    )
+                _state.update {
+                    when (rs) {
+                        is Resource.InProgress -> it.copy(base = it.base.copy(isLoading = true))
+                        is Resource.Success -> it.copy(
+                            tasbihs = rs.data,
+                            base = it.base.copy(isLoading = false, error = null),
+                        )
+                        is Resource.Error -> it.copy(
+                            base = it.base.copy(isLoading = false, error = rs.error),
+                        )
+                    }
                 }
             }
         }
@@ -163,19 +167,24 @@ class TasbihListViewModel @Inject constructor(
 
 **State**
 
-- One immutable `*ScreenState` data class, exposed as `var state by mutableStateOf(...)` with
-  `private set`. No `StateFlow`.
-- Change it only with `state = state.copy(...)`.
+- One immutable `*ScreenState` data class, held in `private val _state = MutableStateFlow(...)`
+  and exposed as `val state = _state.asStateFlow()`.
+- Change it only with `_state.update { it.copy(...) }`; read it inside the ViewModel with
+  `state.value`. Keep side effects such as analytics out of the `update` lambda: it can run more
+  than once.
+- The public composable collects it with `val state by viewModel.state.collectAsStateWithLifecycle()`.
 - Loading / error / offline / form-valid flags live in an embedded `base: BaseState` and are
-  updated with `state.copy(base = state.base.copy(...))`.
+  updated with `_state.update { it.copy(base = it.base.copy(...)) }`.
 - Anything that must still be on screen after a rotation — an open dialog, a bottom sheet — is
   a field in state (`showResetConfirm`, `showAddDialog`), not a VMEvent.
 
 **Dependencies**
 
 - Inject **use cases**, never repositories or DAOs directly.
-- Route arguments come from `SavedStateHandle`:
-  `savedStateHandle.toRoute<Screen.TasbihCalculator>().tasbihId`.
+- Route arguments come in through Hilt assisted injection: `@HiltViewModel(assistedFactory = Factory::class)`,
+  an `@Assisted tasbihId: Long` constructor parameter and an `@AssistedFactory interface Factory`.
+  The public composable gets the argument from its `screen<>` lambda in `MainActivity` and calls
+  `hiltViewModel<TasbihViewModel, TasbihViewModel.Factory> { it.create(tasbihId) }`.
 - Analytics is logged from `init` or `handleEvent` through `AnalyticsTracker`. Screen views are
   tracked centrally in `MainActivity`, not here.
 
@@ -186,8 +195,7 @@ writes still need an empty `collect {}`:
 
 ```kotlin
 private fun handleTap() {
-    val count = state.count + 1
-    state = state.copy(count = count)                          // optimistic: UI updates instantly
+    _state.update { it.copy(count = it.count + 1) }             // optimistic: UI updates instantly
     viewModelScope.launch { incrementTasbihUseCase(tasbihId).collect {} }
 }
 ```
@@ -422,8 +430,8 @@ JVM without Room or Retrofit. If a mapper depends on "now", take it as a paramet
 
 ## Adding a screen
 
-1. `@Serializable` entry in `core/router/Screen.kt` + `composable<Screen.X>` in `MainActivity`.
-2. `AnalyticsScreen` entry + branch in `NavDestination.toAnalyticsScreen()`.
+1. `@Serializable` entry in `core/router/Screen.kt` + `screen<Screen.X>` in `MainActivity` (not `composable<>`: `screen<>` gives the destination the opaque background the transitions need).
+2. `AnalyticsScreen` entry + branch in `Screen.toAnalyticsScreen()` (the `when` is exhaustive, so the build fails until you add it).
 3. `XScreenState`, `XUIEvent` (and `XVMEvent` if needed) next to the screen.
 4. `XViewModel` injecting use cases; public + private `XScreen` composables.
 5. Use cases in `domain/usecases/`; new repository methods on the interface and the impl.
@@ -438,17 +446,18 @@ JVM without Room or Retrofit. If a mapper depends on "now", take it as a paramet
 
 Each module with tests has a `TESTING.md` listing what its tests cover and the gotchas:
 [`app`](../app/TESTING.md), [`core`](../core/TESTING.md), [`data`](../data/TESTING.md),
-[`analytics`](../analytics/TESTING.md), [`feature/tasbih`](../feature/tasbih/TESTING.md).
+[`analytics`](../analytics/TESTING.md), [`uicomponents`](../uicomponents/TESTING.md),
+[`feature/onboarding`](../feature/onboarding/TESTING.md), [`feature/tasbih`](../feature/tasbih/TESTING.md).
 
 | What                                          | Kind                                    | Source set            | Runs in CI           |
 |-----------------------------------------------|-----------------------------------------|-----------------------|----------------------|
 | Mappers, date helpers, screen-state totals    | JVM unit                                | `src/test`            | yes                  |
 | Use cases                                     | JVM unit + fake repo                    | `src/test`            | yes                  |
 | ViewModels                                    | JVM unit + fakes, `MainDispatcherRule`  | `src/test`            | yes                  |
-| Network repositories                          | JVM unit, `FakeApi` + `inMemoryPreferences()` | `app/src/test`  | yes                  |
-| ViewModels that read their route from `SavedStateHandle` | Instrumented, in-memory Room | `src/androidTest`     | no — run on a device |
+| Network repositories                          | JVM unit, `FakeApi` + `inMemoryPreferences()` | `data/src/test` | yes                  |
+| Tasbih ViewModels tested against the Room repository | Instrumented, in-memory Room | `src/androidTest`     | no — run on a device |
 | DAO and Room-backed repository                | Instrumented, in-memory Room            | `src/androidTest`     | no — run on a device |
-| `DefaultLocaleInitializer`, `toAnalyticsScreen()` | Instrumented                        | `app/src/androidTest` | no — run on a device |
+| `DefaultLocaleInitializer`                    | Instrumented                            | `app/src/androidTest` | no — run on a device |
 
 CI (`test-action.yml`) runs `./gradlew testDebugUnitTest` only. AGP creates unit tests for the
 debug build type only, so `./gradlew test` runs the same set. Instrumented tests need a device or
@@ -474,11 +483,12 @@ That shapes how tests are written:
   |--------------------------|--------------|-----------------------------------------------------------------------|
   | `FakeAnalyticsTracker`   | `:analytics` | records `events`, `screens`, `userIds` and `userProperties`           |
   | `inMemoryPreferences()`  | `:data`      | a real `Preferences` over an in-memory `SharedPreferences`, no `Context` |
+  | `FakeApi`                | `:data`      | answers each endpoint with the `Result` a test assigns; records requests |
   | `MainDispatcherRule`     | `:core`      | swaps `Dispatchers.Main` for an unconfined test dispatcher            |
 
   Kotlin in test fixtures needs `android.experimental.enableTestFixturesKotlinSupport=true` in
   `gradle.properties`. A fake only one module needs stays in its `src/test/.../fakes/`
-  (`FakeApi`, `FakeTasbihRepository`).
+  (`FakeTasbihRepository`).
 - **`runBlocking`** to run suspend code, and terminal operators to read the flow:
   `.last()` for the final emission of a one-shot flow, `.first { it !is Resource.InProgress }`
   for a long-lived Room flow (which never completes), `.toList()` to assert the whole sequence.
@@ -563,22 +573,22 @@ class TasbihListViewModelTest {
         val error = IllegalStateException("boom")
 
         tasbihs.value = Resource.Error(error = error)
-        assertEquals(error, viewModel.state.base.error)
+        assertEquals(error, viewModel.state.value.base.error)
 
         tasbihs.value = Resource.Success(emptyList())
-        assertNull(viewModel.state.base.error)
+        assertNull(viewModel.state.value.base.error)
     }
 }
 ```
 
-- The `:app` ViewModels take concrete repositories: build real ones from `FakeApi`,
+- The `:app` and `:feature:onboarding` ViewModels take concrete repositories: build real ones from `FakeApi`,
   `inMemoryPreferences()` and `ErrorHandler()`. To see a loading state, `api.holdResponses()`
   keeps every call suspended until `api.releaseResponses()`.
 - A `Channel`-backed `*VMEvent` flow is read with `runTest { viewModel.event.first() }`.
-- **`SavedStateHandle.toRoute()` needs a real `Bundle`**, so a ViewModel that reads its route
-  (`TasbihViewModel`, `TasbihEntryHistoryViewModel`) is tested in `androidTest` against an
-  in-memory Room repository. There it runs on the real main thread while Room writes on its own
-  executor, so wait with `awaitUntil({ viewModel.state }) { it.name.isNotEmpty() }` before
+- `TasbihViewModel` and `TasbihEntryHistoryViewModel` are tested in `androidTest` against an
+  in-memory Room repository. Pass the id as the first constructor argument, where Hilt would pass
+  the assisted one. There they run on the real main thread while Room writes on its own
+  executor, so wait with `awaitUntil({ viewModel.state.value }) { it.name.isNotEmpty() }` before
   asserting, and cancel `viewModelScope` in `@After` before closing the database.
 
 ### Testing a repository

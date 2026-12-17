@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace = "tj.rsdevteam.inmuslim.core"
-    compileSdk { version = release(libs.versions.androidSdk.get().toInt()) }
+    compileSdk {
+        version = release(libs.versions.androidSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         minSdk = libs.versions.androidMinSdk.get().toInt()
@@ -50,7 +54,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.ui.test.manifest)
-    implementation(libs.androidx.navigation.compose)
+    api(libs.androidx.navigation3.runtime)
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit)

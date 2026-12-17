@@ -1,11 +1,11 @@
 package tj.rsdevteam.inmuslim.feature.tasbih.ui.history
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
@@ -20,8 +20,8 @@ class TasbihHistoryViewModel @Inject constructor(
     private val observeHistoryUseCase: ObserveHistoryUseCase,
 ) : ViewModel() {
 
-    var state by mutableStateOf(TasbihHistoryScreenState(base = BaseState(isLoading = true)))
-        private set
+    private val _state = MutableStateFlow(TasbihHistoryScreenState(base = BaseState(isLoading = true)))
+    val state = _state.asStateFlow()
 
     init {
         analytics.log(AnalyticsEvent.TasbihHistoryOpened)
@@ -30,17 +30,19 @@ class TasbihHistoryViewModel @Inject constructor(
 
     private fun observeHistory() = viewModelScope.launch {
         observeHistoryUseCase().collect { rs ->
-            state = when (rs) {
-                is Resource.InProgress -> state.copy(base = state.base.copy(isLoading = true))
+            _state.update {
+                when (rs) {
+                    is Resource.InProgress -> it.copy(base = it.base.copy(isLoading = true))
 
-                is Resource.Success -> state.copy(
-                    days = rs.data,
-                    base = state.base.copy(isLoading = false, error = null),
-                )
+                    is Resource.Success -> it.copy(
+                        days = rs.data,
+                        base = it.base.copy(isLoading = false, error = null),
+                    )
 
-                is Resource.Error -> state.copy(
-                    base = state.base.copy(isLoading = false, error = rs.error),
-                )
+                    is Resource.Error -> it.copy(
+                        base = it.base.copy(isLoading = false, error = rs.error),
+                    )
+                }
             }
         }
     }

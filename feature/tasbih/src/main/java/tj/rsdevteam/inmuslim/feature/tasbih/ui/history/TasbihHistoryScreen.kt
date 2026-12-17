@@ -22,24 +22,28 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tj.rsdev.uicomponents.ProgressIndicator
+import tj.rsdev.uicomponents.appbar.LargeTopAppBar
 import tj.rsdevteam.inmuslim.core.TitleValue
 import tj.rsdevteam.inmuslim.core.asTextRes
 import tj.rsdevteam.inmuslim.core.resolve
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
+import tj.rsdevteam.inmuslim.core.router.theme.Bold14
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold16
 import tj.rsdevteam.inmuslim.core.utils.NumberFormatter
 import tj.rsdevteam.inmuslim.feature.tasbih.data.models.TasbihDayHistory
 import tj.rsdevteam.inmuslim.feature.tasbih.data.models.TasbihHistoryEntry
@@ -47,15 +51,14 @@ import tj.rsdevteam.inmuslim.feature.tasbih.ui.common.CountBadge
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.common.HistoryEmptyState
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.common.HistorySummaryCard
 import tj.rsdevteam.inmuslim.res.R
-import tj.rstech.uicomponents.ProgressIndicator
-import tj.rstech.uicomponents.appbar.LargeTopAppBar
 
 @Composable
 fun TasbihHistoryScreen() {
     val router = LocalRouter.current
     val viewModel: TasbihHistoryViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     TasbihHistoryScreen(
-        state = viewModel.state,
+        state = state,
         didClickBack = { router.navigateUp() },
         didSelectEntry = { router.navigate(Screen.TasbihEntryHistory(it.tasbihId)) },
     )
@@ -137,7 +140,7 @@ private fun DayHeader(day: TasbihDayHistory) {
         Text(
             text = day.dateLabel.resolve(),
             modifier = Modifier.weight(1f),
-            style = InmuslimTypo.titleSmall.copy(fontWeight = FontWeight.Bold),
+            style = Bold14,
             color = MaterialTheme.colorScheme.primary,
         )
         CountBadge(
@@ -169,7 +172,7 @@ private fun EntryItem(
             Text(
                 text = entry.tasbihName,
                 modifier = Modifier.weight(1f),
-                style = InmuslimTypo.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                style = SemiBold16,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(modifier = Modifier.width(12.dp))

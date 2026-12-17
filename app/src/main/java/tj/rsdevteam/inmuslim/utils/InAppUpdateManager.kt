@@ -18,6 +18,10 @@ import com.google.android.play.core.install.InstallStateUpdatedListener
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
+import tj.rsdevteam.inmuslim.AppConst.UPDATE_FLEXIBLE_NAME
+import tj.rsdevteam.inmuslim.AppConst.UPDATE_HIGH_PRIORITY
+import tj.rsdevteam.inmuslim.AppConst.UPDATE_IMMEDIATE_NAME
+import tj.rsdevteam.inmuslim.AppConst.UPDATE_IMMEDIATE_STALE_DAYS
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
 import tj.rsdevteam.inmuslim.core.Const
@@ -125,29 +129,17 @@ class InAppUpdateManager(
     }
 
     private fun analyticsNameOf(@AppUpdateType type: Int): String {
-        return if (type == AppUpdateType.IMMEDIATE) IMMEDIATE_NAME else FLEXIBLE_NAME
+        return if (type == AppUpdateType.IMMEDIATE) UPDATE_IMMEDIATE_NAME else UPDATE_FLEXIBLE_NAME
     }
 
     @AppUpdateType
     private fun updateTypeFor(info: AppUpdateInfo): Int {
         val staleDays = info.clientVersionStalenessDays() ?: 0
-        val isUrgent = info.updatePriority() >= HIGH_PRIORITY || staleDays >= IMMEDIATE_UPDATE_STALE_DAYS
+        val isUrgent = info.updatePriority() >= UPDATE_HIGH_PRIORITY || staleDays >= UPDATE_IMMEDIATE_STALE_DAYS
         return if (isUrgent && info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)) {
             AppUpdateType.IMMEDIATE
         } else {
             AppUpdateType.FLEXIBLE
         }
-    }
-
-    private companion object {
-
-        /** Update priority set in the Play Developer API from which the update is forced. */
-        const val HIGH_PRIORITY = 4
-
-        /** Days the update may stay uninstalled before it is forced. */
-        const val IMMEDIATE_UPDATE_STALE_DAYS = 14
-
-        const val IMMEDIATE_NAME = "immediate"
-        const val FLEXIBLE_NAME = "flexible"
     }
 }

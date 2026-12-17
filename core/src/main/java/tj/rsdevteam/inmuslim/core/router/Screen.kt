@@ -1,5 +1,6 @@
 package tj.rsdevteam.inmuslim.core.router
 
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 /**
@@ -7,19 +8,25 @@ import kotlinx.serialization.Serializable
  * github.com/rustamsafarovrs
  */
 
-sealed class Screen {
+sealed class Screen : NavKey {
 
     @Serializable
-    object Main : Screen()
+    data object Main : Screen()
 
     @Serializable
-    object Settings : Screen()
+    data object Settings : Screen()
 
     @Serializable
-    object Regions : Screen()
+    data object Notifications : Screen()
 
     @Serializable
-    object TasbihList : Screen()
+    data object Onboarding : Screen()
+
+    @Serializable
+    data object Regions : Screen()
+
+    @Serializable
+    data object TasbihList : Screen()
 
     @Serializable
     data class TasbihCalculator(val tasbihId: Long) : Screen()
@@ -28,5 +35,5 @@ sealed class Screen {
     data class TasbihEntryHistory(val tasbihId: Long) : Screen()
 
     @Serializable
-    object TasbihHistory : Screen()
+    data object TasbihHistory : Screen()
 }

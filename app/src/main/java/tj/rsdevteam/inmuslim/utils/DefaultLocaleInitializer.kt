@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.LocaleList
 import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
+import tj.rsdevteam.inmuslim.core.utils.AppLanguage
 import tj.rsdevteam.inmuslim.data.preferences.Preferences
 import javax.inject.Inject
 
@@ -28,13 +29,8 @@ class DefaultLocaleInitializer
         return runCatching {
             // Non-empty when Android restored the per-app language from a backup.
             if (localeManager.applicationLocales.isEmpty) {
-                localeManager.applicationLocales = LocaleList.forLanguageTags(DEFAULT_LANGUAGE_TAG)
+                localeManager.applicationLocales = LocaleList.forLanguageTags(AppLanguage.TAJIK.tag)
             }
         }.isSuccess
-    }
-
-    private companion object {
-        // The tag the system picker stores for the "tg" entry of locales_config.xml; it doesn't recognise a bare "tg".
-        const val DEFAULT_LANGUAGE_TAG = "tg-TJ"
     }
 }

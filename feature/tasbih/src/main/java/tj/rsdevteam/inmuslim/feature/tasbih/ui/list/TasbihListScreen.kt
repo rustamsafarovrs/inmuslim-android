@@ -23,31 +23,34 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tj.rsdev.uicomponents.appbar.LargeTopAppBar
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
+import tj.rsdevteam.inmuslim.core.router.theme.SemiBold16
 import tj.rsdevteam.inmuslim.feature.tasbih.data.models.Tasbih
 import tj.rsdevteam.inmuslim.res.R
-import tj.rstech.uicomponents.appbar.LargeTopAppBar
 
 @Composable
 fun TasbihListScreen() {
     val router = LocalRouter.current
     val viewModel: TasbihListViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     TasbihListScreen(
-        state = viewModel.state,
+        state = state,
         didClickBack = { router.navigateUp() },
         didSelectTasbih = { router.navigate(Screen.TasbihCalculator(it.id)) },
         didClickHistory = { router.navigate(Screen.TasbihHistory) },
@@ -153,14 +156,14 @@ private fun TitleSubtitle(
     Column(modifier = modifier) {
         Text(
             text = tasbih.name,
-            style = InmuslimTypo.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            style = SemiBold16,
             color = MaterialTheme.colorScheme.onSurface,
         )
         if (tasbih.todayCount > 0) {
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = tasbih.todayCount.toString(),
-                style = InmuslimTypo.bodyMedium,
+                style = Regular14,
                 color = MaterialTheme.colorScheme.primary,
             )
         }

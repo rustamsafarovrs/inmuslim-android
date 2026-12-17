@@ -11,11 +11,11 @@ import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsProperty
 import tj.rsdevteam.inmuslim.analytics.FakeAnalyticsTracker
 import tj.rsdevteam.inmuslim.core.testing.MainDispatcherRule
+import tj.rsdevteam.inmuslim.data.api.FakeApi
 import tj.rsdevteam.inmuslim.data.preferences.inMemoryPreferences
 import tj.rsdevteam.inmuslim.data.repositories.ErrorHandler
 import tj.rsdevteam.inmuslim.data.repositories.RegionRepository
 import tj.rsdevteam.inmuslim.data.repositories.UserRepository
-import tj.rsdevteam.inmuslim.fakes.FakeApi
 
 class LaunchViewModelTest {
 

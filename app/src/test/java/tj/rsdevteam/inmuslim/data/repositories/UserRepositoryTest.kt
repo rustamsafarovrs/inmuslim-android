@@ -10,12 +10,12 @@ import org.junit.Test
 import tj.rsdevteam.inmuslim.core.Resource
 import tj.rsdevteam.inmuslim.core.config.BuildType
 import tj.rsdevteam.inmuslim.core.config.BuildVars
+import tj.rsdevteam.inmuslim.data.api.FakeApi
 import tj.rsdevteam.inmuslim.data.exceptions.ConnectionTimeoutException
 import tj.rsdevteam.inmuslim.data.models.User
 import tj.rsdevteam.inmuslim.data.models.api.RegisterUserBodyDTO
 import tj.rsdevteam.inmuslim.data.models.api.RegisterUserDTO
 import tj.rsdevteam.inmuslim.data.preferences.inMemoryPreferences
-import tj.rsdevteam.inmuslim.fakes.FakeApi
 import java.net.UnknownHostException
 
 class UserRepositoryTest {

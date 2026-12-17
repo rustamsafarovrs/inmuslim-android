@@ -1,56 +1,36 @@
 package tj.rsdevteam.inmuslim.core.router
 
 import androidx.compose.runtime.compositionLocalOf
-import androidx.navigation.NavHostController
-import androidx.navigation.toRoute
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 
 /**
  * Created by Rustam Safarov on 2/28/26.
  * github.com/rustamsafarovrs
  */
 
-class Router(val controller: NavHostController) {
+class Router(private val stack: NavBackStack<NavKey>) {
+
+    val backStack: List<NavKey> get() = stack
+
+    val currentScreen: Screen get() = stack.last() as Screen
+
+    val canNavigateUp: Boolean get() = stack.size > 1
 
     fun navigate(route: Screen) {
-        controller.navigate(route = route)
+        // a second tap before the first push settles would put the same key on the stack twice
+        if (stack.last() != route) stack.add(route)
     }
 
     fun navigateUp(): Boolean {
-        return controller.navigateUp()
+        if (!canNavigateUp) return false
+        stack.removeAt(stack.lastIndex)
+        return true
     }
 
     fun navigateAsRoot(route: Screen) {
-        controller.navigate(route) {
-            popUpTo(controller.graph.id) {
-                inclusive = true
-            }
-        }
-    }
-
-    fun navigate(route: Screen, popUpTo: Screen) {
-        controller.navigate(route) {
-            popUpTo(popUpTo)
-        }
-    }
-
-    fun navigateWithReplace(route: Screen) {
-        controller.navigate(route) {
-            popUpTo(controller.currentDestination!!.id) {
-                inclusive = true
-            }
-        }
-    }
-
-    fun popUpToMain() {
-        controller.navigate(Screen.Main) {
-            popUpTo(Screen.Main) {
-                inclusive = true
-            }
-        }
-    }
-
-    inline fun <reified T> toRoute(): T {
-        return controller.currentBackStackEntry!!.toRoute<T>()
+        stack.add(route)
+        stack.subList(0, stack.lastIndex).clear()
     }
 }
 

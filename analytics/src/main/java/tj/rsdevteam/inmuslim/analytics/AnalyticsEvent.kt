@@ -1,5 +1,7 @@
 package tj.rsdevteam.inmuslim.analytics
 
+import tj.rsdevteam.inmuslim.analytics.AnalyticsConst.UNKNOWN
+
 /**
  * Created by Rustam Safarov on 8/29/26.
  * github.com/rustamsafarovrs
@@ -19,6 +21,31 @@ public sealed class AnalyticsEvent(
     public data class AppLaunched(val openOnboarding: Boolean) : AnalyticsEvent(
         name = "app_launched",
         params = mapOf(AnalyticsParam.IS_ONBOARDING to openOnboarding),
+    )
+
+    public data class OnboardingStepViewed(val step: String) : AnalyticsEvent(
+        name = "onboarding_step_viewed",
+        params = mapOf(AnalyticsParam.STEP to step),
+    )
+
+    public data class OnboardingCompleted(
+        val regionId: Long,
+        val hapticEnabled: Boolean,
+        val kahfReminderEnabled: Boolean,
+        val tasbihReminderEnabled: Boolean,
+    ) : AnalyticsEvent(
+        name = "onboarding_completed",
+        params = mapOf(
+            AnalyticsParam.REGION_ID to regionId,
+            AnalyticsParam.HAPTIC_ENABLED to hapticEnabled,
+            AnalyticsParam.KAHF_REMINDER_ENABLED to kahfReminderEnabled,
+            AnalyticsParam.TASBIH_REMINDER_ENABLED to tasbihReminderEnabled,
+        ),
+    )
+
+    public data class LanguageSelected(val language: String) : AnalyticsEvent(
+        name = "language_selected",
+        params = mapOf(AnalyticsParam.LANGUAGE to language),
     )
 
     public data class RegionsLoaded(val count: Int) : AnalyticsEvent(
@@ -74,6 +101,17 @@ public sealed class AnalyticsEvent(
 
     public data object SettingsLanguageClicked : AnalyticsEvent(name = "settings_language_clicked")
 
+    public data object SettingsNotificationsClicked : AnalyticsEvent(name = "settings_notifications_clicked")
+
+    public data object NotificationSettingsOpened : AnalyticsEvent(name = "notification_settings_opened")
+
+    public data class KahfReminderToggled(val enabled: Boolean) : AnalyticsEvent(
+        name = "kahf_reminder_toggled",
+        params = mapOf(AnalyticsParam.ENABLED to enabled),
+    )
+
+    public data object KahfReminderPermissionDenied : AnalyticsEvent(name = "kahf_reminder_permission_denied")
+
     public data object TasbihAddDialogShown : AnalyticsEvent(name = "tasbih_add_dialog_shown")
 
     /**
@@ -111,6 +149,22 @@ public sealed class AnalyticsEvent(
 
     public data object TasbihHistoryOpened : AnalyticsEvent(name = "tasbih_history_opened")
 
+    public data class TasbihReminderToggled(val enabled: Boolean) : AnalyticsEvent(
+        name = "tasbih_reminder_toggled",
+        params = mapOf(AnalyticsParam.ENABLED to enabled),
+    )
+
+    public data class TasbihReminderTimeChanged(val hour: Int, val minute: Int) : AnalyticsEvent(
+        name = "tasbih_reminder_time_changed",
+        params = mapOf(AnalyticsParam.HOUR to hour, AnalyticsParam.MINUTE to minute),
+    )
+
+    public data object TasbihReminderPermissionDenied : AnalyticsEvent(name = "tasbih_reminder_permission_denied")
+
+    public data object TasbihReminderShown : AnalyticsEvent(name = "tasbih_reminder_shown")
+
+    public data object TasbihReminderOpened : AnalyticsEvent(name = "tasbih_reminder_opened")
+
     public data class TasbihEntryHistoryOpened(val tasbihId: Long) : AnalyticsEvent(
         name = "tasbih_entry_history_opened",
         params = mapOf(AnalyticsParam.TASBIH_ID to tasbihId),
@@ -144,7 +198,5 @@ public sealed class AnalyticsEvent(
         params = mapOf(AnalyticsParam.ERROR to error.orUnknown()),
     )
 }
-
-private const val UNKNOWN = "unknown"
 
 private fun String?.orUnknown(): String = if (isNullOrBlank()) UNKNOWN else this

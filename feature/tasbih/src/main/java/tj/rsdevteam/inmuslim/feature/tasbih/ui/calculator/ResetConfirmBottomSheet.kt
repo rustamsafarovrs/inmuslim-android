@@ -17,10 +17,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTypo
+import tj.rsdevteam.inmuslim.core.router.theme.Bold22
+import tj.rsdevteam.inmuslim.core.router.theme.Medium14
+import tj.rsdevteam.inmuslim.core.router.theme.Regular14
 import tj.rsdevteam.inmuslim.res.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,12 +45,12 @@ fun ResetConfirmBottomSheet(
         ) {
             Text(
                 text = stringResource(R.string.tasbih_title_reset_confirm),
-                style = InmuslimTypo.titleLarge.copy(fontWeight = FontWeight.Bold),
+                style = Bold22,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.tasbih_description_reset_confirm),
-                style = InmuslimTypo.bodyMedium,
+                style = Regular14,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(24.dp))
@@ -67,7 +68,7 @@ fun ResetConfirmBottomSheet(
                     contentColor = MaterialTheme.colorScheme.onError,
                 ),
             ) {
-                Text(stringResource(R.string.tasbih_action_reset))
+                Text(stringResource(R.string.tasbih_action_reset), style = Medium14)
             }
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(
@@ -80,7 +81,7 @@ fun ResetConfirmBottomSheet(
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(stringResource(R.string.common_action_cancel))
+                Text(stringResource(R.string.common_action_cancel), style = Medium14)
             }
         }
     }

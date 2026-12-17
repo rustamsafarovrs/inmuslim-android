@@ -3,6 +3,7 @@ package tj.rsdevteam.inmuslim.ui
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -16,25 +17,34 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
+import tj.rsdevteam.inmuslim.AppConst.NavShift
+import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
 import tj.rsdevteam.inmuslim.core.Const
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Router
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
+import tj.rsdevteam.inmuslim.feature.onboarding.ui.OnboardingScreen
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.calculator.TasbihScreen
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.entryhistory.TasbihEntryHistoryScreen
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.history.TasbihHistoryScreen
 import tj.rsdevteam.inmuslim.feature.tasbih.ui.list.TasbihListScreen
 import tj.rsdevteam.inmuslim.res.R
 import tj.rsdevteam.inmuslim.ui.home.HomeScreen
+import tj.rsdevteam.inmuslim.ui.notifications.NotificationsScreen
 import tj.rsdevteam.inmuslim.ui.region.RegionScreen
 import tj.rsdevteam.inmuslim.ui.settings.SettingsScreen
 import tj.rsdevteam.inmuslim.utils.InAppUpdateManager
@@ -52,6 +62,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val startDestination = getStartDestination()
+        val openTasbihList = savedInstanceState == null && startDestination == Screen.Main &&
+            intent.getBooleanExtra(Const.FROM_TASBIH_REMINDER, false)
+        if (openTasbihList) {
+            analytics.log(AnalyticsEvent.TasbihReminderOpened)
+        }
 
         inAppUpdateManager = InAppUpdateManager(this, analytics)
         if (savedInstanceState == null) {
@@ -60,8 +75,8 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             InmuslimTheme {
-                val navController = rememberNavController()
-                val router = remember(navController) { Router(navController) }
+                val backStack = rememberNavBackStack(startDestination)
+                val router = remember(backStack) { Router(backStack) }
 
                 CompositionLocalProvider(LocalRouter provides router) {
                     Surface(
@@ -69,7 +84,7 @@ class MainActivity : ComponentActivity() {
                         color = MaterialTheme.colorScheme.background,
                     ) {
                         Box(modifier = Modifier.fillMaxSize()) {
-                            Navigation(startDestination)
+                            Navigation(openTasbihList)
                             TrackScreenViews(analytics)
                             UpdateDownloadedSnackbar(
                                 isUpdateDownloaded = inAppUpdateManager.isUpdateDownloaded,
@@ -90,9 +105,7 @@ class MainActivity : ComponentActivity() {
 private fun TrackScreenViews(analytics: AnalyticsTracker) {
     val router = LocalRouter.current
     LaunchedEffect(key1 = router) {
-        router.controller.currentBackStackEntryFlow.collect { entry ->
-            entry.destination.toAnalyticsScreen()?.let { analytics.logScreenView(it) }
-        }
+        snapshotFlow { router.currentScreen }.collect { analytics.logScreenView(it.toAnalyticsScreen()) }
     }
 }
 
@@ -123,22 +136,40 @@ private fun UpdateDownloadedSnackbar(
 }
 
 @Composable
-fun Navigation(startDestination: Screen) {
+fun Navigation(openTasbihList: Boolean = false) {
     val router = LocalRouter.current
-    NavHost(navController = router.controller, startDestination = startDestination) {
-        composable<Screen.Regions> { RegionScreen() }
-        composable<Screen.Main> { HomeScreen() }
-        composable<Screen.Settings> { SettingsScreen() }
-        composable<Screen.TasbihList> { TasbihListScreen() }
-        composable<Screen.TasbihCalculator> { TasbihScreen() }
-        composable<Screen.TasbihEntryHistory> { TasbihEntryHistoryScreen() }
-        composable<Screen.TasbihHistory> { TasbihHistoryScreen() }
+    val shift = with(LocalDensity.current) { NavShift.roundToPx() }
+    NavDisplay(
+        backStack = router.backStack,
+        modifier = Modifier.background(Color.Black),
+        onBack = { router.navigateUp() },
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
+        transitionSpec = { push(shift) },
+        popTransitionSpec = { pop(shift) },
+        predictivePopTransitionSpec = { pop(shift) },
+        entryProvider = entryProvider {
+            screen<Screen.Onboarding> { OnboardingScreen() }
+            screen<Screen.Regions> { RegionScreen() }
+            screen<Screen.Main> { HomeScreen() }
+            screen<Screen.Settings> { SettingsScreen() }
+            screen<Screen.Notifications> { NotificationsScreen() }
+            screen<Screen.TasbihList> { TasbihListScreen() }
+            screen<Screen.TasbihCalculator> { TasbihScreen(it.tasbihId) }
+            screen<Screen.TasbihEntryHistory> { TasbihEntryHistoryScreen(it.tasbihId) }
+            screen<Screen.TasbihHistory> { TasbihHistoryScreen() }
+        },
+    )
+    if (openTasbihList) {
+        LaunchedEffect(Unit) { router.navigate(Screen.TasbihList) }
     }
 }
 
 private fun MainActivity.getStartDestination(): Screen {
     return if (intent.getBooleanExtra(Const.OPEN_ONBOARDING, false)) {
-        Screen.Regions
+        Screen.Onboarding
     } else {
         Screen.Main
     }

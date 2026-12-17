@@ -20,6 +20,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -27,17 +28,19 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tj.rsdev.uicomponents.bottomsheet.error.ErrorBottomSheet
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
+import tj.rsdevteam.inmuslim.core.router.theme.Light22
+import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.res.R
 import tj.rsdevteam.inmuslim.utils.findActivity
-import tj.rsdevteam.inmuslim.utils.is24HourFormat
 import tj.rsdevteam.inmuslim.utils.launchInAppReview
-import tj.rstech.uicomponents.bottomsheet.error.ErrorBottomSheet
 
 /**
  * Created by Rustam Safarov on 8/13/23.
@@ -47,10 +50,11 @@ import tj.rstech.uicomponents.bottomsheet.error.ErrorBottomSheet
 @Composable
 fun HomeScreen() {
     val viewModel: HomeViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val router = LocalRouter.current
 
-    val shouldRequestReview = viewModel.state.shouldRequestReview
+    val shouldRequestReview = state.shouldRequestReview
     LaunchedEffect(shouldRequestReview) {
         if (shouldRequestReview) {
             context.findActivity().launchInAppReview { viewModel.handleEvent(HomeUIEvent.ReviewShowed) }
@@ -63,7 +67,7 @@ fun HomeScreen() {
     }
 
     HomeScreen(
-        state = viewModel.state,
+        state = state,
         didClickSettings = { router.navigate(Screen.Settings) },
         didClickTasbih = { router.navigate(Screen.TasbihList) },
         handleEvent = { viewModel.handleEvent(it) },
@@ -106,7 +110,7 @@ private fun HomeTopBar(
     didClickSettings: () -> Unit,
 ) {
     TopAppBar(
-        title = { Text(text = stringResource(id = R.string.app_name)) },
+        title = { Text(text = stringResource(id = R.string.app_name), style = Light22) },
         actions = {
             IconButton(onClick = didClickTasbih) {
                 Icon(

@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsProperty
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
+import tj.rsdevteam.inmuslim.data.Const.UNSET_ID
 import tj.rsdevteam.inmuslim.data.repositories.RegionRepository
 import tj.rsdevteam.inmuslim.data.repositories.UserRepository
 import javax.inject.Inject
@@ -62,10 +63,4 @@ class LaunchViewModel
 
     /** Nothing is registered yet on a first run, and analytics expects `null` rather than `"-1"`. */
     private fun Long.orNullIfUnset(): String? = takeIf { it != UNSET_ID }?.toString()
-
-    private companion object {
-
-        /** The "unset" sentinel both stored ids use. */
-        const val UNSET_ID = -1L
-    }
 }

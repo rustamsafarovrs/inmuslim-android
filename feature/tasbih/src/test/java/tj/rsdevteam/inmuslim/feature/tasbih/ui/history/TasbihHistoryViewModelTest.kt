@@ -37,7 +37,7 @@ class TasbihHistoryViewModelTest {
 
     @Test
     fun `is loading until the history arrives`() {
-        assertTrue(viewModel().state.base.isLoading)
+        assertTrue(viewModel().state.value.base.isLoading)
     }
 
     @Test
@@ -55,9 +55,9 @@ class TasbihHistoryViewModelTest {
 
         history.value = Resource.Success(days)
 
-        assertEquals(days, viewModel.state.days)
-        assertFalse(viewModel.state.base.isLoading)
-        assertNull(viewModel.state.base.error)
+        assertEquals(days, viewModel.state.value.days)
+        assertFalse(viewModel.state.value.base.isLoading)
+        assertNull(viewModel.state.value.base.error)
     }
 
     @Test
@@ -67,7 +67,7 @@ class TasbihHistoryViewModelTest {
 
         history.value = Resource.Error(error = error)
 
-        assertEquals(error, viewModel.state.base.error)
-        assertFalse(viewModel.state.base.isLoading)
+        assertEquals(error, viewModel.state.value.base.error)
+        assertFalse(viewModel.state.value.base.isLoading)
     }
 }

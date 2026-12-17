@@ -1,7 +1,8 @@
 package tj.rsdevteam.inmuslim.ui.home
 
+import tj.rsdev.uicomponents.Prayer
+import tj.rsdev.uicomponents.bottomsheet.error.ErrorBottomSheetConfig
 import tj.rsdevteam.inmuslim.data.models.Timing
-import tj.rstech.uicomponents.bottomsheet.error.ErrorBottomSheetConfig
 
 data class HomeScreenState(
     val errorBottomSheetConfig: ErrorBottomSheetConfig? = null,

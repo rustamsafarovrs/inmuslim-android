@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace = "tj.rsdevteam.inmuslim.analytics"
-    compileSdk = libs.versions.androidSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.androidSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidSdkMinor.get().toInt()
+        }
+    }
     defaultConfig {
         minSdk = libs.versions.androidMinSdk.get().toInt()
         consumerProguardFiles("consumer-rules.pro")

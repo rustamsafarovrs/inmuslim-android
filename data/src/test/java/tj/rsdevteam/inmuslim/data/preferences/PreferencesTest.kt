@@ -17,6 +17,9 @@ class PreferencesTest {
         assertEquals("", preferences.getFirebaseToken())
         assertFalse(preferences.isReviewShown())
         assertFalse(preferences.isHapticEnabled())
+        assertTrue(preferences.isKahfReminderEnabled)
+        assertFalse(preferences.isTasbihReminderEnabled)
+        assertEquals(20 * 60, preferences.tasbihReminderMinutes)
         assertFalse(preferences.isDefaultLocaleApplied)
         assertEquals("", preferences.visitDate)
         assertEquals(0, preferences.visitDays)
@@ -39,6 +42,9 @@ class PreferencesTest {
         preferences.isDefaultLocaleApplied = true
         preferences.visitDate = "2026-04-28"
         preferences.visitDays = 2
+        preferences.isKahfReminderEnabled = false
+        preferences.isTasbihReminderEnabled = true
+        preferences.tasbihReminderMinutes = 5 * 60 + 15
 
         assertEquals(3L, preferences.getRegionId())
         assertEquals(42L, preferences.getUserId())
@@ -48,6 +54,9 @@ class PreferencesTest {
         assertTrue(preferences.isDefaultLocaleApplied)
         assertEquals("2026-04-28", preferences.visitDate)
         assertEquals(2, preferences.visitDays)
+        assertFalse(preferences.isKahfReminderEnabled)
+        assertTrue(preferences.isTasbihReminderEnabled)
+        assertEquals(5 * 60 + 15, preferences.tasbihReminderMinutes)
     }
 
     @Test
@@ -56,5 +65,20 @@ class PreferencesTest {
         preferences.setHapticEnabled(false)
 
         assertFalse(preferences.isHapticEnabled())
+    }
+
+    @Test
+    fun `reading the Kahf reminder default writes nothing`() {
+        assertTrue(preferences.isKahfReminderEnabled)
+
+        assertTrue(preferences.isEmpty)
+    }
+
+    @Test
+    fun `reading the tasbih reminder defaults writes nothing`() {
+        assertFalse(preferences.isTasbihReminderEnabled)
+        assertEquals(20 * 60, preferences.tasbihReminderMinutes)
+
+        assertTrue(preferences.isEmpty)
     }
 }

@@ -1,6 +1,5 @@
 package tj.rsdevteam.inmuslim.feature.tasbih.ui.entryhistory
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -52,10 +51,10 @@ class TasbihEntryHistoryViewModelTest {
 
     private fun openHistory(): TasbihEntryHistoryViewModel {
         viewModel = TasbihEntryHistoryViewModel(
+            tasbihId,
             analytics,
             ObserveEntryHistoryUseCase(repository),
             GetTasbihNameUseCase(repository),
-            SavedStateHandle(mapOf("tasbihId" to tasbihId)),
         )
         awaitUntil({ viewModel.state.value }) { !it.base.isLoading && it.tasbihName.isNotEmpty() }
         return viewModel
