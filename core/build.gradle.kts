@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.jetbrains.kotlin.compose)
     alias(libs.plugins.jetbrains.kotlin.serialization)
 }
@@ -18,6 +17,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
         buildConfigField("String", "BASE_URL", "\"https://inmuslim.rsdev.pro/api/\"")
+        buildConfigField("String", "VERSION_NAME", "\"${libs.versions.appVersionName.get()}\"")
+        buildConfigField("int", "VERSION_CODE", libs.versions.appVersionCode.get())
     }
 
     buildTypes {

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tj.rsdevteam.inmuslim.core.config.BuildVars
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimShapes
@@ -138,7 +139,7 @@ private fun SettingsScreen(
 @Composable
 private fun VersionLabel(modifier: Modifier = Modifier) {
     Text(
-        text = "Version ${tj.rsdevteam.inmuslim.BuildConfig.VERSION_NAME}",
+        text = "Version ${BuildVars.VERSION_NAME} (${BuildVars.VERSION_CODE})",
         style = Medium11,
         color = MaterialTheme.colorScheme.outline,
         modifier = modifier.padding(bottom = 16.dp),

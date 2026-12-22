@@ -16,9 +16,9 @@ jobs:
 
             -   name: Create tag
                 run: |
-                    version=$(sed -nE 's/^ *versionName = "([^"]+)".*/\1/p' app/build.gradle.kts)
+                    version=$(sed -nE 's/^appVersionName = "([^"]+)".*/\1/p' gradle/libs.versions.toml)
                     if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-                        echo "::error::Unexpected versionName: '$version'"
+                        echo "::error::Unexpected appVersionName: '$version'"
                         exit 1
                     fi
                     if git ls-remote --exit-code origin "refs/tags/$version" > /dev/null; then

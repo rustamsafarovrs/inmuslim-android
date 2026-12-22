@@ -55,7 +55,7 @@ class UserRepositoryTest {
 
     @Test
     fun `debug builds never register`() {
-        assumeTrue(BuildVars.BUILD_TYPE == BuildType.TEST)
+        assumeTrue(BuildVars.BUILD_TYPE == BuildType.BETA)
 
         assertFalse(repository.needRegister())
     }

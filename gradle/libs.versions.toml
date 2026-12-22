@@ -5,6 +5,8 @@ java = "21"
 androidSdk = "37"
 androidSdkMinor = "1"
 androidMinSdk = "24"
+appVersionName = "1.8.0"
+appVersionCode = "13"
 ksp = "2.3.6"
 daggerHilt = "2.60.1"
 detekt = "1.23.8"
@@ -34,7 +36,6 @@ work = "2.12.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 jetbrains-kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 jetbrains-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

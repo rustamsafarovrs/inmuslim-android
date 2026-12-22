@@ -68,7 +68,7 @@ class UserRepository
     }
 
     fun needRegister(): Boolean {
-        if (BuildVars.BUILD_TYPE == BuildType.TEST) {
+        if (BuildVars.BUILD_TYPE == BuildType.BETA) {
             return false
         }
         return preferences.getUserId() == UNSET_ID

@@ -13,8 +13,10 @@ import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import tj.rsdevteam.inmuslim.core.config.BuildType
 import tj.rsdevteam.inmuslim.core.config.BuildVars
+import tj.rsdevteam.inmuslim.core.config.userAgent
 import tj.rsdevteam.inmuslim.data.Const
 import tj.rsdevteam.inmuslim.data.api.Api
+import tj.rsdevteam.inmuslim.data.api.UserAgentInterceptor
 import tj.rsdevteam.inmuslim.data.repositories.ErrorHandler
 import java.util.concurrent.TimeUnit
 
@@ -32,7 +34,7 @@ class NetworkModule {
     @Provides
     fun provideLoggingInterceptor(): HttpLoggingInterceptor {
         return HttpLoggingInterceptor().apply {
-            level = if (BuildVars.BUILD_TYPE == BuildType.TEST) {
+            level = if (BuildVars.BUILD_TYPE == BuildType.BETA) {
                 HttpLoggingInterceptor.Level.BODY
             } else {
                 HttpLoggingInterceptor.Level.NONE
@@ -41,10 +43,17 @@ class NetworkModule {
     }
 
     @Provides
+    fun provideUserAgentInterceptor(): UserAgentInterceptor {
+        return UserAgentInterceptor(BuildVars.userAgent)
+    }
+
+    @Provides
     fun provideOkhttp(
+        userAgentInterceptor: UserAgentInterceptor,
         loggingInterceptor: HttpLoggingInterceptor,
     ): OkHttpClient {
         return OkHttpClient.Builder()
+            .addInterceptor(userAgentInterceptor)
             .addInterceptor(loggingInterceptor)
             .readTimeout(Const.DEFAULT_TIMEOUT, TimeUnit.SECONDS)
             .connectTimeout(Const.DEFAULT_TIMEOUT, TimeUnit.SECONDS)

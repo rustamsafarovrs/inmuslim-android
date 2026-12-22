@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
-    alias(libs.plugins.jetbrains.kotlin.android) apply false
     alias(libs.plugins.jetbrains.kotlin.compose) apply false
     alias(libs.plugins.jetbrains.kotlin.serialization) apply false
     alias(libs.plugins.ksp) apply false
@@ -14,7 +13,9 @@ plugins {
 
 allprojects.onEach { project ->
     project.afterEvaluate {
-        if (project.plugins.hasPlugin(libs.plugins.jetbrains.kotlin.android.get().pluginId)) {
+        val isAndroidModule = project.plugins.hasPlugin(libs.plugins.android.application.get().pluginId) ||
+            project.plugins.hasPlugin(libs.plugins.android.library.get().pluginId)
+        if (isAndroidModule) {
             project.plugins.apply(libs.plugins.detekt.get().pluginId)
             project.extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
                 config.setFrom(rootProject.files("config/detekt/detekt.yml"))
