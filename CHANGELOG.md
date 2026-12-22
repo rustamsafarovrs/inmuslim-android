@@ -2,7 +2,10 @@
 
 ## 1.8.0
 
-
+* Updates:
+  * Show build number in Settings.
+* Health:
+  * Send app version in the User-Agent header.
 
 ## 1.7.0
 

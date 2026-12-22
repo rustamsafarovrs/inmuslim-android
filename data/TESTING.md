@@ -12,6 +12,7 @@ JVM only (`src/test`).
 
 | Package             | Test                   | Covers                                                                    |
 |---------------------|------------------------|---------------------------------------------------------------------------|
+| `data.api`          | `UserAgentInterceptorTest` | the app's `User-Agent` replaces any other                             |
 | `data.preferences`  | `PreferencesTest`      | see below                                                                 |
 | `data.repositories` | `MappersTest`          | DTO → model mapping; each prayer time stays in its own field              |
 |                     | `ErrorHandlerTest`     | unreachable host / IO → `ConnectionTimeoutException`, HTTP → `ApiException`, `MessageDTO` → its `msg`, anything else → `UnknownException` |
