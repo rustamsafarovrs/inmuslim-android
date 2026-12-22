@@ -31,7 +31,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Tests use JUnit 4 + `kotlinx-coroutines-test` with fakes, never mocks. Shared fakes are Gradle test fixtures of the module that owns the type: `FakeAnalyticsTracker` (`:analytics`), `inMemoryPreferences()` and `FakeApi` (`:data`), `MainDispatcherRule` (`:core`). Where each layer is tested and how: [`docs/architecture.md#testing`](docs/architecture.md#testing). Each module with tests has a `TESTING.md` covering what it tests and the module's gotchas; update it when you add or move tests.
 
-The pre-commit hook (`scripts/git-hooks/pre-commit.sh`) runs `detekt` **and** `lint` and blocks the commit on failure — run both locally before committing. CI (`.github/workflows/static-analysis.yml`) runs `./gradlew detekt` and `./gradlew lint` as two parallel jobs on every push and PR; `.github/workflows/test-action.yml` runs the unit tests. On a push to `master`, `.github/workflows/tag-release.yml` tags the commit with `versionName` from `app/build.gradle.kts`, unless that tag already exists.
+The pre-commit hook (`scripts/git-hooks/pre-commit.sh`) runs `detekt` **and** `lint` and blocks the commit on failure — run both locally before committing. CI (`.github/workflows/static-analysis.yml`) runs `./gradlew detekt` and `./gradlew lint` as two parallel jobs on every branch push; `.github/workflows/test-action.yml` runs the unit tests. Both reuse Gradle's build cache between runs, which only `develop` and `master` save. On a push to `master`, `.github/workflows/tag-release.yml` tags the commit with `versionName` from `app/build.gradle.kts`, unless that tag already exists.
 
 **Signing**: put these in `local.properties`; keystores live in `config/`.
 
