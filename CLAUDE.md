@@ -7,9 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **inmuslim-android** — Android app showing Islamic prayer times for a selected region, plus a tasbih (dhikr counter) feature with history. Push notifications via FCM, in-app review and in-app update.
 
 - **App ID**: `tj.rsdevteam.inmuslim` (debug builds get `.beta` suffix and app name "Inmuslim Beta")
-- **Version**: 1.6.0 (code 11) — set in `app/build.gradle.kts`
+- **Version**: 1.7.0 (code 12) — set in `app/build.gradle.kts`
 - **Min SDK 24 / compile SDK 37.1 / target SDK 37 / Java 21**: the Compose BOM needs API 37.1 to compile against; every module sets it with `compileSdk { version = release(…) { minorApiLevel = … } }` from `androidSdk` + `androidSdkMinor` in the version catalog
-- **API base URL**: `https://rsdevteam.ru/inmuslim/api/` — a `buildConfigField` in `core/build.gradle.kts`, read via `BuildVars.BASE_URL`
+- **API base URL**: `https://inmuslim.rsdev.pro/api/` — a `buildConfigField` in `core/build.gradle.kts`, read via `BuildVars.BASE_URL`
 
 ---
 
@@ -31,7 +31,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Tests use JUnit 4 + `kotlinx-coroutines-test` with fakes, never mocks. Shared fakes are Gradle test fixtures of the module that owns the type: `FakeAnalyticsTracker` (`:analytics`), `inMemoryPreferences()` and `FakeApi` (`:data`), `MainDispatcherRule` (`:core`). Where each layer is tested and how: [`docs/architecture.md#testing`](docs/architecture.md#testing). Each module with tests has a `TESTING.md` covering what it tests and the module's gotchas; update it when you add or move tests.
 
-The pre-commit hook (`scripts/git-hooks/pre-commit.sh`) runs `detekt` **and** `lint` and blocks the commit on failure — run both locally before committing. CI (`.github/workflows/static-analysis.yml`) runs `./gradlew detekt` and `./gradlew lint` as two parallel jobs on every push and PR; `.github/workflows/test-action.yml` runs the unit tests.
+The pre-commit hook (`scripts/git-hooks/pre-commit.sh`) runs `detekt` **and** `lint` and blocks the commit on failure — run both locally before committing. CI (`.github/workflows/static-analysis.yml`) runs `./gradlew detekt` and `./gradlew lint` as two parallel jobs on every branch push; `.github/workflows/test-action.yml` runs the unit tests. Both reuse Gradle's build cache between runs, which only `develop` and `master` save. On a push to `master`, `.github/workflows/tag-release.yml` tags the commit with `versionName` from `app/build.gradle.kts`, unless that tag already exists.
 
 **Signing**: put these in `local.properties`; keystores live in `config/`.
 

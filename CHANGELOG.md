@@ -1,5 +1,12 @@
 # Inmuslim Changelog
 
+## 1.7.0
+
+* Health:
+  * Move API to the new domain.
+  * New workflow to tag releases.
+  * Faster CI with Gradle build cache.
+
 ## 1.6.0
 
 * New Features:
