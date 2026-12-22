@@ -1,0 +1,29 @@
+name: tag release
+on:
+    push:
+        branches: [master]
+
+permissions:
+    contents: write
+
+jobs:
+    tag:
+        runs-on: ubuntu-latest
+
+        steps:
+            -   name: Checkout
+                uses: actions/checkout@v4
+
+            -   name: Create tag
+                run: |
+                    version=$(sed -nE 's/^ *versionName = "([^"]+)".*/\1/p' app/build.gradle.kts)
+                    if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                        echo "::error::Unexpected versionName: '$version'"
+                        exit 1
+                    fi
+                    if git ls-remote --exit-code origin "refs/tags/$version" > /dev/null; then
+                        echo "::warning::Tag $version already exists, skipping"
+                        exit 0
+                    fi
+                    git tag "$version"
+                    git push origin "refs/tags/$version"

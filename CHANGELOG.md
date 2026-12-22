@@ -4,6 +4,7 @@
 
 * Health:
   * Move API to the new domain.
+  * New workflow to tag releases.
 
 ## 1.6.0
 
