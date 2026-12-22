@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Firebase Messaging looks this string up by name, so the resource shrinker can't see that it's used. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/fcm_fallback_notification_channel_label" />
