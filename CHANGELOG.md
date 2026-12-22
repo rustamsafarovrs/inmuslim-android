@@ -2,7 +2,8 @@
 
 ## 1.7.0
 
-
+* Health:
+  * Move API to the new domain.
 
 ## 1.6.0
 

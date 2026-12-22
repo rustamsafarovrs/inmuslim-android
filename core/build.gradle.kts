@@ -17,7 +17,7 @@ android {
         minSdk = libs.versions.androidMinSdk.get().toInt()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
-        buildConfigField("String", "BASE_URL", "\"https://rsdevteam.ru/inmuslim/api/\"")
+        buildConfigField("String", "BASE_URL", "\"https://inmuslim.rsdev.pro/api/\"")
     }
 
     buildTypes {
