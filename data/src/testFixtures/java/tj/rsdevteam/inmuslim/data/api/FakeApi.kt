@@ -20,10 +20,11 @@ class FakeApi : Api {
 
     private var gate: CompletableDeferred<Unit>? = null
 
-    /** Keeps every call suspended until [releaseResponses], to observe the in-progress state. */
-    fun holdResponses() {
-        gate = CompletableDeferred()
-    }
+    /**
+     * Keeps every call suspended until [releaseResponses], to observe the in-progress state.
+     * Holding again leaves the calls already held to the returned gate, to answer them out of order.
+     */
+    fun holdResponses(): CompletableDeferred<Unit> = CompletableDeferred<Unit>().also { gate = it }
 
     fun releaseResponses() {
         val held = gate

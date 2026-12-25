@@ -23,6 +23,14 @@
     <string name="base_other_tag_next">БАЪДӢ</string>
     <string name="base_other_until_end">%1$s то анҷом</string>
     <string name="base_other_until_start">%1$s то оғоз</string>
+    <string name="base_title_fast_start">Даҳонбандӣ</string>
+    <string name="base_title_iftar">Ифтор</string>
+    <string name="base_title_ramadan_mubarak">Рамазон муборак!</string>
+    <string name="base_other_first_fast">Рӯзи аввали рӯза — пагоҳ, %1$s</string>
+    <string name="base_title_eid_tomorrow">Пагоҳ Иди Рамазон</string>
+    <string name="base_title_eid_mubarak">Иди Рамазон муборак!</string>
+    <string name="base_other_today">Имрӯз · %1$s</string>
+    <string name="base_other_tomorrow">Пагоҳ · %1$s</string>
     <string name="base_action_change_region">Тағйир додани минтақа</string>
     <string name="base_description_change_region">Ба минтақаи дигар иваз намудан</string>
     <string name="base_description_timing_source">Вақтҳои намоз аз сомонаи shuroiulamo.tj гирифта шудаанд</string>

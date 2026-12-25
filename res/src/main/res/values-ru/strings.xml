@@ -15,6 +15,14 @@
     <string name="base_other_tag_next">ДАЛЕЕ</string>
     <string name="base_other_until_end">%1$s до конца</string>
     <string name="base_other_until_start">%1$s до начала</string>
+    <string name="base_title_fast_start">Конец сухура</string>
+    <string name="base_title_iftar">Ифтар</string>
+    <string name="base_title_ramadan_mubarak">Рамадан мубарак!</string>
+    <string name="base_other_first_fast">Первый день поста — завтра, %1$s</string>
+    <string name="base_title_eid_tomorrow">Завтра Ид аль-Фитр</string>
+    <string name="base_title_eid_mubarak">Ид мубарак!</string>
+    <string name="base_other_today">Сегодня · %1$s</string>
+    <string name="base_other_tomorrow">Завтра · %1$s</string>
     <string name="base_action_change_region">Изменить регион</string>
     <string name="base_description_change_region">Сменить регион в другой</string>
     <string name="base_description_timing_source">Время молитв взято с сайта shuroiulamo.tj</string>

@@ -36,7 +36,8 @@ import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
 import tj.rsdevteam.inmuslim.core.router.theme.Light22
-import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
+import tj.rsdevteam.inmuslim.data.models.FastingTimes
+import tj.rsdevteam.inmuslim.data.models.RamadanPeriod
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.res.R
 import tj.rsdevteam.inmuslim.utils.findActivity
@@ -135,7 +136,6 @@ private fun HomeTopBar(
 
 @Composable
 private fun HomeContent(state: HomeScreenState, modifier: Modifier = Modifier) {
-    val is24Hour = LocalContext.current.is24HourFormat()
     val timing = state.timing
     val hero = state.hero
     Column(
@@ -145,11 +145,11 @@ private fun HomeContent(state: HomeScreenState, modifier: Modifier = Modifier) {
             .padding(horizontal = 16.dp),
     ) {
         if (timing != null && hero != null) {
-            PrayerHeroCard(hero = hero, is24Hour = is24Hour, modifier = Modifier.padding(top = 4.dp))
+            PrayerHeroCard(hero = hero, modifier = Modifier.padding(top = 4.dp))
+            FastingCard(fasting = state.fasting)
             HomeSchedule(
                 timing = timing,
                 statuses = state.statuses,
-                is24Hour = is24Hour,
                 modifier = Modifier.padding(top = 14.dp),
             )
         } else if (state.showLoading) {
@@ -226,6 +226,40 @@ private fun HomeScreenBetweenPrayersPreview() {
                 timing = timing,
                 hero = hero,
                 statuses = PrayerSchedule.statusesAt(timing = timing, hero = hero, nowInSeconds = 9 * 3600),
+            ),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun HomeScreenRamadanPreview() {
+    val timing = Timing(
+        fajr = "05:00",
+        sunrise = "06:30",
+        zuhr = "12:30",
+        asr = "16:00",
+        sunset = "18:30",
+        maghrib = "18:45",
+        isha = "20:00",
+        ramadan = RamadanPeriod(
+            today = FastingTimes(start = "05:00", end = "18:45"),
+            tomorrow = FastingTimes(start = "05:01", end = "18:45"),
+        ),
+    )
+    val hero = PrayerSchedule.heroAt(timing = timing, nowInSeconds = 17 * 3600)
+    InmuslimTheme {
+        HomeScreen(
+            state = HomeScreenState(
+                timing = timing,
+                hero = hero,
+                statuses = PrayerSchedule.statusesAt(timing = timing, hero = hero, nowInSeconds = 17 * 3600),
+                fasting = PrayerSchedule.fastingAt(
+                    timing = timing,
+                    todayDate = "2027-02-08",
+                    tomorrowDate = "2027-02-09",
+                    nowInSeconds = 17 * 3600,
+                ),
             ),
         )
     }

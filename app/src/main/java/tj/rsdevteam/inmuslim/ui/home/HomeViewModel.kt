@@ -44,10 +44,14 @@ class HomeViewModel
     val state = _state.asStateFlow()
 
     private var clockJob: Job? = null
+    private var timingJob: Job? = null
 
     // Null after a failed load: the next DidStart retries it, the clock doesn't
     private var timingDate: String? = null
     private var timingRegionId: Long? = null
+    private var todayDate = ""
+    private var tomorrowDate = ""
+    private val isTimingOfToday get() = todayDate == today()
 
     init {
         if (userRepository.getUserId() != UNSET_ID) {
@@ -60,14 +64,19 @@ class HomeViewModel
 
     private fun getTiming() {
         val regionId = regionRepository.getRegionId()
-        timingDate = today()
+        val date = today()
+        timingDate = date
         timingRegionId = regionId
-        viewModelScope.launch {
+        val nextDate = TimeUtils.nextIsoDate(clock.millis())
+        timingJob?.cancel()
+        timingJob = viewModelScope.launch {
             val isFirstLoad = state.value.timing == null
             timingRepository.getTiming(regionId).collect { rs ->
                 when (rs) {
                     is Resource.InProgress -> Unit
                     is Resource.Success -> {
+                        todayDate = date
+                        tomorrowDate = nextDate
                         _state.update { it.copy(timing = rs.data) }
                         updateSchedule()
                     }
@@ -76,7 +85,10 @@ class HomeViewModel
                         timingDate = null
                         analytics.log(AnalyticsEvent.TimingLoadFailed(rs.error?.message))
                         _state.update {
-                            it.copy(errorBottomSheetConfig = ErrorBottomSheetConfig(msg = rs.error.toErrorText()))
+                            it.copy(
+                                errorBottomSheetConfig = ErrorBottomSheetConfig(msg = rs.error.toErrorText()),
+                                fasting = if (isTimingOfToday) it.fasting else null,
+                            )
                         }
                     }
                 }
@@ -151,7 +163,10 @@ class HomeViewModel
         val isRegionChanged = timingRegionId != regionRepository.getRegionId()
         if (isRegionChanged) {
             // the old region's times would show until the new ones load
-            _state.update { it.copy(timing = null, hero = null, statuses = emptyMap()) }
+            _state.update { it.copy(timing = null, hero = null, statuses = emptyMap(), fasting = null) }
+        }
+        if (!isTimingOfToday) {
+            _state.update { it.copy(fasting = null) }
         }
         if (isRegionChanged || timingDate != today) {
             getTiming()
@@ -173,8 +188,19 @@ class HomeViewModel
         val now = TimeUtils.secondsOfDay(clock.millis())
         val hero = PrayerSchedule.heroAt(timing, now)
         val statuses = PrayerSchedule.statusesAt(timing, hero, now)
-        // Same map instance lets HomeSchedule skip recomposing on every tick
-        _state.update { it.copy(hero = hero, statuses = if (statuses == it.statuses) it.statuses else statuses) }
+        _state.update {
+            it.copy(
+                hero = hero,
+                // Same map instance lets HomeSchedule skip recomposing on every tick
+                statuses = if (statuses == it.statuses) it.statuses else statuses,
+                // Yesterday's fast on today's clock could announce a fast on Eid
+                fasting = if (isTimingOfToday) {
+                    PrayerSchedule.fastingAt(timing, todayDate, tomorrowDate, now)
+                } else {
+                    it.fasting
+                },
+            )
+        }
     }
 
     private fun today() = TimeUtils.isoDate(clock.millis())

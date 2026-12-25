@@ -95,7 +95,6 @@ private fun NotificationsScreen(
     didClickSystemSettings: () -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
-    val is24Hour = LocalContext.current.is24HourFormat()
 
     Scaffold(
         topBar = { SettingsTopBar(R.string.common_title_notifications, scrollBehavior, didClickBack) },
@@ -112,14 +111,13 @@ private fun NotificationsScreen(
             Spacer(modifier = Modifier.height(8.dp))
             SystemSection(areNotificationsEnabled, didClickSystemSettings)
             KahfSection(state.isKahfReminderEnabled, didToggleKahfReminder)
-            TasbihSection(state, is24Hour, handleEvent, didToggleTasbihReminder)
+            TasbihSection(state, handleEvent, didToggleTasbihReminder)
             Spacer(modifier = Modifier.height(24.dp))
         }
     }
     if (state.isTimePickerShown) {
         ReminderTimePicker(
             minuteOfDay = state.tasbihReminderMinutes,
-            is24Hour = is24Hour,
             didPick = { handleEvent(NotificationsUIEvent.DidPickTasbihReminderTime(it)) },
             didDismiss = { handleEvent(NotificationsUIEvent.DidDismissTimePicker) },
         )
@@ -142,10 +140,11 @@ private fun KahfSection(isEnabled: Boolean, didToggle: () -> Unit) {
 @Composable
 private fun TasbihSection(
     state: NotificationsScreenState,
-    is24Hour: Boolean,
     handleEvent: (NotificationsUIEvent) -> Unit,
     didToggleReminder: () -> Unit,
 ) {
+    val is24Hour = LocalContext.current.is24HourFormat()
+
     SettingsSection(R.string.tasbih_title_tasbih) {
         SwitchSettingItem(
             iconResId = R.drawable.ic_tasbih_24,

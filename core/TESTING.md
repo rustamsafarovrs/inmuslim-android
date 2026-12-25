@@ -13,7 +13,7 @@ How to test, in general: [`docs/architecture.md#testing`](../docs/architecture.m
 |-----------------------|-------------------------------------------------------------------------------------------|
 | `DateUtilsTest`       | formatting a `Date`, a timestamp and an ISO string; `applyTimeZone` parsing as UTC; `null` for missing input; `formatDuration` |
 | `NumberFormatterTest` | thousands grouping follows the default locale (`1,234,567` / `1.234.567`)                 |
-| `TimeUtilsTest`       | parsing, 12/24-hour formatting, countdown, time of day and date from a timestamp          |
+| `TimeUtilsTest`       | parsing, 12/24-hour formatting, countdown, time of day, date and next date from a timestamp          |
 
 `DateUtilsTest` and `NumberFormatterTest` depend on the JVM defaults, so they set them in
 `@Before` and restore them in `@After`. `DateUtilsTest` uses `Locale.US` and `Asia/Dushanbe`

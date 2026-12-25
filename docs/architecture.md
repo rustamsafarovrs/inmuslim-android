@@ -78,8 +78,9 @@ Rules:
 - **Plain navigation goes straight to `Router`** through a `didClickX` / `didSelectX` lambda.
   It doesn't pass through the ViewModel unless the ViewModel has to decide something first
   (then it's a [VMEvent](#vmevent)).
-- Formatting happens here, not in the ViewModel: read `LocalContext.current.is24HourFormat()`
-  once and pass it to `TimeUtils`; counts go through `NumberFormatter.format`.
+- Formatting happens here, not in the ViewModel: the composable that calls `TimeUtils` reads
+  `LocalContext.current.is24HourFormat()` itself, `is24Hour` is never a composable's parameter;
+  counts go through `NumberFormatter.format`.
 - Strings come from `tj.rsdevteam.inmuslim.res.R`.
 
 ---

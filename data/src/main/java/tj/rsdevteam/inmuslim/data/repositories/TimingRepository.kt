@@ -24,7 +24,7 @@ class TimingRepository
         emit(Resource.InProgress())
         val result = api.getTiming(regionId = regionId)
         if (result.isSuccess && result.getOrNull()?.result == 0) {
-            emit(Resource.Success(result.getOrThrow().timing.toTiming()))
+            emit(Resource.Success(result.getOrThrow().toTiming()))
         } else {
             emit(errorHandler.getError(result))
         }

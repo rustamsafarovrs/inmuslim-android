@@ -49,25 +49,26 @@ fun StarBadge(
     filled: Boolean,
     modifier: Modifier = Modifier,
     size: Dp = 48.dp,
+    corner: Dp = StarCorner,
     content: @Composable () -> Unit,
 ) {
     Box(
         modifier = modifier
             .size(size)
-            .drawBehind { drawStar(color, filled) },
+            .drawBehind { drawStar(color, filled, corner) },
         contentAlignment = Alignment.Center,
     ) {
         content()
     }
 }
 
-private fun DrawScope.drawStar(color: Color, filled: Boolean) {
+private fun DrawScope.drawStar(color: Color, filled: Boolean, corner: Dp) {
     val side = size.minDimension * STAR_SQUARE_FRACTION
     val topLeft = Offset((size.width - side) / 2, (size.height - side) / 2)
-    val corner = CornerRadius(StarCorner.toPx())
+    val radius = CornerRadius(corner.toPx())
     val style = if (filled) Fill else Stroke(width = StarStroke.toPx())
-    drawRoundRect(color = color, topLeft = topLeft, size = Size(side, side), cornerRadius = corner, style = style)
+    drawRoundRect(color = color, topLeft = topLeft, size = Size(side, side), cornerRadius = radius, style = style)
     rotate(degrees = 45f) {
-        drawRoundRect(color = color, topLeft = topLeft, size = Size(side, side), cornerRadius = corner, style = style)
+        drawRoundRect(color = color, topLeft = topLeft, size = Size(side, side), cornerRadius = radius, style = style)
     }
 }

@@ -23,7 +23,6 @@ internal fun SetupStep(
     didToggleKahfReminder: () -> Unit,
     didToggleTasbihReminder: () -> Unit,
 ) {
-    val is24Hour = LocalContext.current.is24HourFormat()
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         StepHeader(
             titleResId = R.string.base_title_quick_setup,
@@ -50,12 +49,11 @@ internal fun SetupStep(
             textResId = R.string.base_title_reminders,
             modifier = Modifier.padding(start = 32.dp, top = 12.dp, end = 32.dp, bottom = 10.dp),
         )
-        RemindersSetup(state, is24Hour, handleEvent, didToggleKahfReminder, didToggleTasbihReminder)
+        RemindersSetup(state, handleEvent, didToggleKahfReminder, didToggleTasbihReminder)
     }
     if (state.isTimePickerShown) {
         ReminderTimePicker(
             minuteOfDay = state.tasbihReminderMinutes,
-            is24Hour = is24Hour,
             didPick = { handleEvent(OnboardingUIEvent.DidPickTasbihReminderTime(it)) },
             didDismiss = { handleEvent(OnboardingUIEvent.DidDismissTimePicker) },
         )
@@ -65,11 +63,12 @@ internal fun SetupStep(
 @Composable
 private fun RemindersSetup(
     state: OnboardingScreenState,
-    is24Hour: Boolean,
     handleEvent: (OnboardingUIEvent) -> Unit,
     didToggleKahfReminder: () -> Unit,
     didToggleTasbihReminder: () -> Unit,
 ) {
+    val is24Hour = LocalContext.current.is24HourFormat()
+
     SwitchRow(
         iconResId = R.drawable.ic_book_24,
         titleResId = R.string.base_title_kahf_reminder,

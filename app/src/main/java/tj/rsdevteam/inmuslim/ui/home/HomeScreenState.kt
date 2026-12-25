@@ -11,4 +11,5 @@ data class HomeScreenState(
     val shouldRequestReview: Boolean = false,
     val hero: PrayerHero? = null,
     val statuses: Map<Prayer, PrayerStatus> = emptyMap(),
+    val fasting: Fasting? = null,
 )

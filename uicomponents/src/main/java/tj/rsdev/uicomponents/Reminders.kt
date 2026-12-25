@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import tj.rsdevteam.inmuslim.core.Const.MINUTES_IN_HOUR
 import tj.rsdevteam.inmuslim.core.router.theme.Medium12
 import tj.rsdevteam.inmuslim.core.utils.areNotificationsEnabled
+import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
 import tj.rsdevteam.inmuslim.core.utils.openNotificationSettings
 import tj.rsdevteam.inmuslim.res.R
 
@@ -58,14 +59,13 @@ fun notificationToggle(
 @Composable
 fun ReminderTimePicker(
     minuteOfDay: Int,
-    is24Hour: Boolean,
     didPick: (Int) -> Unit,
     didDismiss: () -> Unit,
 ) {
     val pickerState = rememberTimePickerState(
         initialHour = minuteOfDay / MINUTES_IN_HOUR,
         initialMinute = minuteOfDay % MINUTES_IN_HOUR,
-        is24Hour = is24Hour,
+        is24Hour = LocalContext.current.is24HourFormat(),
     )
     TimePickerDialog(
         onDismissRequest = didDismiss,

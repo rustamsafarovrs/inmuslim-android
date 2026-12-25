@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -73,6 +74,7 @@ import tj.rsdevteam.inmuslim.core.router.theme.Regular15
 import tj.rsdevteam.inmuslim.core.router.theme.Regular24
 import tj.rsdevteam.inmuslim.core.router.theme.SemiBold58
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
+import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
 import tj.rsdevteam.inmuslim.res.R
 
 @Immutable
@@ -105,7 +107,7 @@ private fun heroColors(isActive: Boolean): HeroColors {
 }
 
 @Composable
-fun PrayerHeroCard(hero: PrayerHero, is24Hour: Boolean, modifier: Modifier = Modifier) {
+fun PrayerHeroCard(hero: PrayerHero, modifier: Modifier = Modifier) {
     val colors = heroColors(hero.isActive)
     val background = remember(colors, hero.isActive) { Modifier.mihrabBackground(colors, hero.isActive) }
     Column(
@@ -127,7 +129,7 @@ fun PrayerHeroCard(hero: PrayerHero, is24Hour: Boolean, modifier: Modifier = Mod
         HeroTitle(hero, colors)
         Spacer(modifier = Modifier.weight(1f))
         CountdownPill(hero, colors)
-        HeroProgress(hero, is24Hour, colors.secondaryContent)
+        HeroProgress(hero, colors.secondaryContent)
     }
 }
 
@@ -272,7 +274,8 @@ private fun countdownText(hero: PrayerHero): AnnotatedString {
 }
 
 @Composable
-private fun HeroProgress(hero: PrayerHero, is24Hour: Boolean, color: Color) {
+private fun HeroProgress(hero: PrayerHero, color: Color) {
+    val is24Hour = LocalContext.current.is24HourFormat()
     val style = Regular14.copy(fontFeatureSettings = TABULAR_NUMBERS)
     Row(
         modifier = Modifier

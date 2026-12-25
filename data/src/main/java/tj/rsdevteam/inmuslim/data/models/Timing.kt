@@ -13,4 +13,5 @@ data class Timing(
     val sunset: String,
     val maghrib: String,
     val isha: String,
+    val ramadan: RamadanPeriod? = null,
 )
