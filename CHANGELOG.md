@@ -3,7 +3,9 @@
 ## 1.9.0
 
 * New Features:
-  * Fasting times for today and tomorrow on the home screen during Ramadan.
+  * Fasting times during Ramadan.
+* Updates:
+  * Edge-to-edge screens.
 * Bug Fixes:
   * Fix the previous region's times showing after a region change on a slow connection.
 

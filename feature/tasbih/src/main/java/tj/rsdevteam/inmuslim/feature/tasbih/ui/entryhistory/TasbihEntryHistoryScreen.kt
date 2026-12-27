@@ -69,7 +69,7 @@ private fun TasbihEntryHistoryScreen(
     ) { safeArea ->
         val contentModifier = Modifier.padding(safeArea)
         when {
-            state.records.isNotEmpty() -> LazyColumn(modifier = contentModifier.fillMaxSize()) {
+            state.records.isNotEmpty() -> LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = safeArea) {
                 item {
                     HistorySummaryCard(
                         stats = summaryStats(state),

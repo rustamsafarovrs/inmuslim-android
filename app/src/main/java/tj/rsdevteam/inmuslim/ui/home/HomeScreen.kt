@@ -2,6 +2,7 @@ package tj.rsdevteam.inmuslim.ui.home
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -90,8 +91,8 @@ private fun HomeScreen(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = { HomeTopBar(scrollBehavior, didClickTasbih, didClickSettings) },
-    ) { paddingValues ->
-        HomeContent(state = state, modifier = Modifier.padding(paddingValues))
+    ) { safeArea ->
+        HomeContent(state = state, contentPadding = safeArea)
     }
 
     state.errorBottomSheetConfig?.let {
@@ -135,13 +136,14 @@ private fun HomeTopBar(
 }
 
 @Composable
-private fun HomeContent(state: HomeScreenState, modifier: Modifier = Modifier) {
+private fun HomeContent(state: HomeScreenState, contentPadding: PaddingValues) {
     val timing = state.timing
     val hero = state.hero
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(contentPadding)
             .padding(horizontal = 16.dp),
     ) {
         if (timing != null && hero != null) {

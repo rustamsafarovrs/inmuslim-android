@@ -82,6 +82,9 @@ Rules:
   `LocalContext.current.is24HourFormat()` itself, `is24Hour` is never a composable's parameter;
   counts go through `NumberFormatter.format`.
 - Strings come from `tj.rsdevteam.inmuslim.res.R`.
+- Screens are edge-to-edge: a scrolling screen puts the `Scaffold`'s padding inside the scroll
+  (`LazyColumn(contentPadding = safeArea)` or `.verticalScroll(...).padding(safeArea)`),
+  so the content passes behind the navigation bar and the last item still clears it.
 
 ---
 

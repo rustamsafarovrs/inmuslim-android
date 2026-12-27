@@ -101,12 +101,12 @@ private fun NotificationsScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         containerColor = MaterialTheme.colorScheme.background,
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-    ) { paddingValues ->
+    ) { safeArea ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .fillMaxSize()
                 .verticalScroll(state = rememberScrollState())
-                .fillMaxSize(),
+                .padding(safeArea),
         ) {
             Spacer(modifier = Modifier.height(8.dp))
             SystemSection(areNotificationsEnabled, didClickSystemSettings)
