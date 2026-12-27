@@ -1,4 +1,4 @@
-package tj.rsdevteam.inmuslim.ui.home
+package tj.rsdevteam.inmuslim.feature.fasting.ui
 
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.InfiniteTransition
@@ -38,30 +38,30 @@ import androidx.compose.ui.util.lerp
 import tj.rsdev.uicomponents.UiConst.TileSize
 import tj.rsdev.uicomponents.girihPath
 import tj.rsdev.uicomponents.isDarkScheme
-import tj.rsdevteam.inmuslim.AppConst.BREATH_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.BREATH_MIN_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.CLEARING_SOLID
-import tj.rsdevteam.inmuslim.AppConst.FASTING_CHANGE_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.GLEAM_END_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.GLEAM_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.GLEAM_START_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.GLOW_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.GOLD_ALPHA_DARK
-import tj.rsdevteam.inmuslim.AppConst.GOLD_ALPHA_LIGHT
-import tj.rsdevteam.inmuslim.AppConst.GOLD_FILL
-import tj.rsdevteam.inmuslim.AppConst.GOLD_NEAR_SUN
-import tj.rsdevteam.inmuslim.AppConst.GirihTop
-import tj.rsdevteam.inmuslim.AppConst.GleamSlope
-import tj.rsdevteam.inmuslim.AppConst.GleamWidth
-import tj.rsdevteam.inmuslim.AppConst.GlowColor
-import tj.rsdevteam.inmuslim.AppConst.GoldDark
-import tj.rsdevteam.inmuslim.AppConst.GoldLight
-import tj.rsdevteam.inmuslim.AppConst.ORNAMENT_ALPHA_DARK
-import tj.rsdevteam.inmuslim.AppConst.ORNAMENT_ALPHA_LIGHT
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.BREATH_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.BREATH_MIN_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.CLEARING_SOLID
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_CHANGE_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GLEAM_END_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GLEAM_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GLEAM_START_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GLOW_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GOLD_ALPHA_DARK
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GOLD_ALPHA_LIGHT
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GOLD_FILL
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GOLD_NEAR_SUN
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GirihTop
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GleamSlope
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GleamWidth
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GlowColor
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GoldDark
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GoldLight
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.ORNAMENT_ALPHA_DARK
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.ORNAMENT_ALPHA_LIGHT
 import kotlin.math.ceil
 
 @Composable
-fun FastingOrnament(
+internal fun FastingOrnament(
     isEve: Boolean,
     isOver: Boolean,
     isGolden: Boolean,

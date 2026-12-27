@@ -40,6 +40,8 @@ import tj.rsdevteam.inmuslim.core.router.theme.Light22
 import tj.rsdevteam.inmuslim.data.models.FastingTimes
 import tj.rsdevteam.inmuslim.data.models.RamadanPeriod
 import tj.rsdevteam.inmuslim.data.models.Timing
+import tj.rsdevteam.inmuslim.feature.fasting.ui.FastingCard
+import tj.rsdevteam.inmuslim.feature.fasting.ui.FastingSchedule
 import tj.rsdevteam.inmuslim.res.R
 import tj.rsdevteam.inmuslim.utils.findActivity
 import tj.rsdevteam.inmuslim.utils.launchInAppReview
@@ -256,7 +258,7 @@ private fun HomeScreenRamadanPreview() {
                 timing = timing,
                 hero = hero,
                 statuses = PrayerSchedule.statusesAt(timing = timing, hero = hero, nowInSeconds = 17 * 3600),
-                fasting = PrayerSchedule.fastingAt(
+                fasting = FastingSchedule.fastingAt(
                     timing = timing,
                     todayDate = "2027-02-08",
                     tomorrowDate = "2027-02-09",

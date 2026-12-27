@@ -1,4 +1,4 @@
-package tj.rsdevteam.inmuslim.ui.home
+package tj.rsdevteam.inmuslim.feature.fasting.ui
 
 import android.content.res.Configuration
 import androidx.annotation.StringRes
@@ -44,11 +44,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tj.rsdev.uicomponents.UiConst.TABULAR_NUMBERS
-import tj.rsdevteam.inmuslim.AppConst.FASTING_BORDER_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.FASTING_CARD_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.FASTING_CHANGE_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.FASTING_FADE_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.UntrimmedLineHeight
 import tj.rsdevteam.inmuslim.core.router.theme.InmuslimTheme
 import tj.rsdevteam.inmuslim.core.router.theme.Light14
 import tj.rsdevteam.inmuslim.core.router.theme.Light22
@@ -58,7 +53,14 @@ import tj.rsdevteam.inmuslim.core.router.theme.SemiBold28
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.core.utils.rememberIs24HourFormat
 import tj.rsdevteam.inmuslim.data.models.FastingTimes
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_BORDER_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_CARD_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_CHANGE_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_FADE_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.UntrimmedLineHeight
 import tj.rsdevteam.inmuslim.res.R
+
+private enum class TimeStatus { PAST, NEXT, FUTURE }
 
 @Composable
 fun FastingCard(fasting: Fasting?, modifier: Modifier = Modifier) {
@@ -182,13 +184,13 @@ private fun TodayTimes(today: FastingDay) {
         FastingTime(
             labelResId = R.string.base_title_fast_start,
             time = TimeUtils.formatTime(today.times.start, is24Hour),
-            status = if (isFasting) PrayerStatus.PAST else PrayerStatus.NEXT,
+            status = if (isFasting) TimeStatus.PAST else TimeStatus.NEXT,
             alignment = Alignment.Start,
         )
         FastingTime(
             labelResId = R.string.base_title_iftar,
             time = TimeUtils.formatTime(today.times.end, is24Hour),
-            status = if (isFasting) PrayerStatus.NEXT else PrayerStatus.FUTURE,
+            status = if (isFasting) TimeStatus.NEXT else TimeStatus.FUTURE,
             alignment = Alignment.End,
         )
     }
@@ -198,7 +200,7 @@ private fun TodayTimes(today: FastingDay) {
 private fun FastingTime(
     @StringRes labelResId: Int,
     time: String,
-    status: PrayerStatus,
+    status: TimeStatus,
     alignment: Alignment.Horizontal,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -217,16 +219,16 @@ private fun FastingTime(
         ) { (text, textStatus) ->
             Text(
                 text = text,
-                style = (if (textStatus == PrayerStatus.PAST) Light22 else Medium22).copy(
+                style = (if (textStatus == TimeStatus.PAST) Light22 else Medium22).copy(
                     lineHeight = 30.sp,
                     lineHeightStyle = UntrimmedLineHeight,
                     letterSpacing = (-0.3).sp,
                     fontFeatureSettings = TABULAR_NUMBERS,
                 ),
                 color = when (textStatus) {
-                    PrayerStatus.NEXT -> scheme.primary
-                    PrayerStatus.PAST -> scheme.onSurfaceVariant
-                    else -> scheme.onSurface
+                    TimeStatus.NEXT -> scheme.primary
+                    TimeStatus.PAST -> scheme.onSurfaceVariant
+                    TimeStatus.FUTURE -> scheme.onSurface
                 },
                 maxLines = 1,
             )

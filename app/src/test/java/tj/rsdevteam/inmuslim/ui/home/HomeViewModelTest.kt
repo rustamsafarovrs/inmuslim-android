@@ -23,6 +23,7 @@ import tj.rsdevteam.inmuslim.data.repositories.ErrorHandler
 import tj.rsdevteam.inmuslim.data.repositories.RegionRepository
 import tj.rsdevteam.inmuslim.data.repositories.TimingRepository
 import tj.rsdevteam.inmuslim.data.repositories.UserRepository
+import tj.rsdevteam.inmuslim.feature.fasting.ui.FastingPhase
 import tj.rsdevteam.inmuslim.res.R
 import java.net.UnknownHostException
 import java.util.Calendar

@@ -1,4 +1,4 @@
-package tj.rsdevteam.inmuslim.ui.home
+package tj.rsdevteam.inmuslim.feature.fasting.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -24,18 +24,18 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tj.rsdev.uicomponents.UiConst.TABULAR_NUMBERS
-import tj.rsdevteam.inmuslim.AppConst.UntrimmedLineHeight
 import tj.rsdevteam.inmuslim.core.router.theme.Light14
 import tj.rsdevteam.inmuslim.core.router.theme.Light20
 import tj.rsdevteam.inmuslim.core.router.theme.Regular14
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.core.utils.rememberIs24HourFormat
 import tj.rsdevteam.inmuslim.data.models.FastingTimes
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.UntrimmedLineHeight
 import tj.rsdevteam.inmuslim.res.R
 import kotlin.math.max
 
 @Composable
-fun FinishedDay(fasting: Fasting) {
+internal fun FinishedDay(fasting: Fasting) {
     val today = fasting.today ?: return
     val color = MaterialTheme.colorScheme.onSurfaceVariant
     val labelStyle = Light14.copy(color = color, lineHeight = 18.sp, lineHeightStyle = UntrimmedLineHeight)
@@ -66,7 +66,7 @@ fun FinishedDay(fasting: Fasting) {
 }
 
 @Composable
-fun DayTimes(
+internal fun DayTimes(
     times: FastingTimes,
     label: String,
     timeStyle: TextStyle,

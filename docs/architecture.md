@@ -39,7 +39,8 @@ Data flows one way: the UI sends events up, the ViewModel writes new state, Comp
 > The screens in `:app` (home, region, settings, launch) predate the use case layer and call
 > repositories straight from the ViewModel. New features follow the `:feature:tasbih` shape.
 > `:feature:onboarding` is the exception: it owns no data, only the shared network repositories
-> from `:data`, so its ViewModel calls them directly too.
+> from `:data`, so its ViewModel calls them directly too. `:feature:fasting` has no ViewModel at all:
+> it's a card on Home, and `HomeViewModel` keeps its state.
 
 ---
 
@@ -451,7 +452,8 @@ JVM without Room or Retrofit. If a mapper depends on "now", take it as a paramet
 Each module with tests has a `TESTING.md` listing what its tests cover and the gotchas:
 [`app`](../app/TESTING.md), [`core`](../core/TESTING.md), [`data`](../data/TESTING.md),
 [`analytics`](../analytics/TESTING.md), [`uicomponents`](../uicomponents/TESTING.md),
-[`feature/onboarding`](../feature/onboarding/TESTING.md), [`feature/tasbih`](../feature/tasbih/TESTING.md).
+[`feature/fasting`](../feature/fasting/TESTING.md), [`feature/onboarding`](../feature/onboarding/TESTING.md),
+[`feature/tasbih`](../feature/tasbih/TESTING.md).
 
 | What                                          | Kind                                    | Source set            | Runs in CI           |
 |-----------------------------------------------|-----------------------------------------|-----------------------|----------------------|

@@ -1,4 +1,4 @@
-package tj.rsdevteam.inmuslim.ui.home
+package tj.rsdevteam.inmuslim.feature.fasting.ui
 
 import androidx.compose.runtime.Immutable
 import tj.rsdevteam.inmuslim.data.models.FastingTimes

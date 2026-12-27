@@ -1,4 +1,4 @@
-package tj.rsdevteam.inmuslim.ui.home
+package tj.rsdevteam.inmuslim.feature.fasting.ui
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -41,24 +41,24 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import tj.rsdev.uicomponents.isDarkScheme
-import tj.rsdevteam.inmuslim.AppConst.FASTING_TRACK_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.SUN_MIN_SCALE
-import tj.rsdevteam.inmuslim.AppConst.SUN_RISE_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.SUN_SET_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.SunDark
-import tj.rsdevteam.inmuslim.AppConst.SunEdge
-import tj.rsdevteam.inmuslim.AppConst.SunGap
-import tj.rsdevteam.inmuslim.AppConst.SunLight
-import tj.rsdevteam.inmuslim.AppConst.SunSize
-import tj.rsdevteam.inmuslim.AppConst.WaveHeight
-import tj.rsdevteam.inmuslim.AppConst.WaveInset
-import tj.rsdevteam.inmuslim.AppConst.WaveLength
-import tj.rsdevteam.inmuslim.AppConst.WaveSpeed
-import tj.rsdevteam.inmuslim.AppConst.WaveStroke
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_TRACK_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SUN_MIN_SCALE
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SUN_RISE_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SUN_SET_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SunDark
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SunEdge
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SunGap
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SunLight
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SunSize
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.WaveHeight
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.WaveInset
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.WaveLength
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.WaveSpeed
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.WaveStroke
 import tj.rsdevteam.inmuslim.res.R
 
 @Composable
-fun SunLine(isFasting: Boolean, sunProgress: () -> Float) {
+internal fun SunLine(isFasting: Boolean, sunProgress: () -> Float) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -151,4 +151,5 @@ private fun Density.sunInWave(width: Float, progress: Float): Float {
     return sunCenterX(width + 2 * inset, progress) - inset
 }
 
-fun Density.sunCenterX(width: Float, progress: Float): Float = lerp(SunEdge.toPx(), width - SunEdge.toPx(), progress)
+internal fun Density.sunCenterX(width: Float, progress: Float): Float =
+    lerp(SunEdge.toPx(), width - SunEdge.toPx(), progress)

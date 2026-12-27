@@ -3,7 +3,6 @@ package tj.rsdevteam.inmuslim.ui.home
 import tj.rsdev.uicomponents.Prayer
 import tj.rsdev.uicomponents.timeOf
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
-import tj.rsdevteam.inmuslim.data.models.FastingTimes
 import tj.rsdevteam.inmuslim.data.models.Timing
 
 object PrayerSchedule {
@@ -31,31 +30,6 @@ object PrayerSchedule {
                 else -> PrayerStatus.FUTURE
             }
         }
-    }
-
-    fun fastingAt(timing: Timing, todayDate: String, tomorrowDate: String, nowInSeconds: Int): Fasting? {
-        val ramadan = timing.ramadan ?: return null
-        val now = nowInSeconds / SECONDS_IN_MINUTE
-        return Fasting(
-            today = ramadan.today?.let { fastingDayAt(it, now) },
-            tomorrow = ramadan.tomorrow,
-            todayDate = todayDate,
-            tomorrowDate = tomorrowDate,
-        )
-    }
-
-    private fun fastingDayAt(times: FastingTimes, now: Int): FastingDay {
-        val start = minutesOf(times.start)
-        val end = minutesOf(times.end)
-        return FastingDay(
-            times = times,
-            phase = when {
-                now < start -> FastingPhase.BEFORE_FAST
-                now < end -> FastingPhase.FASTING
-                else -> FastingPhase.OVER
-            },
-            progress = ((now - start).toFloat() / (end - start).coerceAtLeast(1)).coerceIn(0f, 1f),
-        )
     }
 
     private fun currentWindow(timing: Timing, now: Int): Window? {

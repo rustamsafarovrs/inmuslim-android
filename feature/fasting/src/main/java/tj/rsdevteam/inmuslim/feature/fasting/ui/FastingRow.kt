@@ -1,4 +1,4 @@
-package tj.rsdevteam.inmuslim.ui.home
+package tj.rsdevteam.inmuslim.feature.fasting.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
@@ -38,18 +38,6 @@ import androidx.compose.ui.unit.sp
 import tj.rsdev.uicomponents.StarBadge
 import tj.rsdev.uicomponents.UiConst.TABULAR_NUMBERS
 import tj.rsdev.uicomponents.isDarkScheme
-import tj.rsdevteam.inmuslim.AppConst.EID_BORDER_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.EID_NIGHT_ROW_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.EID_ROW_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.FASTING_CHANGE_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.FASTING_FADE_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.FASTING_ROW_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.FASTING_ROW_HIGHLIGHT_ALPHA
-import tj.rsdevteam.inmuslim.AppConst.GoldDark
-import tj.rsdevteam.inmuslim.AppConst.GoldLight
-import tj.rsdevteam.inmuslim.AppConst.OnGoldDark
-import tj.rsdevteam.inmuslim.AppConst.SUN_RISE_MILLIS
-import tj.rsdevteam.inmuslim.AppConst.SUN_SET_MILLIS
 import tj.rsdevteam.inmuslim.core.router.theme.Light14
 import tj.rsdevteam.inmuslim.core.router.theme.Medium16
 import tj.rsdevteam.inmuslim.core.router.theme.Medium22
@@ -60,10 +48,22 @@ import tj.rsdevteam.inmuslim.core.utils.DateUtils
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
 import tj.rsdevteam.inmuslim.core.utils.rememberIs24HourFormat
 import tj.rsdevteam.inmuslim.data.models.FastingTimes
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.EID_BORDER_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.EID_NIGHT_ROW_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.EID_ROW_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_CHANGE_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_FADE_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_ROW_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.FASTING_ROW_HIGHLIGHT_ALPHA
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GoldDark
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.GoldLight
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.OnGoldDark
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SUN_RISE_MILLIS
+import tj.rsdevteam.inmuslim.feature.fasting.FastingConst.SUN_SET_MILLIS
 import tj.rsdevteam.inmuslim.res.R
 
 @Composable
-fun FastingRow(fasting: Fasting) {
+internal fun FastingRow(fasting: Fasting) {
     val scheme = MaterialTheme.colorScheme
     val gold = if (isDarkScheme()) GoldDark else GoldLight
     val isEid = fasting.tomorrow == null
@@ -201,13 +201,13 @@ private fun Modifier.rowBackground(color: State<Color>, border: State<Color>) = 
 private fun animateRowColor(color: Color): State<Color> =
     animateColorAsState(targetValue = color, animationSpec = tween(FASTING_CHANGE_MILLIS), label = "row")
 
-fun fastingFade() = ContentTransform(
+internal fun fastingFade() = ContentTransform(
     targetContentEnter = fadeIn(tween(SUN_RISE_MILLIS, delayMillis = SUN_SET_MILLIS)),
     initialContentExit = fadeOut(tween(SUN_SET_MILLIS)),
     sizeTransform = SizeTransform(clip = false) { _, _ -> tween(FASTING_CHANGE_MILLIS) },
 )
 
-fun dayAndMonth(isoDate: String): String = DateUtils.formatDateTime(
+internal fun dayAndMonth(isoDate: String): String = DateUtils.formatDateTime(
     dateTime = isoDate,
     resultPattern = DateUtils.HUMAN_DAY_AND_MONTH,
     dateTimePattern = DateUtils.ISO_DATE,

@@ -22,6 +22,7 @@ import tj.rsdevteam.inmuslim.data.Const.UNSET_ID
 import tj.rsdevteam.inmuslim.data.repositories.RegionRepository
 import tj.rsdevteam.inmuslim.data.repositories.TimingRepository
 import tj.rsdevteam.inmuslim.data.repositories.UserRepository
+import tj.rsdevteam.inmuslim.feature.fasting.ui.FastingSchedule
 import tj.rsdevteam.inmuslim.utils.Utils
 import tj.rsdevteam.inmuslim.utils.WallClock
 import javax.inject.Inject
@@ -199,7 +200,7 @@ class HomeViewModel
                 statuses = if (statuses == it.statuses) it.statuses else statuses,
                 // Yesterday's fast on today's clock could announce a fast on Eid
                 fasting = if (isTimingOfToday) {
-                    PrayerSchedule.fastingAt(timing, todayDate, tomorrowDate, now)
+                    FastingSchedule.fastingAt(timing, todayDate, tomorrowDate, now)
                 } else {
                     it.fasting
                 },
