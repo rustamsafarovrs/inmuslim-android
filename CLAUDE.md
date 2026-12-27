@@ -191,6 +191,27 @@ Adds a layer the rest of the app doesn't have: `domain/usecases/*UseCase` classe
 
 **Git**: base feature branches on `develop` and PR into `develop` — PRs to `master` are rejected. Branches are `feat/...` or `fix/...`. Update `CHANGELOG.md` under the current version heading for user-visible changes.
 
+**What's new (Google Play)**: write it from the version's `CHANGELOG.md` section, as one code block with an `<en-US>` and a `<ru-RU>` tag. Each tag holds the same list in all three languages: Tajik first, then the tag's own language, then the third, with a blank line between languages and no headings:
+
+```
+<en-US>
+• Tajik lines
+
+• English lines
+
+• Russian lines
+</en-US>
+<ru-RU>
+• Tajik lines
+
+• Russian lines
+
+• English lines
+</ru-RU>
+```
+
+Keep it to a few short lines per language, saying what the user notices ("The app now uses your whole screen", not "Edge-to-edge screens"), with related fixes merged into one line. Take terms from the `:res` strings (`Даҳонбандӣ`, `Ифтор`, `минтақа`). Google Play allows 500 characters per tag, all three languages included, so count them.
+
 ---
 
 ## Local Persistence
