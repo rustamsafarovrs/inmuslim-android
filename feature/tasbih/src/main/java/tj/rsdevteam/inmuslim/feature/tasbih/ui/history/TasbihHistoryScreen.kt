@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -35,6 +37,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tj.rsdev.uicomponents.ProgressIndicator
 import tj.rsdev.uicomponents.appbar.LargeTopAppBar
+import tj.rsdev.uicomponents.safeSidesAndBottom
 import tj.rsdevteam.inmuslim.core.TitleValue
 import tj.rsdevteam.inmuslim.core.asTextRes
 import tj.rsdevteam.inmuslim.core.resolve
@@ -82,7 +85,13 @@ private fun TasbihHistoryScreen(
     ) { safeArea ->
         val contentModifier = Modifier.padding(safeArea)
         when {
-            state.days.isNotEmpty() -> LazyColumn(modifier = contentModifier.fillMaxSize()) {
+            // The top isn't in contentPadding: sticky headers would stick under the app bar
+            state.days.isNotEmpty() -> LazyColumn(
+                modifier = Modifier
+                    .padding(top = safeArea.calculateTopPadding())
+                    .fillMaxSize(),
+                contentPadding = WindowInsets.safeSidesAndBottom.asPaddingValues(),
+            ) {
                 item {
                     HistorySummaryCard(
                         stats = summaryStats(state),

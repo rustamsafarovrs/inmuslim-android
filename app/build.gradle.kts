@@ -140,6 +140,7 @@ dependencies {
     implementation(project(":data"))
     implementation(project(":res"))
     implementation(project(":uicomponents"))
+    implementation(project(":feature:fasting"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:tasbih"))
 }

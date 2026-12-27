@@ -2,12 +2,12 @@ package tj.rsdevteam.inmuslim.ui.region
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -29,6 +29,7 @@ import tj.rsdev.uicomponents.MessageState
 import tj.rsdev.uicomponents.ProgressIndicator
 import tj.rsdev.uicomponents.RegionList
 import tj.rsdev.uicomponents.TextButton
+import tj.rsdev.uicomponents.safeSidesAndBottom
 import tj.rsdev.uicomponents.toErrorText
 import tj.rsdevteam.inmuslim.core.BaseState
 import tj.rsdevteam.inmuslim.core.resolve
@@ -78,10 +79,10 @@ private fun RegionScreen(
         bottomBar = { SaveButton(enabled = state.canSave, didClick = didClickSave) },
         containerColor = MaterialTheme.colorScheme.background,
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-    ) { paddingValues ->
+    ) { safeArea ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .padding(safeArea)
                 .fillMaxSize(),
         ) {
             CitySearchField(
@@ -135,8 +136,7 @@ private fun SaveButton(enabled: Boolean, didClick: () -> Unit) {
         enabled = enabled,
         modifier = Modifier
             .fillMaxWidth()
-            .navigationBarsPadding()
-            .imePadding()
+            .windowInsetsPadding(WindowInsets.safeSidesAndBottom)
             .padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 20.dp)
             .height(56.dp),
     ) {

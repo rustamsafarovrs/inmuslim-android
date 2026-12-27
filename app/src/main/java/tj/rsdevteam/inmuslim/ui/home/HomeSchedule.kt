@@ -43,6 +43,7 @@ import tj.rsdevteam.inmuslim.core.router.theme.Regular15
 import tj.rsdevteam.inmuslim.core.router.theme.Regular17
 import tj.rsdevteam.inmuslim.core.router.theme.SemiBold11
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
+import tj.rsdevteam.inmuslim.core.utils.rememberIs24HourFormat
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.res.R
 
@@ -50,9 +51,10 @@ import tj.rsdevteam.inmuslim.res.R
 fun HomeSchedule(
     timing: Timing,
     statuses: Map<Prayer, PrayerStatus>,
-    is24Hour: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val is24Hour = rememberIs24HourFormat()
+
     Column(modifier = modifier) {
         PrayerGroups.forEachIndexed { index, group ->
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {

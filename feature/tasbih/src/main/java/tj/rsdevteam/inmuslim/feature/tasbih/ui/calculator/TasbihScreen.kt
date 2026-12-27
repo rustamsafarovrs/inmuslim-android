@@ -15,9 +15,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -44,6 +46,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tj.rsdev.uicomponents.safeSidesAndBottom
 import tj.rsdevteam.inmuslim.core.router.LocalRouter
 import tj.rsdevteam.inmuslim.core.router.Screen
 import tj.rsdevteam.inmuslim.core.router.theme.Bold60
@@ -89,11 +92,11 @@ private fun TasbihScreen(
             )
         },
         containerColor = MaterialTheme.colorScheme.background,
-    ) { padding ->
+    ) { safeArea ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
+                .padding(top = safeArea.calculateTopPadding())
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
@@ -108,7 +111,8 @@ private fun TasbihScreen(
                 ) {
                     performStrongHaptic(context, state)
                     handleEvent(TasbihUIEvent.DidTap)
-                },
+                }
+                .windowInsetsPadding(WindowInsets.safeSidesAndBottom),
         ) {
             Count(
                 count = state.count,

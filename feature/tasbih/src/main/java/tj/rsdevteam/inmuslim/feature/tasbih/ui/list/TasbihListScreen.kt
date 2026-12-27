@@ -97,9 +97,9 @@ private fun TasbihListScreen(
     ) { safeArea ->
         LazyColumn(
             modifier = Modifier
-                .padding(safeArea)
                 .fillMaxSize()
                 .padding(horizontal = 16.dp),
+            contentPadding = safeArea,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { Spacer(modifier = Modifier.height(4.dp)) }

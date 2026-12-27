@@ -68,4 +68,14 @@ class TimeUtilsTest {
         assertEquals(13 * 3600 + 30 * 60 + 45, TimeUtils.secondsOfDay(millis))
         assertEquals("2026-01-05", TimeUtils.isoDate(millis))
     }
+
+    @Test
+    fun `the next date crosses the end of a month and a year`() {
+        val millis = Calendar.getInstance().apply {
+            clear()
+            set(2026, Calendar.DECEMBER, 31, 23, 59, 59)
+        }.timeInMillis
+
+        assertEquals("2027-01-01", TimeUtils.nextIsoDate(millis))
+    }
 }

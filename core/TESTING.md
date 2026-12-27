@@ -13,7 +13,7 @@ How to test, in general: [`docs/architecture.md#testing`](../docs/architecture.m
 |-----------------------|-------------------------------------------------------------------------------------------|
 | `DateUtilsTest`       | formatting a `Date`, a timestamp and an ISO string; `applyTimeZone` parsing as UTC; `null` for missing input; `formatDuration` |
 | `NumberFormatterTest` | thousands grouping follows the default locale (`1,234,567` / `1.234.567`)                 |
-| `TimeUtilsTest`       | parsing, 12/24-hour formatting, countdown, time of day and date from a timestamp          |
+| `TimeUtilsTest`       | parsing, 12/24-hour formatting, countdown, time of day, date and next date from a timestamp          |
 
 `DateUtilsTest` and `NumberFormatterTest` depend on the JVM defaults, so they set them in
 `@Before` and restore them in `@After`. `DateUtilsTest` uses `Locale.US` and `Asia/Dushanbe`
@@ -64,5 +64,5 @@ The module applies the Compose compiler plugin, which also runs on the test fixt
   Compose UI.
 - `Resource`, `BaseState`, `TitleValue` and `Screen` are plain data with no logic.
 - `setAppLanguage`, which changes the per-app language through `LocaleManager` (API 33+),
-  `is24HourFormat` and `areNotificationsEnabled`, which read system settings, and
+  `is24HourFormat`, `rememberIs24HourFormat` and `areNotificationsEnabled`, which read system settings, and
   `openNotificationSettings`, which starts a system screen.

@@ -71,12 +71,17 @@ private class InsetEdge(from: Offset, to: Offset, inset: Float) {
     private fun cross(a: Offset, b: Offset) = a.x * b.y - a.y * b.x
 }
 
-fun girihPath(size: Size, density: Density, depth: Float): Path {
+fun girihPath(
+    size: Size,
+    density: Density,
+    depth: Float,
+    origin: Offset = with(density) { Offset(TileOffsetX.toPx(), TileOffsetY.toPx()) },
+): Path {
     val tile = with(density) { TileSize.toPx() }
-    val columns = generateSequence(with(density) { TileOffsetX.toPx() } - tile) { it + tile }
+    val columns = generateSequence(origin.x - tile) { it + tile }
         .takeWhile { it < size.width }
         .toList()
-    val rows = generateSequence(with(density) { TileOffsetY.toPx() }) { it + tile }
+    val rows = generateSequence(origin.y) { it + tile }
         .takeWhile { it < size.height * depth }
     val path = Path()
     for (y in rows) {

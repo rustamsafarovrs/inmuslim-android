@@ -13,7 +13,7 @@ How to test, in general: [`docs/architecture.md#testing`](../docs/architecture.m
 | Package             | Test                    | Covers                                                                    |
 |---------------------|-------------------------|---------------------------------------------------------------------------|
 | `data.repositories` | `UserRepositoryTest`    | registration saves the user id only on success; `needRegister()` in debug; review flag; review asked from the third day of use, never again once requested |
-| `ui.home`           | `HomeViewModelTest`     | the saved region's times + hero + statuses, first-load loader, translated error sheet and dismiss, refresh, reload at midnight / on a later day / after a failed load but not when the prayer changes, the new region's times behind a loader after a region change, review from the third day |
+| `ui.home`           | `HomeViewModelTest`     | the saved region's times + hero + statuses, first-load loader, translated error sheet and dismiss, refresh, reload a minute after midnight / on a later day / after a failed load but not when the prayer changes, the new region's times behind a loader after a region change, the fast only during Ramadan, the fast frozen at midnight until the new day's times load and hidden when they don't, hidden when the screen comes back on a later day, a slow older load not replacing the new day's or region's times, review from the third day |
 |                     | `PrayerScheduleTest`    | which prayer is current or next at a given second, countdown, progress, statuses |
 | `ui.launch`         | `LaunchViewModelTest`   | onboarding vs main, `AppLaunched`, user id and region identity (`null`, never `"-1"`) |
 | `ui.region`         | `RegionViewModelTest`   | loading, error kept until a retry succeeds, the saved region starts selected, search by name, save allowed only for another region, saving stores it and tags analytics |
@@ -21,10 +21,11 @@ How to test, in general: [`docs/architecture.md#testing`](../docs/architecture.m
 | `ui.settings`       | `SettingsViewModelTest` | each click is reported (region, language, notifications); the haptic toggle shows the saved value, saves and reports |
 | `ui`                | `AnalyticsMappersTest`  | each `Screen` maps to its own `AnalyticsScreen`, and every `AnalyticsScreen` is reachable |
 
-The network repositories other than `UserRepository`, `TimeUtils`, `Prayer`, `toErrorText` and the
-onboarding ViewModel moved out of `:app` with their tests: see [`data`](../data/TESTING.md),
-[`core`](../core/TESTING.md), [`uicomponents`](../uicomponents/TESTING.md) and
-[`feature/onboarding`](../feature/onboarding/TESTING.md).
+The network repositories other than `UserRepository`, `TimeUtils`, `Prayer`, `toErrorText`, the
+onboarding ViewModel and `FastingSchedule` moved out of `:app` with their tests: see
+[`data`](../data/TESTING.md), [`core`](../core/TESTING.md),
+[`uicomponents`](../uicomponents/TESTING.md), [`feature/onboarding`](../feature/onboarding/TESTING.md)
+and [`feature/fasting`](../feature/fasting/TESTING.md).
 
 ### Writing a ViewModel test
 

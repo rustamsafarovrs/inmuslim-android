@@ -14,7 +14,7 @@ JVM only (`src/test`).
 |---------------------|------------------------|---------------------------------------------------------------------------|
 | `data.api`          | `UserAgentInterceptorTest` | the app's `User-Agent` replaces any other                             |
 | `data.preferences`  | `PreferencesTest`      | see below                                                                 |
-| `data.repositories` | `MappersTest`          | DTO → model mapping; each prayer time stays in its own field              |
+| `data.repositories` | `MappersTest`          | DTO → model mapping; each prayer time stays in its own field; the fasting times are read from `ramadan_period`, null for a day outside Ramadan and when missing |
 |                     | `ErrorHandlerTest`     | unreachable host / IO → `ConnectionTimeoutException`, HTTP → `ApiException`, `MessageDTO` → its `msg`, anything else → `UnknownException` |
 |                     | `RegionRepositoryTest` | progress then result, mapping, rejected / offline responses, saved region |
 |                     | `TimingRepositoryTest` | requests the given region's times, mapping, error mapping                  |

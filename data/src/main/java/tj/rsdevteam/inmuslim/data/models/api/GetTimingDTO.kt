@@ -16,4 +16,6 @@ data class GetTimingDTO(
     @Json(name = "begin_date")
     val beginDate: String,
     val timing: TimingDTO,
+    @Json(name = "ramadan_period")
+    val ramadanPeriod: RamadanPeriodDTO? = null,
 )

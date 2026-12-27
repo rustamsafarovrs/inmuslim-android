@@ -39,7 +39,8 @@ Data flows one way: the UI sends events up, the ViewModel writes new state, Comp
 > The screens in `:app` (home, region, settings, launch) predate the use case layer and call
 > repositories straight from the ViewModel. New features follow the `:feature:tasbih` shape.
 > `:feature:onboarding` is the exception: it owns no data, only the shared network repositories
-> from `:data`, so its ViewModel calls them directly too.
+> from `:data`, so its ViewModel calls them directly too. `:feature:fasting` has no ViewModel at all:
+> it's a card on Home, and `HomeViewModel` keeps its state.
 
 ---
 
@@ -78,9 +79,13 @@ Rules:
 - **Plain navigation goes straight to `Router`** through a `didClickX` / `didSelectX` lambda.
   It doesn't pass through the ViewModel unless the ViewModel has to decide something first
   (then it's a [VMEvent](#vmevent)).
-- Formatting happens here, not in the ViewModel: read `LocalContext.current.is24HourFormat()`
-  once and pass it to `TimeUtils`; counts go through `NumberFormatter.format`.
+- Formatting happens here, not in the ViewModel: the composable that calls `TimeUtils` reads
+  the time format itself (`rememberIs24HourFormat()` follows a change in system settings),
+  `is24Hour` is never a composable's parameter; counts go through `NumberFormatter.format`.
 - Strings come from `tj.rsdevteam.inmuslim.res.R`.
+- Screens are edge-to-edge: a scrolling screen puts the `Scaffold`'s padding inside the scroll
+  (`LazyColumn(contentPadding = safeArea)` or `.verticalScroll(...).padding(safeArea)`),
+  so the content passes behind the navigation bar and the last item still clears it.
 
 ---
 
@@ -447,7 +452,8 @@ JVM without Room or Retrofit. If a mapper depends on "now", take it as a paramet
 Each module with tests has a `TESTING.md` listing what its tests cover and the gotchas:
 [`app`](../app/TESTING.md), [`core`](../core/TESTING.md), [`data`](../data/TESTING.md),
 [`analytics`](../analytics/TESTING.md), [`uicomponents`](../uicomponents/TESTING.md),
-[`feature/onboarding`](../feature/onboarding/TESTING.md), [`feature/tasbih`](../feature/tasbih/TESTING.md).
+[`feature/fasting`](../feature/fasting/TESTING.md), [`feature/onboarding`](../feature/onboarding/TESTING.md),
+[`feature/tasbih`](../feature/tasbih/TESTING.md).
 
 | What                                          | Kind                                    | Source set            | Runs in CI           |
 |-----------------------------------------------|-----------------------------------------|-----------------------|----------------------|

@@ -46,6 +46,14 @@ object TimeUtils {
 
     fun isoDate(millis: Long): String = SimpleDateFormat(DateUtils.ISO_DATE, Locale.US).format(Date(millis))
 
+    fun nextIsoDate(millis: Long): String {
+        val calendar = Calendar.getInstance().apply {
+            timeInMillis = millis
+            add(Calendar.DAY_OF_MONTH, 1)
+        }
+        return isoDate(calendar.timeInMillis)
+    }
+
     fun formatCountdown(seconds: Int): String {
         val total = seconds.coerceAtLeast(0)
         val h = total / SECONDS_IN_HOUR

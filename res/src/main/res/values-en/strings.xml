@@ -15,6 +15,14 @@
     <string name="base_other_tag_next">NEXT</string>
     <string name="base_other_until_end">%1$s left</string>
     <string name="base_other_until_start">starts in %1$s</string>
+    <string name="base_title_fast_start">Suhoor ends</string>
+    <string name="base_title_iftar">Iftar</string>
+    <string name="base_title_ramadan_mubarak">Ramadan Mubarak!</string>
+    <string name="base_other_first_fast">The first fast is tomorrow, %1$s</string>
+    <string name="base_title_eid_tomorrow">Eid al-Fitr is tomorrow</string>
+    <string name="base_title_eid_mubarak">Eid Mubarak!</string>
+    <string name="base_other_today">Today · %1$s</string>
+    <string name="base_other_tomorrow">Tomorrow · %1$s</string>
     <string name="base_action_change_region">Change region</string>
     <string name="base_description_change_region">Change to another region</string>
     <string name="base_description_timing_source">Prayer timings are taken from shuroiulamo.tj</string>

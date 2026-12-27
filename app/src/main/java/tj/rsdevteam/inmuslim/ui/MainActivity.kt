@@ -1,12 +1,17 @@
 package tj.rsdevteam.inmuslim.ui
 
+import android.graphics.Color.TRANSPARENT
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -29,6 +34,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
+import tj.rsdev.uicomponents.safeSidesAndBottom
 import tj.rsdevteam.inmuslim.AppConst.NavShift
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
@@ -60,6 +66,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            // Below Android 12 the app has no dark theme
+            statusBarStyle = SystemBarStyle.auto(TRANSPARENT, TRANSPARENT) {
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && it.configuration.isNightModeActive
+            },
+        )
 
         val startDestination = getStartDestination()
         val openTasbihList = savedInstanceState == null && startDestination == Screen.Main &&
@@ -91,7 +103,7 @@ class MainActivity : ComponentActivity() {
                                 completeUpdate = { inAppUpdateManager.completeUpdate() },
                                 modifier = Modifier
                                     .align(Alignment.BottomCenter)
-                                    .navigationBarsPadding(),
+                                    .windowInsetsPadding(WindowInsets.safeSidesAndBottom),
                             )
                         }
                     }

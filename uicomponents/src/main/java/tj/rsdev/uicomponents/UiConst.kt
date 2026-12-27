@@ -7,6 +7,7 @@ object UiConst {
 
     val ArabicFontFamily = FontFamily.Serif
     const val TABULAR_NUMBERS = "tnum"
+    val TileSize = 38.dp
 
     internal const val STAR_SQUARE_FRACTION = 32f / 48f
     internal const val DARK_LUMINANCE = 0.5f
@@ -18,7 +19,6 @@ object UiConst {
     internal val ArchSpread = 72.dp
     internal val ArchDip = 18.dp
 
-    internal val TileSize = 38.dp
     internal val TileOffsetX = 1.dp
     internal val TileOffsetY = (-6).dp
     internal val TileSquareInset = 12.dp

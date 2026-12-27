@@ -1,5 +1,15 @@
 # Inmuslim Changelog
 
+## 1.9.0
+
+* New Features:
+  * Fasting times during Ramadan.
+* Updates:
+  * Edge-to-edge screens.
+* Bug Fixes:
+  * Fix old times after a region change.
+  * Fix old times after midnight.
+
 ## 1.8.0
 
 * Updates:
