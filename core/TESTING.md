@@ -64,5 +64,5 @@ The module applies the Compose compiler plugin, which also runs on the test fixt
   Compose UI.
 - `Resource`, `BaseState`, `TitleValue` and `Screen` are plain data with no logic.
 - `setAppLanguage`, which changes the per-app language through `LocaleManager` (API 33+),
-  `is24HourFormat` and `areNotificationsEnabled`, which read system settings, and
+  `is24HourFormat`, `rememberIs24HourFormat` and `areNotificationsEnabled`, which read system settings, and
   `openNotificationSettings`, which starts a system screen.

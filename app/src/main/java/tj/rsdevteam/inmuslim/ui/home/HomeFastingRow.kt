@@ -30,7 +30,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -59,7 +58,7 @@ import tj.rsdevteam.inmuslim.core.router.theme.Regular16
 import tj.rsdevteam.inmuslim.core.router.theme.SemiBold16
 import tj.rsdevteam.inmuslim.core.utils.DateUtils
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
-import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
+import tj.rsdevteam.inmuslim.core.utils.rememberIs24HourFormat
 import tj.rsdevteam.inmuslim.data.models.FastingTimes
 import tj.rsdevteam.inmuslim.res.R
 
@@ -157,7 +156,7 @@ private fun EidRow(isEidNight: Boolean, date: String) {
 
 @Composable
 private fun EveRow(tomorrow: FastingTimes) {
-    val is24Hour = LocalContext.current.is24HourFormat()
+    val is24Hour = rememberIs24HourFormat()
     val color = MaterialTheme.colorScheme.onPrimaryContainer
     FlowRow(
         modifier = Modifier

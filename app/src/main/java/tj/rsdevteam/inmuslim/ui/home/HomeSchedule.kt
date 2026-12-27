@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,7 +43,7 @@ import tj.rsdevteam.inmuslim.core.router.theme.Regular15
 import tj.rsdevteam.inmuslim.core.router.theme.Regular17
 import tj.rsdevteam.inmuslim.core.router.theme.SemiBold11
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
-import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
+import tj.rsdevteam.inmuslim.core.utils.rememberIs24HourFormat
 import tj.rsdevteam.inmuslim.data.models.Timing
 import tj.rsdevteam.inmuslim.res.R
 
@@ -54,7 +53,7 @@ fun HomeSchedule(
     statuses: Map<Prayer, PrayerStatus>,
     modifier: Modifier = Modifier,
 ) {
-    val is24Hour = LocalContext.current.is24HourFormat()
+    val is24Hour = rememberIs24HourFormat()
 
     Column(modifier = modifier) {
         PrayerGroups.forEachIndexed { index, group ->

@@ -79,8 +79,8 @@ Rules:
   It doesn't pass through the ViewModel unless the ViewModel has to decide something first
   (then it's a [VMEvent](#vmevent)).
 - Formatting happens here, not in the ViewModel: the composable that calls `TimeUtils` reads
-  `LocalContext.current.is24HourFormat()` itself, `is24Hour` is never a composable's parameter;
-  counts go through `NumberFormatter.format`.
+  the time format itself (`rememberIs24HourFormat()` follows a change in system settings),
+  `is24Hour` is never a composable's parameter; counts go through `NumberFormatter.format`.
 - Strings come from `tj.rsdevteam.inmuslim.res.R`.
 - Screens are edge-to-edge: a scrolling screen puts the `Scaffold`'s padding inside the scroll
   (`LazyColumn(contentPadding = safeArea)` or `.verticalScroll(...).padding(safeArea)`),

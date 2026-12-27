@@ -14,7 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -30,7 +29,7 @@ import tj.rsdevteam.inmuslim.core.router.theme.Light14
 import tj.rsdevteam.inmuslim.core.router.theme.Light20
 import tj.rsdevteam.inmuslim.core.router.theme.Regular14
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
-import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
+import tj.rsdevteam.inmuslim.core.utils.rememberIs24HourFormat
 import tj.rsdevteam.inmuslim.data.models.FastingTimes
 import tj.rsdevteam.inmuslim.res.R
 import kotlin.math.max
@@ -74,7 +73,7 @@ fun DayTimes(
     labelColor: Color,
     modifier: Modifier = Modifier,
 ) {
-    val is24Hour = LocalContext.current.is24HourFormat()
+    val is24Hour = rememberIs24HourFormat()
 
     Layout(
         content = {

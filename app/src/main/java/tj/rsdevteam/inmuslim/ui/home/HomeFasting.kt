@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -57,7 +56,7 @@ import tj.rsdevteam.inmuslim.core.router.theme.Medium22
 import tj.rsdevteam.inmuslim.core.router.theme.Regular15
 import tj.rsdevteam.inmuslim.core.router.theme.SemiBold28
 import tj.rsdevteam.inmuslim.core.utils.TimeUtils
-import tj.rsdevteam.inmuslim.core.utils.is24HourFormat
+import tj.rsdevteam.inmuslim.core.utils.rememberIs24HourFormat
 import tj.rsdevteam.inmuslim.data.models.FastingTimes
 import tj.rsdevteam.inmuslim.res.R
 
@@ -171,7 +170,7 @@ private fun EveGreeting(tomorrowDate: String) {
 
 @Composable
 private fun TodayTimes(today: FastingDay) {
-    val is24Hour = LocalContext.current.is24HourFormat()
+    val is24Hour = rememberIs24HourFormat()
     val isFasting = today.phase == FastingPhase.FASTING
 
     Row(
