@@ -12,6 +12,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import tj.rsdev.uicomponents.bottomsheet.error.ErrorBottomSheetConfig
 import tj.rsdev.uicomponents.toErrorText
+import tj.rsdevteam.inmuslim.AppConst.MIDNIGHT_RELOAD_DELAY_MILLIS
 import tj.rsdevteam.inmuslim.analytics.AnalyticsEvent
 import tj.rsdevteam.inmuslim.analytics.AnalyticsTracker
 import tj.rsdevteam.inmuslim.core.Const.MILLIS_IN_SECOND
@@ -53,6 +54,9 @@ class HomeViewModel
     private var tomorrowDate = ""
     private val isTimingOfToday get() = todayDate == today()
 
+    // Just after midnight the server's clock may still be on yesterday
+    private val serverDate get() = TimeUtils.isoDate(clock.millis() - MIDNIGHT_RELOAD_DELAY_MILLIS)
+
     init {
         if (userRepository.getUserId() != UNSET_ID) {
             if (userRepository.getFirebaseToken().isEmpty()) {
@@ -65,7 +69,7 @@ class HomeViewModel
     private fun getTiming() {
         val regionId = regionRepository.getRegionId()
         val date = today()
-        timingDate = date
+        timingDate = serverDate
         timingRegionId = regionId
         val nextDate = TimeUtils.nextIsoDate(clock.millis())
         timingJob?.cancel()
@@ -168,13 +172,13 @@ class HomeViewModel
         if (!isTimingOfToday) {
             _state.update { it.copy(fasting = null) }
         }
-        if (isRegionChanged || timingDate != today) {
+        if (isRegionChanged || timingDate != serverDate) {
             getTiming()
         }
         clockJob?.cancel()
         clockJob = viewModelScope.launch {
             while (isActive) {
-                if (timingDate != null && timingDate != today()) {
+                if (timingDate != null && timingDate != serverDate) {
                     getTiming()
                 }
                 updateSchedule()

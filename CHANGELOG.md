@@ -7,7 +7,8 @@
 * Updates:
   * Edge-to-edge screens.
 * Bug Fixes:
-  * Fix the previous region's times showing after a region change on a slow connection.
+  * Fix old times after a region change.
+  * Fix old times after midnight.
 
 ## 1.8.0
 

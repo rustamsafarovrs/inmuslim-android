@@ -150,8 +150,11 @@ class HomeViewModelTest {
         val lastFasting = viewModel.state.value.fasting
         assertEquals(FastingPhase.OVER, lastFasting?.today?.phase)
 
-        api.holdResponses()
         tickTo(millisOf(day = 29, hour = 0))
+        assertEquals(lastFasting, viewModel.state.value.fasting)
+
+        api.holdResponses()
+        tickTo(millisOf(day = 29, hour = 0, minute = 1))
         assertEquals(lastFasting, viewModel.state.value.fasting)
 
         api.releaseResponses()
@@ -168,8 +171,8 @@ class HomeViewModelTest {
         viewModel.handleEvent(HomeUIEvent.DidStart)
 
         api.timing = Result.failure(UnknownHostException())
-        tickTo(millisOf(day = 29, hour = 0))
-        tickTo(millisOf(day = 29, hour = 0, second = 1))
+        tickTo(millisOf(day = 29, hour = 0, minute = 1))
+        tickTo(millisOf(day = 29, hour = 0, minute = 1, second = 1))
 
         assertNull(viewModel.state.value.fasting)
         assertEquals(timing.fajr, viewModel.state.value.timing?.fajr)
@@ -199,7 +202,7 @@ class HomeViewModelTest {
         viewModel.handleEvent(HomeUIEvent.DidStart)
 
         api.holdResponses()
-        tickTo(millisOf(day = 29, hour = 0))
+        tickTo(millisOf(day = 29, hour = 0, minute = 1))
         api.releaseResponses()
         slowResponse.complete(Unit)
         tickTo(millisOf(day = 29, hour = 10))
@@ -270,16 +273,34 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun `loads the new day's times at midnight`() {
+    fun `loads the new day's times a minute after midnight`() {
         api.timing = timingResponse
         now = millisOf(day = 28, hour = 23, minute = 59, second = 59)
         val viewModel = viewModel()
         viewModel.handleEvent(HomeUIEvent.DidStart)
-        assertEquals(1, api.timingRequests.size)
 
         tickTo(millisOf(day = 29, hour = 0))
+        tickTo(millisOf(day = 29, hour = 0, second = 59))
+        assertEquals(1, api.timingRequests.size)
+
+        tickTo(millisOf(day = 29, hour = 0, minute = 1))
+        tickTo(millisOf(day = 29, hour = 0, minute = 1, second = 1))
+        assertEquals(2, api.timingRequests.size)
+    }
+
+    @Test
+    fun `replaces yesterday's fast loaded in the first minute after midnight`() {
+        api.timing = timingResponse.map { it.copy(ramadanPeriod = ramadanPeriod.copy(tomorrow = null)) }
+        now = millisOf(day = 29, hour = 0, second = 2)
+        val viewModel = viewModel()
+        viewModel.handleEvent(HomeUIEvent.DidStart)
+        assertEquals(1, api.timingRequests.size)
+
+        api.timing = timingResponse
+        tickTo(millisOf(day = 29, hour = 0, minute = 1))
 
         assertEquals(2, api.timingRequests.size)
+        assertNull(viewModel.state.value.fasting)
     }
 
     @Test
@@ -304,8 +325,8 @@ class HomeViewModelTest {
         viewModel.handleEvent(HomeUIEvent.DidStart)
 
         api.timing = Result.failure(UnknownHostException())
-        tickTo(millisOf(day = 29, hour = 0))
-        tickTo(millisOf(day = 29, hour = 0, second = 1))
+        tickTo(millisOf(day = 29, hour = 0, minute = 1))
+        tickTo(millisOf(day = 29, hour = 0, minute = 1, second = 1))
 
         assertEquals(2, api.timingRequests.size)
         assertEquals(timing, viewModel.state.value.timing)

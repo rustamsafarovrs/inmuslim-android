@@ -13,6 +13,8 @@ internal object AppConst {
 
     const val REVIEW_VISIT_DAYS = 3
 
+    const val MIDNIGHT_RELOAD_DELAY_MILLIS = 60_000L
+
     /** Update priority set in the Play Developer API from which the update is forced. */
     const val UPDATE_HIGH_PRIORITY = 4
 
